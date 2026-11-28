@@ -23,6 +23,18 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
      * 未显式指定 host 时的兜底域名
      */
     private static final String DEFAULT_API_HOST = "https://api.weixin.qq.com";
+    /**
+     * 不需要 access_token 的接口路径后缀。
+     * 这类接口用 appid/appsecret 或第三方平台凭证自行鉴权，拦截器不再注入 access_token，
+     * 也避免为它们多做一次换 token 的请求。
+     */
+    private static final String[] NO_TOKEN_PATH_SUFFIXES = {
+            "/cgi-bin/token",
+            "/cgi-bin/stable_token",
+            "/cgi-bin/clear_quota/v2",
+            "/cgi-bin/component/clear_quota/v2",
+            "/cgi-bin/component/api_component_token",
+    };
     private final ObjectMapper mapper = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     private final String appid;
@@ -34,6 +46,11 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
     private final HttpUrl tokenBaseUrl;
     private final okhttp3.OkHttpClient tokenHttpClient;
     private final Lock refreshLock = new ReentrantLock();
+    /**
+     * 当前线程最后一次真正发出的请求。
+     * 解析响应体失败时（此时异常里没有 URL），调用适配器可据此拿到带 access_token 的真实 URL。
+     */
+    private static final ThreadLocal<Request> LAST_SENT_REQUEST = new ThreadLocal<>();
 
     public WeChatTokenRetryInterceptor(String appid, String secret, WeChatTokenStorage tokenStorage) {
         this(appid, secret, tokenStorage, DEFAULT_API_HOST);
@@ -54,6 +71,47 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
     }
 
     /**
+     * 取当前线程最后一次真正发出的请求（已含拦截器追加的 access_token）。
+     * 仅用于日志与异常描述，调用结束后由调用适配器清理。
+     */
+    static Request lastSentRequest() {
+        return LAST_SENT_REQUEST.get();
+    }
+
+    /**
+     * 清理线程上的请求引用，避免线程复用时的内存泄漏与误用。
+     */
+    static void clearLastSentRequest() {
+        LAST_SENT_REQUEST.remove();
+    }
+
+    /**
+     * 统一出口：记录真正发出的请求后再交给后续责任链。
+     */
+    private Response proceed(Chain chain, Request request) throws IOException {
+        LAST_SENT_REQUEST.set(request);
+        return chain.proceed(request);
+    }
+
+    /**
+     * 判断该路径是否属于“自身不需要 access_token”的接口。
+     *
+     * @param path 请求路径，如 /cgi-bin/clear_quota/v2
+     * @return true 表示拦截器不注入 access_token
+     */
+    static boolean isNoTokenPath(String path) {
+        if (path == null || path.isEmpty()) {
+            return false;
+        }
+        for (String suffix : NO_TOKEN_PATH_SUFFIXES) {
+            if (path.endsWith(suffix)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 换发 access_token 的地址，由初始化时的 host + 固定子路径拼出。
      */
     HttpUrl buildTokenUrl() {
@@ -70,15 +128,15 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
     public Response intercept(Chain chain) throws IOException {
         Request originRequest = chain.request();
         String path = originRequest.url().encodedPath();
-        if (path.contains("/cgi-bin/token")) {
-            return chain.proceed(originRequest);
+        if (isNoTokenPath(path)) {
+            return proceed(chain, originRequest);
         }
 
         int retryCount = 0;
         Request currentRequest = buildRequestWithToken(originRequest, getValidToken());
 
         while (retryCount < MAX_RETRY) {
-            Response response = chain.proceed(currentRequest);
+            Response response = proceed(chain, currentRequest);
             ResponseBody originBody = response.body();
             if (originBody == null) {
                 return response;
@@ -112,7 +170,8 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
 
             if (errcode != 0) {
                 String errmsg = respMap.getOrDefault("errmsg", "").toString();
-                throw new WechatApiException(errcode, errmsg,
+                // 业务错误通常也是 HTTP 200，这里把真实状态码一并带出，日志才不会打成“无”
+                throw new WechatApiException(response.code(), errcode, errmsg,
                         currentRequest.url().toString(),
                         readRequestBody(currentRequest),
                         respBodyStr);
@@ -121,7 +180,7 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
             return rebuildResponse(response, respBodyStr);
         }
 
-        Response finalResp = chain.proceed(currentRequest);
+        Response finalResp = proceed(chain, currentRequest);
         ResponseBody finalBody = finalResp.body();
         if (finalBody == null) {
             return finalResp;
@@ -159,7 +218,7 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
                 String newToken = tokenResp.getAccess_token();
                 if (newToken == null || newToken.trim().isEmpty()) {
                     // 换 token 失败（appid/secret 不对、IP 白名单等），直接抛出可读异常，不要拿 null 继续跑
-                    throw new WechatApiException(tokenResp.getErrcode(),
+                    throw new WechatApiException(resp.code(), tokenResp.getErrcode(),
                             "获取 access_token 失败: " + tokenResp.getErrmsg(),
                             tokenUrl.toString(), null, bodyStr);
                 }

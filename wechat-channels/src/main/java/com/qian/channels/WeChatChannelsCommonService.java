@@ -71,10 +71,12 @@ public interface WeChatChannelsCommonService {
      * 使用AppSecret重置API调用次数
      * 接口英文名：clearQuotaByAppSecret
      * 本接口是通过AppSecret清空服务端接口的每日调用接口次数。 适用的账号类型为：公众号/服务号/小程序/小游戏/微信小店/带货助手/视频号助手/联盟带货机构/移动应用/网站应用/多端应用/第三方平台
+     * 注：官方文档表格标注该参数位于请求体，但接口实际按 query 传参（官方示例亦为 query），故使用 @Query 传递。
      */
     @POST("cgi-bin/clear_quota/v2")
     WeChatClearQuotaByAppSecretResp clearQuotaByAppSecret(
-            @Body WeChatClearQuotaByAppSecretReq req);
+            @Query("appid") String appid,
+            @Query("appsecret") String appsecret);
 
     /**
      * 查询rid信息
@@ -456,34 +458,6 @@ public interface WeChatChannelsCommonService {
     class WeChatClearQuotaResp extends WeChatBaseResp {
     }
 
-    class WeChatClearQuotaByAppSecretReq {
-        /**
-         * 要被清空的账号的appid
-         */
-        @JsonProperty("appid")
-        private String appid;
-        /**
-         * 唯一凭证密钥，即 AppSecret
-         */
-        @JsonProperty("appsecret")
-        private String appsecret;
-
-        public String getAppid() {
-            return appid;
-        }
-
-        public void setAppid(String appid) {
-            this.appid = appid;
-        }
-
-        public String getAppsecret() {
-            return appsecret;
-        }
-
-        public void setAppsecret(String appsecret) {
-            this.appsecret = appsecret;
-        }
-    }
 
     class WeChatClearQuotaByAppSecretResp extends WeChatBaseResp {
     }
@@ -753,13 +727,13 @@ public interface WeChatChannelsCommonService {
          * 微信服务器IP地址列表
          */
         @JsonProperty("ip_list")
-        private String ipList;
+        private List<String> ipList;
 
-        public String getIpList() {
+        public List<String> getIpList() {
             return ipList;
         }
 
-        public void setIpList(String ipList) {
+        public void setIpList(List<String> ipList) {
             this.ipList = ipList;
         }
     }

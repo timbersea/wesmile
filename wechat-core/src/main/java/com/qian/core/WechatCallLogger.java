@@ -85,89 +85,96 @@ final class WechatCallLogger {
     }
 
     /**
-     * 请求成功（HTTP 2xx）。
+     * 统一的调用日志：成功、HTTP 失败、业务失败都走这一个出口，字段完全一致。
+     * <p>
+     * 也就是说，接口名、方法名、URL、请求体、响应体是每次调用的常规 debug 输出，
+     * 而不是只有出错时才补一条。
      *
-     * @param call         retrofit 调用对象，用于取接口方法名
+     * @param call         retrofit 调用对象，用于取接口名与方法名
      * @param request      真正发出的请求（含 access_token 等拦截器追加的参数）
-     * @param httpCode     HTTP 状态码
-     * @param responseBody 已解析的响应实体
+     * @param outcome      结果描述：成功 / HTTP失败 / 业务失败 / 请求异常
+     * @param httpCode     HTTP 状态码，尚未拿到响应时为 null
+     * @param requestBody  请求体可读文本
+     * @param responseBody 响应体可读文本
+     * @param error        非 null 时作为异常堆栈附加输出
      */
-    void logCompleted(Call<?> call, Request request, int httpCode, Object responseBody) {
+    void logCall(Call<?> call, Request request, String outcome, Integer httpCode,
+                 String requestBody, String responseBody, Throwable error) {
         if (!log.isDebugEnabled()) {
             return;
         }
-        log.debug("微信接口调用完成 {} -> httpCode={}\n  interfaceMethod: {}\n  url: {}\n  requestBody: {}\n  responseBody: {}",
-                request.method(), httpCode, resolveMethodName(call), request.url(),
-                describeRequestBody(request.body()), describeResponseBody(responseBody));
+        String message = buildCallLog(call, request, outcome, httpCode, requestBody, responseBody);
+        if (error == null) {
+            log.debug(message);
+        } else {
+            log.debug(message, error);
+        }
     }
 
     /**
-     * HTTP 状态码非 2xx。
-     *
-     * @param errorBodyText 错误响应体的可读描述，由 {@link #describeErrorBody(ResponseBody)} 提前生成，
-     *                      避免重复读取响应流
+     * 拼装调用日志正文，单独暴露出来便于单测断言字段是否齐全。
      */
-    void logHttpError(Call<?> call, Request request, int httpCode, String errorBodyText) {
-        if (!log.isDebugEnabled()) {
-            return;
+    String buildCallLog(Call<?> call, Request request, String outcome, Integer httpCode,
+                        String requestBody, String responseBody) {
+        StringBuilder sb = new StringBuilder(256);
+        sb.append("微信接口调用").append(outcome == null ? "" : outcome);
+        if (request != null) {
+            sb.append(' ').append(request.method());
         }
-        log.debug("微信接口调用完成 {} -> httpCode={}\n  interfaceMethod: {}\n  url: {}\n  requestBody: {}\n  responseBody: {}",
-                request.method(), httpCode, resolveMethodName(call), request.url(),
-                describeRequestBody(request.body()), errorBodyText);
+        sb.append(" -> httpCode=").append(httpCode == null ? "无" : httpCode);
+        sb.append("\n  interface: ").append(resolveInterfaceName(call));
+        sb.append("\n  method: ").append(resolveMethodName(call));
+        sb.append("\n  url: ").append(request == null ? "无" : request.url());
+        sb.append("\n  requestBody: ").append(requestBody == null ? "无" : requestBody);
+        sb.append("\n  responseBody: ").append(responseBody == null ? "无" : responseBody);
+        return sb.toString();
     }
 
     // ------------------------------------------------------------------ 接口方法名
 
     /**
-     * 调用失败（拦截器判定的业务异常，或网络 IO 异常）。
+     * 取接口名，如 {@code WeChatBaseService}。
      */
-    void logFailed(Call<?> call, Request request, Throwable error) {
-        if (!log.isDebugEnabled()) {
-            return;
-        }
-        log.debug("微信接口调用失败 {}\n  interfaceMethod: {}\n  url: {}\n  requestBody: {}\n  异常: {}",
-                request.method(), resolveMethodName(call), request.url(),
-                describeRequestBody(request.body()), error);
+    String resolveInterfaceName(Call<?> call) {
+        Method method = resolveMethod(call);
+        return method == null ? "unknown" : method.getDeclaringClass().getSimpleName();
     }
 
     /**
-     * 取 retrofit 的 {@code OkHttpCall.requestFactory.method}，即当前调用的接口方法名（如 {@code WeChatBaseService#getApiDomainIp}）。
+     * 取接口方法名，如 {@code getApiDomainIp}。
      * <p>
-     * 这两个字段是 retrofit 的私有字段，未对外暴露，只能反射读取；
+     * 两个字段来自 retrofit 的私有字段 {@code OkHttpCall.requestFactory.method}，未对外暴露，只能反射读取；
      * 反射失败时降级为 {@code unknown}，不影响正常调用。
      */
     String resolveMethodName(Call<?> call) {
+        Method method = resolveMethod(call);
+        return method == null ? "unknown" : method.getName();
+    }
+
+    private Method resolveMethod(Call<?> call) {
         if (call == null) {
-            return "unknown";
+            return null;
         }
         try {
             Field requestFactoryField = findField(call.getClass(), "requestFactory");
             if (requestFactoryField == null) {
-                return "unknown";
+                return null;
             }
             requestFactoryField.setAccessible(true);
             Object requestFactory = requestFactoryField.get(call);
             if (requestFactory == null) {
-                return "unknown";
+                return null;
             }
             Field methodField = findField(requestFactory.getClass(), "method");
             if (methodField == null) {
-                return "unknown";
+                return null;
             }
             methodField.setAccessible(true);
             Object method = methodField.get(requestFactory);
-            if (method == null) {
-                return "unknown";
-            }
-            if (method instanceof Method) {
-                // 常见形态：requestFactory.method 就是接口方法的 java.lang.reflect.Method
-                Method m = (Method) method;
-                return m.getDeclaringClass().getSimpleName() + "#" + m.getName();
-            }
-            return String.valueOf(method);
+            return method instanceof Method ? (Method) method : null;
         } catch (Throwable t) {
             // 字段被裁剪、模块访问受限等情况一律降级，不影响接口调用
-            return "unknown";
+            return null;
         }
     }
 
@@ -263,7 +270,7 @@ final class WechatCallLogger {
 
     // ------------------------------------------------------------------ 响应体
 
-    private String describeResponseBody(Object body) {
+    String describeResponseBody(Object body) {
         if (body == null) {
             return "无";
         }

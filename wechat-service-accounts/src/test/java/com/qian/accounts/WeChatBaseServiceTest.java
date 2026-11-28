@@ -1,10 +1,12 @@
 package com.qian.accounts;
 
+import com.qian.core.WechatApiException;
 import com.qian.service.accounts.WeChatBaseService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 
 class WeChatBaseServiceTest extends TestBase {
 
@@ -36,8 +38,10 @@ class WeChatBaseServiceTest extends TestBase {
         WeChatBaseService.WeChatCallbackCheckReq req = new WeChatBaseService.WeChatCallbackCheckReq();
         req.setAction("all");
         req.setCheckOperator("DEFAULT");
-        WeChatBaseService.WeChatCallbackCheckResp resp = service.callbackCheck(req);
-        assertNotNull(resp);
+        //这里我回调没配置，必然是exception，可自行配置
+        assertThrowsExactly(WechatApiException.class,()->{
+            service.callbackCheck(req);
+        });
     }
 
     @Test
