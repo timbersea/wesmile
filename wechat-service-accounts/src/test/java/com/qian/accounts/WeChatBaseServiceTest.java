@@ -1,45 +1,54 @@
 package com.qian.accounts;
 
+import com.qian.service.accounts.WeChatBaseService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class WeChatBaseServiceTest extends TestBase {
 
     static WeChatBaseService service;
 
     @BeforeAll
-    public static void createService() throws IOException {
+    public static void createService() {
         service = weChat.createService(WeChatBaseService.class);
     }
 
     @Test
-    void getApiDomainIp() {
-        WeChatBaseService.WeChatGetApiDomainIpResp apiDomainIp = service.getApiDomainIp();
+    void getAccessToken() {
+        WeChatBaseService.WeChatGetAccessTokenResp resp = service.getAccessToken(appid, appsecret, "client_credential");
+        assertNotNull(resp);
     }
 
     @Test
-    void getCallbackIp() {
-        WeChatBaseService.WeChatGetCallbackIpResp callbackIp = service.getCallbackIp();
+    void getStableAccessToken() {
+        WeChatBaseService.WeChatGetStableAccessTokenReq req = new WeChatBaseService.WeChatGetStableAccessTokenReq();
+        req.setGrantType("client_credential");
+        req.setAppid(appid);
+        req.setSecret(appsecret);
+        WeChatBaseService.WeChatGetStableAccessTokenResp resp = service.getStableAccessToken(req);
+        assertNotNull(resp);
     }
 
     @Test
     void callbackCheck() {
-        WeChatBaseService.WeChatCallbackCheckReq weChatCallbackCheckReq =
-                new WeChatBaseService.WeChatCallbackCheckReq();
-        weChatCallbackCheckReq.setAction("all");
-        weChatCallbackCheckReq.setCheckOperator("DEFAULT");
-        WeChatBaseService.WeChatCallbackCheckResp weChatCallbackCheckResp =
-                service.callbackCheck(weChatCallbackCheckReq);
+        WeChatBaseService.WeChatCallbackCheckReq req = new WeChatBaseService.WeChatCallbackCheckReq();
+        req.setAction("all");
+        req.setCheckOperator("DEFAULT");
+        WeChatBaseService.WeChatCallbackCheckResp resp = service.callbackCheck(req);
+        assertNotNull(resp);
     }
 
     @Test
-    void getStableToken() {
-        WeChatBaseService.WeChatStableTokenReq weChatStableTokenReq = new WeChatBaseService.WeChatStableTokenReq();
-        weChatStableTokenReq.setAppid(appid);
-        weChatStableTokenReq.setSecret(appsecret);
-        weChatStableTokenReq.setGrantType("client_credential");
-        WeChatBaseService.WeChatStableTokenResp stableToken = service.getStableToken(weChatStableTokenReq);
+    void getApiDomainIp() {
+        WeChatBaseService.WeChatGetApiDomainIpResp resp = service.getApiDomainIp();
+        assertNotNull(resp);
+    }
+
+    @Test
+    void getCallbackIp() {
+        WeChatBaseService.WeChatGetCallbackIpResp resp = service.getCallbackIp();
+        assertNotNull(resp);
     }
 }

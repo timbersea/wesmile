@@ -1,68 +1,59 @@
 package com.qian.accounts;
 
-import com.qian.core.WechatApiException;
-import org.junit.jupiter.api.Assertions;
+import com.qian.service.accounts.WeChatPublishService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class WeChatPublishServiceTest extends TestBase {
 
     static WeChatPublishService service;
 
     @BeforeAll
-    public static void createService() throws IOException {
+    public static void createService() {
         service = weChat.createService(WeChatPublishService.class);
     }
 
     @Test
-    void submitPublish() {
-        WeChatPublishService.WeChatPublishSubmitReq weChatPublishSubmitReq =
-                new WeChatPublishService.WeChatPublishSubmitReq();
-        weChatPublishSubmitReq.setMediaId("123");
-        Assertions.assertThrows(WechatApiException.class, () -> {
-            service.submitPublish(weChatPublishSubmitReq);
-        });
+    void freepublishBatchget() {
+        WeChatPublishService.WeChatFreepublishBatchgetReq req = new WeChatPublishService.WeChatFreepublishBatchgetReq();
+        req.setOffset(0);
+        req.setCount(10);
+        WeChatPublishService.WeChatFreepublishBatchgetResp resp = service.freepublishBatchget(req);
+        assertNotNull(resp);
     }
 
     @Test
-    void getPublish() {
-        WeChatPublishService.WeChatPublishGetReq weChatPublishGetReq = new WeChatPublishService.WeChatPublishGetReq();
-        weChatPublishGetReq.setPublishId("123");
-        Assertions.assertThrows(WechatApiException.class, () -> {
-            WeChatPublishService.WeChatPublishGetResp publish = service.getPublish(weChatPublishGetReq);
-        });
-
+    void freepublishDelete() {
+        WeChatPublishService.WeChatFreepublishDeleteReq req = new WeChatPublishService.WeChatFreepublishDeleteReq();
+        req.setArticleId("ARTICLE_ID");
+        WeChatPublishService.WeChatFreepublishDeleteResp resp = service.freepublishDelete(req);
+        assertNotNull(resp);
     }
 
     @Test
-    void deletePublish() {
-        WeChatPublishService.WeChatPublishDeleteReq weChatPublishDeleteReq =
-                new WeChatPublishService.WeChatPublishDeleteReq();
-        weChatPublishDeleteReq.setArticleId("1234");
-        Assertions.assertThrows(WechatApiException.class, () -> {
-            service.deletePublish(weChatPublishDeleteReq);
-        });
+    void freepublishGet() {
+        WeChatPublishService.WeChatFreepublishGetReq req = new WeChatPublishService.WeChatFreepublishGetReq();
+        req.setPublishId("100000001");
+        WeChatPublishService.WeChatFreepublishGetResp resp = service.freepublishGet(req);
+        assertNotNull(resp);
     }
 
     @Test
-    void getArticle() {
-        WeChatPublishService.WeChatPublishArticleReq weChatPublishArticleReq =
-                new WeChatPublishService.WeChatPublishArticleReq();
-        weChatPublishArticleReq.setArticleId("1234");
-        Assertions.assertThrows(WechatApiException.class, () -> {
-            service.getArticle(weChatPublishArticleReq);
-        });
+    void freepublishGetarticle() {
+        WeChatPublishService.WeChatFreepublishGetarticleReq req =
+                new WeChatPublishService.WeChatFreepublishGetarticleReq();
+        req.setArticleId("ARTICLE_ID");
+        WeChatPublishService.WeChatFreepublishGetarticleResp resp = service.freepublishGetarticle(req);
+        assertNotNull(resp);
     }
 
     @Test
-    void batchGetPublish() {
-        WeChatPublishService.WeChatPublishBatchReq weChatPublishBatchReq =
-                new WeChatPublishService.WeChatPublishBatchReq();
-        weChatPublishBatchReq.setCount(10);
-        weChatPublishBatchReq.setOffset(1);
-        weChatPublishBatchReq.setNoContent(1);
-        service.batchGetPublish(weChatPublishBatchReq);
+    void freepublishSubmit() {
+        WeChatPublishService.WeChatFreepublishSubmitReq req = new WeChatPublishService.WeChatFreepublishSubmitReq();
+        req.setMediaId("test_media_id");
+        WeChatPublishService.WeChatFreepublishSubmitResp resp = service.freepublishSubmit(req);
+        assertNotNull(resp);
     }
 }

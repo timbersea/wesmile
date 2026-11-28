@@ -17,7 +17,8 @@ class WeChatMiniPayV2ServiceTest extends TestBase {
 
     @Test
     void unifiedOrder() {
-        WeChatMiniPayV2Service.WeChatMiniPayUnifiedOrderReq weChatMiniPayUnifiedOrderReq = new WeChatMiniPayV2Service.WeChatMiniPayUnifiedOrderReq();
+        WeChatMiniPayV2Service.WeChatMiniPayUnifiedOrderReq weChatMiniPayUnifiedOrderReq =
+                new WeChatMiniPayV2Service.WeChatMiniPayUnifiedOrderReq();
         weChatMiniPayUnifiedOrderReq.setAppid(appid);
         weChatMiniPayUnifiedOrderReq.setMchId(appid);
 

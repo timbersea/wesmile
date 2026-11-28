@@ -1,0 +1,1 @@
+微信开放平台，文档地址https://developers.weixin.qq.com/doc/oplatform/openApi/

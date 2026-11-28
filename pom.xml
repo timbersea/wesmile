@@ -22,6 +22,11 @@
         <module>wechat-service-accounts</module>
         <module>wechat-core</module>
         <module>wechat-miniapp</module>
+        <module>wechat-official-account</module>
+        <module>wechat-open-platform</module>
+        <module>wechat-channels-shop</module>
+        <module>wechat-channels</module>
+        <module>wechat-conversation-ai</module>
     </modules>
 
     <dependencyManagement>
@@ -36,11 +41,6 @@
                 <groupId>com.squareup.okhttp3</groupId>
                 <artifactId>okhttp</artifactId>
                 <version>4.9.0</version>
-            </dependency>
-            <dependency>
-                <groupId>com.squareup.okhttp3</groupId>
-                <artifactId>logging-interceptor</artifactId>
-                <version>4.12.0</version>
             </dependency>
             <!--使用jackson,因为spring自带，java大多数是spring生态-->
             <dependency>
@@ -89,9 +89,10 @@
                     <encoding>UTF-8</encoding><!--资源文件以utf8-->
                     <showDeprecation>true</showDeprecation>
                     <showWarnings>true</showWarnings>
-                    <!-- 添加-Xlint:unchecked参数 -->
+                    <!-- 添加-Xlint:unchecked参数；-Xlint:-options 关掉“未与 -source 8 一起设置引导类路径”的噪音 -->
                     <compilerArgs>
                         <arg>-Xlint:unchecked</arg>
+                        <arg>-Xlint:-options</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>
@@ -126,6 +127,33 @@
                     <!-- 可选：测试失败后是否继续执行其他测试（默认 false） -->
                     <testFailureIgnore>true</testFailureIgnore>
                 </configuration>
+            </plugin>
+            <!-- 生成源码交叉引用（XRef），供 surefire 报告里的类名/方法名跳转 -->
+            <!-- 必须声明在 surefire-report 之前，绑定同一个 test 阶段才能先生成后引用 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jxr-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <!-- 默认输出在 target/reports，surefire 报告只认 target/site，这里对齐 -->
+                    <outputDirectory>${project.build.directory}/site</outputDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>jxr-main</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>jxr</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jxr-test</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test-jxr</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <!-- 生成单元测试报告的插件 -->
             <plugin>
@@ -199,4 +227,48 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!--
+          根工程是 pom 聚合工程，没有 src，跑 jxr / surefire-report 只会得到
+          “Unable to locate Test Source XRef to link to - DISABLED”。
+          该 profile 只在没有 src 目录的工程（即根工程）生效，把这两个执行关掉。
+        -->
+        <profile>
+            <id>aggregator-no-report</id>
+            <activation>
+                <file>
+                    <missing>src</missing>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-jxr-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>jxr-main</id>
+                                <phase>none</phase>
+                            </execution>
+                            <execution>
+                                <id>jxr-test</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-report-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>surefire-report</id>
+                                <phase>none</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
