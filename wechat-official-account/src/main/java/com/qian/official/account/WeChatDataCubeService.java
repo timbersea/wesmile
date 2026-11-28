@@ -204,7 +204,7 @@ public interface WeChatDataCubeService {
      * 本接口用于获取被动回复分布数据
      */
     @POST("datacube/getinterfacesummaryhour")
-    WeChatGetinterfacesummaryhourResp getinterfacesummaryhour();
+    WeChatGetinterfacesummaryhourResp getinterfacesummaryhour(@Body WeChatGetinterfacesummaryhourReq weChatGetinterfacesummaryhourReq);
 
     class WeChatBaseResp {
         /**
@@ -3422,6 +3422,35 @@ public interface WeChatDataCubeService {
 
         public void setList(List<WeChatGetinterfacesummaryhourRespList> list) {
             this.list = list;
+        }
+    }
+
+    class WeChatGetinterfacesummaryhourReq{
+        /**
+         * 起始日期(YYYY-MM-DD格式)
+         */
+        @JsonProperty("begin_date")
+        private String beginDate;
+        /**
+         * 结束日期(最大时间跨度30天)
+         */
+        @JsonProperty("end_date")
+        private String endDate;
+
+        public String getBeginDate() {
+            return beginDate;
+        }
+
+        public void setBeginDate(String beginDate) {
+            this.beginDate = beginDate;
+        }
+
+        public String getEndDate() {
+            return endDate;
+        }
+
+        public void setEndDate(String endDate) {
+            this.endDate = endDate;
         }
     }
 }
