@@ -52,5 +52,10 @@ class WeChatApiQuotaServiceTest extends TestBase {
         req.setCgiPath("/channels/ec/basics/info/get");
         WeChatApiQuotaService.WeChatClearApiQuotaResp resp = service.clearApiQuota(req);
         assertNotNull(resp);
+
+        WeChatApiQuotaService.WeChatClearApiQuotaReq req1 = new WeChatApiQuotaService.WeChatClearApiQuotaReq();
+        req.setCgiPath("datacube/getarticleread");
+        WeChatApiQuotaService.WeChatClearApiQuotaResp resp1 = service.clearApiQuota(req1);
+        assertNotNull(resp1);
     }
 }
