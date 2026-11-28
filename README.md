@@ -1,93 +1,422 @@
 # wesmile
 
-#### 介绍
+微信全平台服务端 SDK。用「接口声明 + 动态代理」的方式调用微信官方 HTTP 接口，调用方只关心三件事：**方法、参数、返回体**，不写
+URL、不拼 query、不手动换 access_token。
 
-用过别人写的一些微信公众号实现的SDK,感觉不是很好用，繁琐不说,实现也不算是很优雅，
-本着减轻使用者的负担，所以就自己写了一套声明式微信公众号API SDK，
-调用方需要关注的点只有语法路径，参数，返回结果，简洁明了，易扩展
-再造了一个retrofit，在我写这个项目之前不知道有retrofit这个库，写完后才发现retrofit
-当然retrofit写得要比我好，但这个库作用动态代理的运用，还是可以学习了解一下的
+项目起点是 2019 年基于 JDK 动态代理自研的一套「类 MyBatis Mapper」的 SDK；后来发现 Retrofit 已经把这件事做得更完整，于是整体换成
+**Retrofit + OkHttp + Jackson** 作为底层，`wechat-core` 负责 access_token 生命周期与请求治理，其余模块只放接口声明与
+Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手抄接口」的重复劳动改由脚本自动完成，五套文档共生成 913 个接口方法（另加
+21 个手写方法）。
 
-#### 软件架构
+---
 
-1基于JDK的动态代理,类似与mybatis mapper接口注解SQL的方式
-2实现声明式微信公众号,小程序官方文档的SDK实现
-3信赖于fastjons和okhttp，支持json解析库和http请求库的可插拨式替换
+## 一、模块功能
 
-#### 安装教程
+| 模块                        | Java 包                      | 覆盖能力                                                                                      | 规模（接口文件 / 方法）       |
+|---------------------------|-----------------------------|-------------------------------------------------------------------------------------------|---------------------|
+| `wechat-core`             | `com.qian.core`             | 客户端、token 管理、错误转换、调试日志，所有模块的底座                                                            | 9 个核心类              |
+| `wechat-official-account` | `com.qian.official.account`  | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                           | 26 / 134            |
+| `wechat-service-accounts` | `com.qian.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等 | 39 / 196            |
+| `wechat-miniapp`          | `com.qian.miniapp`          | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2                                                             | 6 / 15（手写）          |
+| `wechat-open-platform`    | `com.qian.open.platform`    | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等     | 50 / 243（220 个唯一路径） |
+| `wechat-channels`         | `com.qian.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                           | 14 / 49             |
+| `wechat-channels-shop`    | `com.qian.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                  | 46 / 291            |
+| `wechat-conversation-ai`  | `com.qian.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                | 3 / 6（手写）           |
+
+测试覆盖：五个生成模块采用「一方法一测试」（共 913 个 `@Test`），手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6
+个）覆盖关键链路，全部直连微信线上接口。
+
+---
+
+## 二、技术实现
+
+### 1. 请求链路
 
 ```
-git clone https://gitee.com/ngitfk/wesmile.git
-cd  ./wesmile
-mvn clean install
+业务代码
+  └─ WeChat#createService(XxxService.class)        // Retrofit 动态代理生成实现
+       └─ DirectCallAdapterFactory                 // 同步执行，直接把响应体返回（不用 Call/Enqueue）
+            ├─ WeChatTokenRetryInterceptor         // 注入 access_token、40001 自动换发重试
+            ├─ WeChatResponseConverterFactory      // 先校验 errcode，再交 Jackson 反序列化
+            └─ WechatCallLogger                    // DEBUG 级别输出请求/响应调试日志
 ```
 
-或者
+### 2. 核心组件（`com.qian.core`）
 
+| 类                                               | 职责                                                                                                                                                              |
+|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `WeChat`                                        | SDK 入口。`init(appid, appSecret)` 或 `init(appid, appSecret, apiHost, tokenStorage)`，`createService(Class<T>)` 拿到接口代理。默认域名 `https://api.weixin.qq.com`，可换成自定义 host |
+| `DirectCallAdapterFactory`                      | 同步调用适配器：调用线程内 `call.execute()`，HTTP 非 2xx 抛异常，成功直接返回实体；本身只做编排，日志交给 `WechatCallLogger`                                                                           |
+| `WeChatResponseConverterFactory`                | 响应预检：`errcode != 0` 直接抛 `WechatApiException`，避免把错误当业务数据返回；请求体/字符串转换全部代理给 Jackson                                                                                |
+| `WeChatTokenRetryInterceptor`                   | 统一注入 `access_token`（`/cgi-bin/token` 除外）；遇到 `errcode=40001` 清缓存并重新换发，最多重试 3 次；换发失败抛可读异常而不是拿 null 继续跑                                                            |
+| `WeChatTokenStorage` / `InMemoryWxTokenStorage` | token 存储抽象与默认内存实现（带过期时间）；可自行实现 Redis 版本实现多实例共享                                                                                                                  |
+| `WechatApiException`                            | 统一异常：`errcode`、`errmsg`、`url`、`requestBody`、`responseBody` 全部带出，排查问题不用再翻日志                                                                                      |
+| `WechatCallLogger`                              | 调试日志组装器（单一职责）：DEBUG 时输出**带 query 的最终 URL、请求体、响应体、接口方法名**；文件类 body 只输出「文件名 + 大小 + content-type」这样的可读描述，不打印字节流                                                    |
+
+### 3. 接口代码的生成
+
+`script/wechat_api_codegen.py` 按微信官方文档索引自动生成接口与单测：抓索引 → 抓每个 `.md` 详情 →
+解析查询参数/请求体/返回体表格 → 生成嵌套 Req/Resp 内部类 → 生成对应 `@Test`。
+
+- 类注释：`<平台> - <分组>接口` + 官方文档地址 + `@author auto-gen`
+- 方法注释：文档标题 + `接口英文名：xxx` + 原文描述，字段注释保留文档里的「必填/非必填」说明
+- 字段：Java 侧 camelCase，`@JsonProperty` 映射 snake_case
+- 文档 bug 兜底：参数表与「返回示例」冲突时以示例为准（例如 datacube 系列把数组 `list` 标成 `object`
+  ）；内部类名带父类前缀，避免同一文件里多个接口的同名字段互相串用
+- `script/audit_generated.py` 只读审计生成结果：文件数、方法数、文档路径覆盖率、缺失/多余路径、命名问题
+
+### 4. 技术栈
+
+Java 8 目标字节码（本机用 JDK 17 编译验证）、Retrofit 2.9.0、OkHttp 4.9.0、Jackson 2.12.7.1、SLF4J 1.7.28 + Logback
+1.2.13、JUnit Jupiter 5.12.2、Surefire 3.2.5、JaCoCo 0.8.11。
+
+---
+
+## 三、编译与测试
+
+### 1. 环境要求
+
+- JDK 8 及以上
+- Maven 3.6+（实测 3.9.11）
+- 生成器另需 Python 3（仅改接口代码时才用到）
+
+### 2. 编译
+
+```bash
+mvn clean test-compile          # 全量编译（含测试代码，不跑测试）
+mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会一起构建依赖的 wechat-core
 ```
-mvn clean install -DskipTests=true
+
+### 3. 测试凭证
+
+仓库内**不保存任何 appid/secret**，`TestBase` 按「环境变量 → 系统属性」的顺序取，取不到直接抛 `IllegalStateException`
+，避免用空凭证发无效请求。
+
+| 用途                         | 环境变量                                                         | 系统属性（等价写法）                                          |
+|----------------------------|--------------------------------------------------------------|-----------------------------------------------------|
+| 公众号 / 服务号 / 小程序 / 视频号 / 小店 | `WX_APPID`、`WX_SECRET`                                       | `-Dwx.appid`、`-Dwx.secret`                          |
+| 开放平台（第三方平台）                | `WX_COMPONENT_APPID`、`WX_COMPONENT_APPSECRET`（`WX_APPID` 可选） | `-Dwx.componentAppid`、`-Dwx.componentAppsecret`     |
+| 对话开放平台                     | `WX_CONVERSATION_APPID`、`WX_CONVERSATION_TOKEN`              | `-Dwx.conversation.appid`、`-Dwx.conversation.token` |
+
+推荐用环境变量（不会出现在进程命令行里）：
+
+```powershell
+$env:WX_COMPONENT_APPID="你的component_appid"
+$env:WX_COMPONENT_APPSECRET="你的component_appsecret"
+$env:WX_APPID="你的appid"
+$env:WX_SECRET="你的appsecret"
+mvn -pl wechat-open-platform -am test "-Dsurefire.failIfNoSpecifiedTests=false"
 ```
 
-#### 使用说明
+也可以用 `-D`，写成一行一个参数便于阅读、复制后可直接运行。
 
-添加依赖
+PowerShell（反引号续行，参数必须用双引号包住，否则 `-Dwx.xxx` 会被拆成两段）：
 
+```powershell
+mvn -pl wechat-open-platform -am test `
+  "-Dwx.componentAppid=你的component_appid" `
+  "-Dwx.componentAppsecret=你的component_appsecret" `
+  "-Dwx.appid=你的appid" `
+  "-Dwx.secret=你的appsecret" `
+  "-Dsurefire.failIfNoSpecifiedTests=false"
 ```
+
+cmd（脱字符续行）：
+
+```bat
+mvn -pl wechat-open-platform -am test ^
+  -Dwx.componentAppid=你的component_appid ^
+  -Dwx.componentAppsecret=你的component_appsecret ^
+  -Dwx.appid=你的appid ^
+  -Dwx.secret=你的appsecret ^
+  -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+bash（反斜杠续行）：
+
+```bash
+mvn -pl wechat-open-platform -am test \
+  -Dwx.componentAppid=你的component_appid \
+  -Dwx.componentAppsecret=你的component_appsecret \
+  -Dwx.appid=你的appid \
+  -Dwx.secret=你的appsecret \
+  -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+> 注意：测试会**真实调用微信线上接口**，其中包含发布、删除、退款等写操作。只做编译校验时用 `test-compile`，不要盲目
+`mvn test`。
+
+### 4. 只跑某个接口的测试
+
+```bash
+mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getupstreammsgdist "-Dsurefire.failIfNoSpecifiedTests=false"
+```
+
+---
+
+## 四、安装
+
+```bash
+git clone git@github.com:timbersea/wesmile.git
+cd wesmile
+mvn clean install -DskipTests
+```
+
+根工程 `wesmile` 是 `pom` 打包（只做聚合与依赖版本管理），**业务项目引用的是模块 jar**，按需引 `wechat-core` + 对应平台模块：
+
+```xml
+
 <dependency>
     <groupId>com.qian</groupId>
-    <artifactId>wesmile</artifactId>
+    <artifactId>wechat-core</artifactId>
     <version>1.0-SNAPSHOT</version>
- </dependency>
+</dependency>
+<dependency>
+<groupId>com.qian</groupId>
+<artifactId>wechat-official-account</artifactId>
+<version>1.0-SNAPSHOT</version>
+</dependency>
 ```
 
-#### 示例
+模块间依赖很简单：所有平台模块都只依赖 `wechat-core`，彼此之间没有耦合，可以只引需要的那几个。
 
-```
-//init with your properties
- WeSmileUtil.init(config.getAppid(), config.getAppsecret());
+---
 
-UserAnalysisData api=WeSmileUtil.getInstance(UserAnalysisData.class)
+## 五、使用说明
 
-//build params and invoke
-UserAnalyze userAnalyze = new UserAnalyze();
-userAnalyze.setBegin_date("2014-12-02");
- userAnalyze.setEnd_date("2014-12-07");
- Getusersummary getusersummary = api.getusersummary(userAnalyze);
- 
-or 
-//
-WeSmile ws =new WeSmile();
-weSmile.setAppid(appid);
-weSmile.setAppSecret(appSecret);
+### 1. 初始化
 
-customer http request sender
-we.setHttpRequester(...);
-UserAnalysisData api=ws.getInstance(UserAnalysisData.class)
-```
+```java
+import com.qian.core.WeChat;
 
-#### 如何扩展本sdk中没有实现微信公众号/小程序服务器端接口？
+// 最简：默认域名 https://api.weixin.qq.com + 内存 token 存储
+WeChat weChat = new WeChat();
+weChat.
 
-```
-//定义接口方法参考com.qian.wesmile.api包中的接口写法
-@RelativePath("/datacube/getweanalysisappiddailyvisittrend")//根据官方文档填写地址
-List<Map> yourMethod(@JsonBody Params Params);
-//定义接口返回的数据实体类，字段名采用下划线风格以减少不必要的麻烦，接口方法中的参数即是API中的参数
-YourSelfInterface api=WeSmileUtil.getInstance(YourSelfInterface.class);
-api.yourMethod();
+        init(appid, appSecret);
+
+        // 自定义域名 / token 存储（多实例共享 token 时换成 Redis 实现）
+        WeChat custom = new WeChat();
+custom.
+
+        init(appid, appSecret, "https://api.weixin.qq.com",new InMemoryWxTokenStorage());
 ```
 
-核心API中的WeSmileUtil.getInstance()或者WeSmile.getInstance()方法的参数可以是任意的接口的class对象，
-根据 [微信开放文档](https://developers.weixin.qq.com/doc/offiaccount/Analytics/User_Analysis_Data_Interface.html)
-中接口的说明，自定义接口并使用com.qian.wx.annotation下几个注解声明请示的路径以及参数，已经提供了一API的声明
-可以直接使用，欢迎提供其它的接口声明并提交PR,
+`access_token` 不用自己管：拦截器首次调用时自动换取并缓存，过期或返回 `40001` 时自动重取重试。多实例部署时实现
+`WeChatTokenStorage` 接口把 token 放 Redis，可避免各实例频繁换发触发频控。
 
-#### 参与贡献
+### 2. 调用查询类接口（POST + 条件体）
+
+微信的「查询」接口大多不是 GET，而是 POST + JSON body（datacube 系列就是典型），请求体用内部 `XxxReq`：
+
+```java
+WeChatDataCubeService api = weChat.createService(WeChatDataCubeService.class);
+
+WeChatDataCubeService.WeChatGetusersummaryReq req = new WeChatDataCubeService.WeChatGetusersummaryReq();
+req.
+
+setBeginDate("2024-01-01");
+req.
+
+setEndDate("2024-01-07");          // Java 侧 camelCase，序列化自动转 begin_date
+
+WeChatDataCubeService.WeChatGetusersummaryResp resp = api.getusersummary(req);
+if(resp.
+
+getList() !=null){
+        resp.
+
+getList().
+
+forEach(item ->System.out.
+
+println(item.getRefDate() +" -> "+item.
+
+getNewUser()));
+        }
+```
+
+少数接口是 GET + query 参数（或干脆无参），例如查 API 域名 IP：
+
+```java
+WeChatBaseService base = weChat.createService(WeChatBaseService.class);
+WeChatBaseService.WeChatGetApiDomainIpResp ipResp = base.getApiDomainIp();
+```
+
+### 3. 调用写入类接口（POST + JSON body）
+
+```java
+WeChatShopOrderService api = weChat.createService(WeChatShopOrderService.class);
+
+WeChatShopOrderService.WeChatGetorderReq req = new WeChatShopOrderService.WeChatGetorderReq();
+req.
+
+setOrderId("3705xxxxxx");
+
+WeChatShopOrderService.WeChatGetorderResp resp = api.getorder(req);
+```
+
+方法签名里看不到 `access_token`，它由拦截器统一注入；只有换 token 的接口（`WeChatBaseService#getAccessToken`）会显式收
+`appid/secret/grant_type`。
+
+### 4. 上传与下载
+
+- 上传类接口标注 `@Multipart`，文件参数是 `MultipartBody.Part`：
+
+```java
+MultipartBody.Part part = MultipartBody.Part.createFormData(
+        "media", "demo.png",
+        RequestBody.create(new File("demo.png"), MediaType.parse("image/png")));
+```
+
+- 下载类接口直接返回 `okhttp3.ResponseBody`，自己 `bytes()` 或 `byteStream()` 落盘。
+
+### 5. 换域名 / 非 access_token 鉴权的接口
+
+`WeChat` 支持指定 host。像微信对话开放平台（`https://openaiapi.weixin.qq.com`）这种 **header 签名鉴权**的接口，为避免
+`access_token` 拦截器干扰，直接自建 Retrofit 即可（可参考 `wechat-conversation-ai` 的 `TestBase`）：
+
+```java
+Retrofit retrofit = new Retrofit.Builder()
+        .baseUrl("https://openaiapi.weixin.qq.com/")
+        .client(new OkHttpClient())
+        .addConverterFactory(WeChatResponseConverterFactory.wrap(JacksonConverterFactory.create()))
+        .addCallAdapterFactory(DirectCallAdapterFactory.create())
+        .build();
+
+WeChatConversationTokenService api = retrofit.create(WeChatConversationTokenService.class);
+Map<String, String> headers = new LinkedHashMap<>();
+headers.
+
+put("X-APPID",appid);
+headers.
+
+put("timestamp",String.valueOf(System.currentTimeMillis() /1000));
+        headers.
+
+put("nonce","abcdefghijklmn");
+headers.
+
+put("sign",sign);                  // md5(Token + timestamp + nonce + md5(body))
+api.
+
+getAccessToken(headers, req);
+```
+
+### 6. 打开调试日志
+
+SDK 用 SLF4J 输出，日志器名 `com.qian.core.WechatCallLogger`，默认只在 DEBUG 生效。加一段 logback 配置即可看到完整请求/响应：
+
+```xml
+
+<logger name="com.qian.core.WechatCallLogger" level="DEBUG"/>
+```
+
+输出内容（节选，实际格式以 `WechatCallLogger` 为准）：
+
+```
+微信接口调用完成 GET -> httpCode=200
+  interfaceMethod: WeChatDataCubeService#getupstreammsgdist
+  url: https://api.weixin.qq.com/datacube/getupstreammsgdist?access_token=xxx
+  requestBody: {"begin_date":"2024-01-01","end_date":"2024-01-02"}
+  responseBody: {"list":[{"ref_date":"2024-01-01","count_interval":1,"msg_user":246}]}
+```
+
+- `url` 是**拦截器执行后真正发出去的地址**，query string（含 `access_token`）都在里面
+- `interfaceMethod` 取自调用对象的 `requestFactory.method`，形如 `接口类#方法名`
+- 文件类请求体只描述 `name / fileName / type / size (文件，内容不打印)`，不打印字节流
+- 单个 body 超过 4000 字符会截断，避免刷屏
+
+### 7. 异常处理
+
+所有失败都收敛成 `WechatApiException`，异常本身不设 message，`errcode / errmsg / url / requestBody / responseBody`
+全部由 `toString()` 带出，直接打日志即可定位：
+
+```java
+try{
+        api.getorder(req);
+}catch(
+WechatApiException e){
+        // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
+        log.
+
+warn("微信接口调用失败: {}",e.toString());
+        }
+```
+
+### 8. 新增接口的两种方式
+
+1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`，档案与模块对应：
+
+   | 档案 | 模块 | 包 |
+         | --- | --- | --- |
+   | `subscription` | `wechat-official-account` | `com.qian.official.account` |
+   | `service` | `wechat-service-accounts` | `com.qian.service.accounts` |
+   | `oplatform` | `wechat-open-platform` | `com.qian.open.platform` |
+   | `shop` | `wechat-channels-shop` | `com.qian.channels.shop` |
+   | `channels` | `wechat-channels` | `com.qian.channels` |
+
+2. **手写**（接口少时）：照现有 `*Service` 的写法，一个分组一个接口文件，方法上用 `@GET/@POST("相对路径")`，请求体用内部
+   `XxxReq`，响应体继承内部 `WeChatBaseResp`（`errcode`/`errmsg`），字段加 `@JsonProperty` 即可。
+
+---
+
+## 六、目录结构
+
+```
+wesmile
+├── pom.xml                       # 聚合 POM + 统一依赖版本
+├── script
+│   ├── wechat_api_codegen.py     # 文档 → 接口 + 单测 生成器（--profile 切换五套文档）
+│   └── audit_generated.py        # 生成结果只读审计（覆盖率 / 命名 / 缺失路径）
+├── wechat-core                   # 客户端、token、异常、日志（其他模块的唯一依赖）
+├── wechat-official-account       # 订阅号
+├── wechat-service-accounts       # 服务号
+├── wechat-miniapp                # 小程序
+├── wechat-open-platform          # 开放平台（第三方平台）
+├── wechat-channels               # 视频号
+├── wechat-channels-shop          # 微信小店
+└── wechat-conversation-ai        # 对话开放平台（智能对话）
+```
+
+每个模块结构一致：
+
+```
+wechat-xxx/src/main/java/...   # XxxService 接口 + 内部 Req/Resp/List 等实体
+wechat-xxx/src/test/java/...   # TestBase（读环境变量）+ 一方法一测试
+```
+
+---
+
+## 七、常见问题
+
+**Q：配了 `-Dwx.appid`，代码还是读不到？**
+
+三种常见原因：①在 IDE 里直接 Run 测试，不走 Surefire，`-D` 根本没传进 JVM（用 IDE 时请配 Environment variables）；②`-D`
+参数没加引号，PowerShell 把 `-Dwx.appid=xxx` 拆成了两段；③单独 `mvn -pl <module> test` 没带 `-am`，解析到本地仓库里过期的
+`wechat-core`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
+
+**Q：`Invalid appid` / `获取 access_token 失败`？**
+
+凭证本身错误、IP 不在白名单、或该账号没有对应权限集。`WechatApiException` 里会带 `errcode/errmsg` 与真实请求 URL。
+
+**Q：为什么 GET 接口的请求体变成了 query 参数？**
+
+Retrofit 不允许 `@GET` 携带 `@Body`，生成器对这类接口统一改成 `@Query`，并在参数注释里注明：
+「注：文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。」
+
+**Q：返回数据里字段全是 null？**
+
+多半是文档结构歧义（例如把数组标成 object）。生成器已用「返回示例」做类型纠偏；如果是手写接口，检查 `@JsonProperty`
+的名字是否与真实返回体一致，并确认 `FAIL_ON_UNKNOWN_PROPERTIES` 没有把字段吞掉。
+
+---
+
+## 八、参与贡献与反馈
 
 1. Fork 本仓库
-2. 新建 Feat_xxx 分支
-3. 提交代码
+2. 新建 `Feat_xxx` 分支
+3. 提交代码（新接口优先走生成器，保持注释与命名一致）
 4. 新建 Pull Request
 
-#### 反馈
-
-ngitfk@qq.com
+反馈：ngitfk@qq.com

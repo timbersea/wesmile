@@ -2,7 +2,6 @@ package com.qian.core;
 
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
-import okhttp3.logging.HttpLoggingInterceptor;
 import org.jetbrains.annotations.NotNull;
 import retrofit2.Retrofit;
 import retrofit2.converter.jackson.JacksonConverterFactory;
@@ -95,13 +94,8 @@ public class WeChat {
 
 
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
-                .addInterceptor(new com.qian.interceptor.WeChatTokenRetryInterceptor(this.appid, this.appSecret,
+                .addInterceptor(new WeChatTokenRetryInterceptor(this.appid, this.appSecret,
                         this.wxTokenStorage));
-        if (enableLog) {
-            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BODY);
-            builder.addInterceptor(logging);
-        }
         return builder.build();
     }
 

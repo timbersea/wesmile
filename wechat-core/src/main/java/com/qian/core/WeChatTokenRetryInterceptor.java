@@ -1,10 +1,7 @@
-package com.qian.interceptor;
+package com.qian.core;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.qian.core.WeChatTokenResp;
-import com.qian.core.WeChatTokenStorage;
-import com.qian.core.WechatApiException;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.Request;
@@ -131,7 +128,14 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
                 String bodyStr = resp.body().string();
                 WeChatTokenResp tokenResp = mapper.readValue(bodyStr, WeChatTokenResp.class);
                 String newToken = tokenResp.getAccess_token();
-                tokenStorage.saveToken(newToken, tokenResp.getExpires_in());
+                if (newToken == null || newToken.trim().isEmpty()) {
+                    // 换 token 失败（appid/secret 不对、IP 白名单等），直接抛出可读异常，不要拿 null 继续跑
+                    throw new WechatApiException(tokenResp.getErrcode(),
+                            "获取 access_token 失败: " + tokenResp.getErrmsg(),
+                            "https://api.weixin.qq.com/cgi-bin/token", null, bodyStr);
+                }
+                Integer expiresIn = tokenResp.getExpires_in();
+                tokenStorage.saveToken(newToken, expiresIn == null ? 7200 : expiresIn);
                 return newToken;
             }
         } finally {
