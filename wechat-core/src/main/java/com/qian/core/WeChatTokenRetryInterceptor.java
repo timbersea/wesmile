@@ -19,19 +19,50 @@ import java.util.concurrent.locks.ReentrantLock;
 public class WeChatTokenRetryInterceptor implements Interceptor {
 
     private static final int MAX_RETRY = 3;
+    /**
+     * 未显式指定 host 时的兜底域名
+     */
+    private static final String DEFAULT_API_HOST = "https://api.weixin.qq.com";
     private final ObjectMapper mapper = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     private final String appid;
     private final String secret;
     private final WeChatTokenStorage tokenStorage;
+    /**
+     * 换取 token 的基地址，来自 WeChat 初始化时传入的 apiHost
+     */
+    private final HttpUrl tokenBaseUrl;
     private final okhttp3.OkHttpClient tokenHttpClient;
     private final Lock refreshLock = new ReentrantLock();
 
     public WeChatTokenRetryInterceptor(String appid, String secret, WeChatTokenStorage tokenStorage) {
+        this(appid, secret, tokenStorage, DEFAULT_API_HOST);
+    }
+
+    public WeChatTokenRetryInterceptor(String appid, String secret, WeChatTokenStorage tokenStorage,
+                                       String apiHost) {
         this.appid = appid;
         this.secret = secret;
         this.tokenStorage = tokenStorage;
+        String host = apiHost == null || apiHost.trim().isEmpty() ? DEFAULT_API_HOST : apiHost.trim();
+        HttpUrl parsed = HttpUrl.parse(host);
+        if (parsed == null) {
+            throw new IllegalArgumentException("非法的 apiHost: " + apiHost);
+        }
+        this.tokenBaseUrl = parsed;
         this.tokenHttpClient = new okhttp3.OkHttpClient();
+    }
+
+    /**
+     * 换发 access_token 的地址，由初始化时的 host + 固定子路径拼出。
+     */
+    HttpUrl buildTokenUrl() {
+        return tokenBaseUrl.newBuilder()
+                .addPathSegments("cgi-bin/token")
+                .addQueryParameter("grant_type", "client_credential")
+                .addQueryParameter("appid", appid)
+                .addQueryParameter("secret", secret)
+                .build();
     }
 
     @SuppressWarnings("unchecked")
@@ -114,9 +145,7 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
             if (checkAgain != null) {
                 return checkAgain;
             }
-            String tokenUrl = "https://api.weixin.qq.com/cgi-bin/token?grant_type=client_credential"
-                    + "&appid=" + appid
-                    + "&secret=" + secret;
+            HttpUrl tokenUrl = buildTokenUrl();
             Request tokenReq = new Request.Builder()
                     .url(tokenUrl)
                     .get()
@@ -132,7 +161,7 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
                     // 换 token 失败（appid/secret 不对、IP 白名单等），直接抛出可读异常，不要拿 null 继续跑
                     throw new WechatApiException(tokenResp.getErrcode(),
                             "获取 access_token 失败: " + tokenResp.getErrmsg(),
-                            "https://api.weixin.qq.com/cgi-bin/token", null, bodyStr);
+                            tokenUrl.toString(), null, bodyStr);
                 }
                 Integer expiresIn = tokenResp.getExpires_in();
                 tokenStorage.saveToken(newToken, expiresIn == null ? 7200 : expiresIn);

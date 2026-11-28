@@ -43,8 +43,11 @@ public class WeChat {
                   boolean enableLog) {
         this.appid = appid;
         this.appSecret = appSecret;
-        this.apiHost = apiHost;
-        this.wxTokenStorage = wxTokenStorage;
+        this.apiHost = apiHost == null || apiHost.trim().isEmpty() ? DEFAULT_API_HOST : apiHost;
+        this.wxTokenStorage = wxTokenStorage == null ? new InMemoryWxTokenStorage() : wxTokenStorage;
+        this.enableLog = enableLog;
+        // 构造即初始化，否则 createService 会报“尚未初始化”，host 也传不进 token 拦截器
+        this.buildRetrofit();
     }
     // endregion
 
@@ -95,7 +98,7 @@ public class WeChat {
 
         OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .addInterceptor(new WeChatTokenRetryInterceptor(this.appid, this.appSecret,
-                        this.wxTokenStorage));
+                        this.wxTokenStorage, this.apiHost));
         return builder.build();
     }
 
