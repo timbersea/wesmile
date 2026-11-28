@@ -1,5 +1,6 @@
 package com.qian.core;
 
+import okhttp3.HttpUrl;
 import okhttp3.Request;
 import retrofit2.Call;
 import retrofit2.CallAdapter;
@@ -39,35 +40,78 @@ public class DirectCallAdapterFactory extends CallAdapter.Factory {
             public Object adapt(Call<Object> call) {
                 // retrofit 构建的原始请求：此时拦截器还没往里加 access_token 等参数
                 Request okRequest = call.request();
-
-                Response<Object> response;
                 try {
-                    response = call.execute();
-                } catch (WechatApiException e) {
-                    // 拦截器已判定业务错误并抛出，这里补一条日志后原样抛出
-                    CALL_LOGGER.logFailed(call, okRequest, e);
-                    throw e;
-                } catch (IOException e) {
-                    CALL_LOGGER.logFailed(call, okRequest, e);
-                    throw new WechatApiException(null, "call execute IO异常: " + e.getMessage(),
-                            okRequest.url().toString(), CALL_LOGGER.describeRequestBody(okRequest.body()), null);
+                    Response<Object> response;
+                    try {
+                        response = call.execute();
+                    } catch (WechatApiException e) {
+                        // 拦截器已判定业务错误：接口名/方法名/URL/请求体/响应体照样完整输出，再原样抛出
+                        String reqBodyStr = e.getRequestBody() != null
+                                ? e.getRequestBody() : CALL_LOGGER.describeRequestBody(okRequest.body());
+                        Request failedRequest = okRequest;
+                        HttpUrl failedUrl = e.getUrl() == null ? null : HttpUrl.parse(e.getUrl());
+                        if (failedUrl != null) {
+                            failedRequest = okRequest.newBuilder().url(failedUrl).build();
+                        }
+                        CALL_LOGGER.logCall(call, failedRequest, "失败(errcode=" + e.getErrcode() + ")",
+                                e.getHttpCode(), reqBodyStr, e.getResponseBody(), e);
+                        throw e;
+                    } catch (IOException e) {
+                        // 走到这里通常是响应体解析失败：请求其实已经发出去了，
+                        // 用拦截器记录的“真正发出的请求”打日志，才不会漏掉 access_token
+                        Request sentRequest = actualRequest(okRequest);
+                        String url = sentRequest.url().toString();
+                        String reqBodyStr = CALL_LOGGER.describeRequestBody(sentRequest.body());
+                        String reason = isParseError(e) ? "解析失败" : "异常";
+                        CALL_LOGGER.logCall(call, sentRequest, reason, null, reqBodyStr, null, e);
+                        throw new WechatApiException(null, (isParseError(e) ? "响应解析失败: " : "请求执行异常: ")
+                                + e.getMessage(), url, reqBodyStr, null);
+                    }
+
+                    // 拦截器执行后的真实请求（含 access_token 等 query 参数），url.toString() 即为最终地址
+                    Request sentRequest = actualRequest(okRequest, response);
+                    String url = sentRequest.url().toString();
+                    String reqBodyStr = CALL_LOGGER.describeRequestBody(sentRequest.body());
+
+                    if (!response.isSuccessful()) {
+                        String errBody = CALL_LOGGER.describeErrorBody(response.errorBody());
+                        CALL_LOGGER.logCall(call, sentRequest, "HTTP失败", response.code(), reqBodyStr, errBody, null);
+                        throw new WechatApiException(response.code(), null, "Http response is not successful",
+                                url, reqBodyStr, errBody);
+                    }
+
+                    CALL_LOGGER.logCall(call, sentRequest, "成功", response.code(), reqBodyStr,
+                            CALL_LOGGER.describeResponseBody(response.body()), null);
+                    // interceptor 已经做完 errcode、http 状态校验，直接返回解析好的实体
+                    return response.body();
+                } finally {
+                    WeChatTokenRetryInterceptor.clearLastSentRequest();
                 }
+            }
 
-                // 拦截器执行后的真实请求（含 access_token 等 query 参数），url.toString() 即为最终地址
-                Request sentRequest = response.raw() != null ? response.raw().request() : okRequest;
-                String url = sentRequest.url().toString();
-                String reqBodyStr = CALL_LOGGER.describeRequestBody(sentRequest.body());
+            /**
+             * 优先取拦截器记录的真实请求（含 access_token），拿不到再退回原始请求。
+             */
+            private Request actualRequest(Request okRequest) {
+                Request sent = WeChatTokenRetryInterceptor.lastSentRequest();
+                return sent != null ? sent : okRequest;
+            }
 
-                if (!response.isSuccessful()) {
-                    String errBody = CALL_LOGGER.describeErrorBody(response.errorBody());
-                    CALL_LOGGER.logHttpError(call, sentRequest, response.code(), errBody);
-                    throw new WechatApiException(response.code(), "Http response is not successful", url, reqBodyStr,
-                            errBody);
+            /**
+             * 优先取响应携带的真实请求，其次取拦截器记录，最后退回原始请求。
+             */
+            private Request actualRequest(Request okRequest, Response<Object> response) {
+                if (response != null && response.raw() != null && response.raw().request() != null) {
+                    return response.raw().request();
                 }
+                return actualRequest(okRequest);
+            }
 
-                CALL_LOGGER.logCompleted(call, sentRequest, response.code(), response.body());
-                // interceptor 已经做完 errcode、http 状态校验，直接返回解析好的实体
-                return response.body();
+            /**
+             * 是否为响应体反序列化失败（Jackson 的异常也是 IOException 的子类）。
+             */
+            private boolean isParseError(IOException e) {
+                return e instanceof com.fasterxml.jackson.core.JsonProcessingException;
             }
         };
     }

@@ -364,13 +364,13 @@ public interface WeChatBaseService {
          * 微信服务器IP地址列表
          */
         @JsonProperty("ip_list")
-        private String ipList;
+        private List<String> ipList;
 
-        public String getIpList() {
+        public List<String> getIpList() {
             return ipList;
         }
 
-        public void setIpList(String ipList) {
+        public void setIpList(List<String> ipList) {
             this.ipList = ipList;
         }
     }

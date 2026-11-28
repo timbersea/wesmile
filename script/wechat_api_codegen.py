@@ -98,6 +98,12 @@ BINARY_PATHS = {
     "cgi-bin/media/get/jssdk",
 }
 
+# 文档表格把参数标为“请求体”，但接口实际只从 query 读取的路径
+# （clear_quota/v2 传 JSON body 会返回 41002 appid missing）
+QUERY_ONLY_PATHS = {
+    "cgi-bin/clear_quota/v2",
+}
+
 # 需要补充说明的接口
 NOTES = {
     "cgi-bin/media/get": "图片、语音素材直接返回文件流；视频素材返回 JSON（video_url），需按实际业务处理。",
@@ -603,9 +609,18 @@ def parse_detail(md):
 
 EXAMPLE_TYPES = {}
 
+# 文档参数表类型标注有误、按官方返回示例应为数组的字段：key 为 (路径, 字段名)
+FIELD_TYPE_OVERRIDES = {
+    # getcallbackip 文档把 ip_list 标成 string，实际返回 JSON 数组
+    (("cgi-bin/getcallbackip",), "ip_list"): "List<String>",
+}
+
 
 def field_type(fld, path, tables, used_names, request, prefix=""):
     name = (fld.get("参数名") or "").strip()
+    override = FIELD_TYPE_OVERRIDES.get((tuple(path), name))
+    if override:
+        return override
     t = (fld.get("类型") or "").strip().lower()
     child = tables.get(path + (name,))
     # 文档参数表与返回示例冲突时以示例为准（数组被误标成 object 之类）
@@ -875,14 +890,18 @@ def gen_interface(group, entries, force_class=None):
 
         req_cls = None
         extra_note = None
+        query_only = path_key in QUERY_ONLY_PATHS
         if req_fields:
-            if info["method"] == "GET" and not info["multipart"]:
-                # Retrofit 不允许 GET 携带 @Body，改为 Query 参数
+            if query_only or (info["method"] == "GET" and not info["multipart"]):
+                # 接口实际按 query 传参（或 Retrofit 不允许 GET 携带 @Body），改为 Query 参数
                 for f in req_fields:
                     jt = "Integer" if (f.get("类型") or "").lower() in ("number", "integer") else "String"
                     params.append('@Query("%s") %s %s' % (f["参数名"], jt, sanitize_field(f["参数名"])))
                     test_args.append(sample_expr(f, jt, class_name))
-                extra_note = "文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。"
+                if query_only:
+                    extra_note = "官方文档表格标注该参数位于请求体，但接口实际按 query 传参（官方示例亦为 query），故使用 @Query 传递。"
+                else:
+                    extra_note = "文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。"
             else:
                 if info["multipart"]:
                     for f in req_fields:

@@ -66,11 +66,8 @@ class WeChatShopCommonServiceTest extends TestBase {
 
     @Test
     void clearQuotaByAppSecret() {
-        WeChatShopCommonService.WeChatClearQuotaByAppSecretReq req =
-                new WeChatShopCommonService.WeChatClearQuotaByAppSecretReq();
-        req.setAppid(appid);
-        req.setAppsecret("test");
-        WeChatShopCommonService.WeChatClearQuotaByAppSecretResp resp = service.clearQuotaByAppSecret(req);
+        WeChatShopCommonService.WeChatClearQuotaByAppSecretResp resp =
+                service.clearQuotaByAppSecret(appid, appsecret);
         assertNotNull(resp);
     }
 
