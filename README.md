@@ -22,6 +22,7 @@ Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手�
 | `wechat-channels`         | `com.qian.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                           | 14 / 49             |
 | `wechat-channels-shop`    | `com.qian.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                  | 46 / 291            |
 | `wechat-conversation-ai`  | `com.qian.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                | 3 / 6（手写）           |
+| `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                               | 无代码                |
 
 测试覆盖：五个生成模块采用「一方法一测试」（共 913 个 `@Test`），手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6
 个）覆盖关键链路，全部直连微信线上接口。
@@ -83,7 +84,7 @@ Java 8 目标字节码（本机用 JDK 17 编译验证）、Retrofit 2.9.0、OkH
 ### 2. 编译
 
 ```bash
-mvn clean test-compile          # 全量编译（含测试代码，不跑测试）
+mvn -fae clean test compile          # 全量编译（含测试代码，不跑测试）
 mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会一起构建依赖的 wechat-core
 ```
 
@@ -100,7 +101,7 @@ mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会�
 
 编译测试安装,注意因为API众多，正确参数无法完全覆盖，可以添加-DskipTests=true 跳过全部测试,直接install
 ```bash
-mvn -pl wechat-open-platform -am test install \
+mvn -fae -pl wechat-open-platform -am test install \
   -Dwx.componentAppid=你的component_appid \
   -Dwx.componentAppsecret=你的component_appsecret \
   -Dwx.appid=你的appid \
@@ -116,6 +117,29 @@ mvn -pl wechat-open-platform -am test install \
 ```bash
 mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getupstreammsgdist "-Dsurefire.failIfNoSpecifiedTests=false"
 ```
+
+### 5. 测试报告
+
+每个业务模块各自生成一份 surefire 报告：
+
+```
+<module>/target/site/surefire-report.html     # 该模块的用例明细
+<module>/target/surefire-reports/             # 原始数据（*.txt / TEST-*.xml）
+<module>/target/site/jacoco/index.html        # 覆盖率
+```
+
+根目录 `mvn test` 结束后，还会在最后一个模块 `wechat-report` 里汇总出一张总报告：
+
+```
+target/site/surefire-report.html
+```
+
+总报告包含用例总数、失败/错误/跳过、总耗时、按模块汇总表，以及每个失败用例的 `类名#方法名` 和报错首行（展开就能看到 `errcode`、`rid`、URL）。
+
+* `wechat-report` 必须排在 `<modules>` 最后，Maven 才能读到前面所有模块的测试结果；
+* 汇总由 `script/aggregate_surefire.py` 完成，需要本机有 `python`；没有 python 时只告警不中断构建，也可手动执行
+  `python script/aggregate_surefire.py` 重新生成；
+* 报告只读 `target/surefire-reports`，不会重跑测试，`-DskipTests` 之后生成的是空报告。
 
 ---
 
