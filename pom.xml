@@ -27,6 +27,9 @@
         <module>wechat-channels-shop</module>
         <module>wechat-channels</module>
         <module>wechat-conversation-ai</module>
+        <!-- 必须放在最后：汇总前面所有模块的单元测试结果 -->
+        <module>wechat-report</module>
+        <module>wechat-pay</module>
     </modules>
 
     <dependencyManagement>
@@ -80,6 +83,19 @@
     </dependencyManagement>
 
     <build>
+        <!--
+          测试日志配置统一放在仓库根目录 config/ 下，各模块不再自带 src/test/resources/logback.xml。
+          maven.multiModuleProjectDirectory 由 mvn 启动脚本设置为仓库根目录（找不到 .mvn 时取当前目录），
+          因此在仓库根执行 mvn 即可让所有模块把 config/logback-test.xml 复制到 target/test-classes。
+        -->
+        <testResources>
+            <testResource>
+                <directory>${maven.multiModuleProjectDirectory}/config</directory>
+            </testResource>
+            <testResource>
+                <directory>${project.basedir}/src/test/resources</directory>
+            </testResource>
+        </testResources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
