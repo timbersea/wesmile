@@ -12,17 +12,20 @@ class WeChatPayMiniProgramServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryOrderByTransactionId() {
-        assertEndpoint(WeChatPayMiniProgramService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id/{transaction_id}");
+        assertEndpoint(WeChatPayMiniProgramService.class, "queryOrderByTransactionId", GET.class, "/v3/pay" +
+                "/transactions/id/{transaction_id}");
     }
 
     @Test
     void closeOrder() {
-        assertEndpoint(WeChatPayMiniProgramService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}/close");
+        assertEndpoint(WeChatPayMiniProgramService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade" +
+                "-no/{out_trade_no}/close");
     }
 
     @Test
     void queryOrderByOutTradeNo() {
-        assertEndpoint(WeChatPayMiniProgramService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayMiniProgramService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions" +
+                "/out-trade-no/{out_trade_no}");
     }
 
     @Test

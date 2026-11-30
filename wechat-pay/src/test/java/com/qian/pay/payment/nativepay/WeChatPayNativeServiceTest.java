@@ -17,16 +17,19 @@ class WeChatPayNativeServiceTest extends PayApiContractTestSupport {
 
     @Test
     void closeOrder() {
-        assertEndpoint(WeChatPayNativeService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}/close");
+        assertEndpoint(WeChatPayNativeService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no" +
+                "/{out_trade_no}/close");
     }
 
     @Test
     void queryOrderByOutTradeNo() {
-        assertEndpoint(WeChatPayNativeService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayNativeService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out" +
+                "-trade-no/{out_trade_no}");
     }
 
     @Test
     void queryOrderByTransactionId() {
-        assertEndpoint(WeChatPayNativeService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id/{transaction_id}");
+        assertEndpoint(WeChatPayNativeService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id" +
+                "/{transaction_id}");
     }
 }

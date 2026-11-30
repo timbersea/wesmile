@@ -1,9 +1,10 @@
 package com.qian.pay.payment.ai;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
+
+import java.util.List;
 
 /**
  * 微信支付 - AI支付
@@ -41,6 +42,26 @@ public interface WeChatPayAiPayService {
              */
             @JsonProperty("skill_info")
             private SkillInfo skillInfo;
+            /**
+             * 【支付类型】当前支持的取值： GOODS_PAY：商品付费，即按商业支付订单付费。
+             */
+            @JsonProperty("pay_type")
+            private String payType;
+            /**
+             * 【付费方式】当前支持的取值： AUTH_AND_PAY：授权即支付，当前仅支持该方式。
+             */
+            @JsonProperty("pay_mode")
+            private String payMode;
+            /**
+             * 【授权超时时间】Unix 秒级时间戳字符串，用户须在该时间之前完成授权，最长 15 分钟。该时间同时作为应答返回的 payment_code 的有效期（仅为请求字段，应答不回显）。示例：1747901100
+             */
+            @JsonProperty("expires_at")
+            private String expiresAt;
+            /**
+             * 【支付信息列表】支付信息列表，至少传入 1 条。
+             */
+            @JsonProperty("pay_items")
+            private List<PayItems> payItems;
 
             public SkillInfo getSkillInfo() {
                 return skillInfo;
@@ -50,12 +71,6 @@ public interface WeChatPayAiPayService {
                 this.skillInfo = skillInfo;
             }
 
-            /**
-             * 【支付类型】当前支持的取值： GOODS_PAY：商品付费，即按商业支付订单付费。
-             */
-            @JsonProperty("pay_type")
-            private String payType;
-
             public String getPayType() {
                 return payType;
             }
@@ -63,12 +78,6 @@ public interface WeChatPayAiPayService {
             public void setPayType(String payType) {
                 this.payType = payType;
             }
-
-            /**
-             * 【付费方式】当前支持的取值： AUTH_AND_PAY：授权即支付，当前仅支持该方式。
-             */
-            @JsonProperty("pay_mode")
-            private String payMode;
 
             public String getPayMode() {
                 return payMode;
@@ -78,12 +87,6 @@ public interface WeChatPayAiPayService {
                 this.payMode = payMode;
             }
 
-            /**
-             * 【授权超时时间】Unix 秒级时间戳字符串，用户须在该时间之前完成授权，最长 15 分钟。该时间同时作为应答返回的 payment_code 的有效期（仅为请求字段，应答不回显）。示例：1747901100
-             */
-            @JsonProperty("expires_at")
-            private String expiresAt;
-
             public String getExpiresAt() {
                 return expiresAt;
             }
@@ -91,12 +94,6 @@ public interface WeChatPayAiPayService {
             public void setExpiresAt(String expiresAt) {
                 this.expiresAt = expiresAt;
             }
-
-            /**
-             * 【支付信息列表】支付信息列表，至少传入 1 条。
-             */
-            @JsonProperty("pay_items")
-            private List<PayItems> payItems;
 
             public List<PayItems> getPayItems() {
                 return payItems;
@@ -113,6 +110,11 @@ public interface WeChatPayAiPayService {
                  */
                 @JsonProperty("skill_id")
                 private String skillId;
+                /**
+                 * 【Skill 版本号】Skill 的版本号。SKILLHUB 平台必填。示例：1.0.0
+                 */
+                @JsonProperty("skill_version")
+                private String skillVersion;
 
                 public String getSkillId() {
                     return skillId;
@@ -121,12 +123,6 @@ public interface WeChatPayAiPayService {
                 public void setSkillId(String skillId) {
                     this.skillId = skillId;
                 }
-
-                /**
-                 * 【Skill 版本号】Skill 的版本号。SKILLHUB 平台必填。示例：1.0.0
-                 */
-                @JsonProperty("skill_version")
-                private String skillVersion;
 
                 public String getSkillVersion() {
                     return skillVersion;
@@ -144,6 +140,11 @@ public interface WeChatPayAiPayService {
                  */
                 @JsonProperty("product_id")
                 private String productId;
+                /**
+                 * 【支付信息】支付信息对象。
+                 */
+                @JsonProperty("pay_data")
+                private PayData payData;
 
                 public String getProductId() {
                     return productId;
@@ -152,12 +153,6 @@ public interface WeChatPayAiPayService {
                 public void setProductId(String productId) {
                     this.productId = productId;
                 }
-
-                /**
-                 * 【支付信息】支付信息对象。
-                 */
-                @JsonProperty("pay_data")
-                private PayData payData;
 
                 public PayData getPayData() {
                     return payData;
@@ -174,6 +169,11 @@ public interface WeChatPayAiPayService {
                      */
                     @JsonProperty("type")
                     private String type;
+                    /**
+                     * 【支付信息内容】按 type 填入对应下单接口的返回值。
+                     */
+                    @JsonProperty("value")
+                    private String value;
 
                     public String getType() {
                         return type;
@@ -182,12 +182,6 @@ public interface WeChatPayAiPayService {
                     public void setType(String type) {
                         this.type = type;
                     }
-
-                    /**
-                     * 【支付信息内容】按 type 填入对应下单接口的返回值。
-                     */
-                    @JsonProperty("value")
-                    private String value;
 
                     public String getValue() {
                         return value;

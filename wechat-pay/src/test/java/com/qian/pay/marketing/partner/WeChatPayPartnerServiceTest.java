@@ -17,6 +17,7 @@ class WeChatPayPartnerServiceTest extends PayApiContractTestSupport {
 
     @Test
     void buildPartnership() {
-        assertEndpoint(WeChatPayPartnerService.class, "buildPartnership", POST.class, "/v3/marketing/partnerships/build");
+        assertEndpoint(WeChatPayPartnerService.class, "buildPartnership", POST.class, "/v3/marketing/partnerships" +
+                "/build");
     }
 }

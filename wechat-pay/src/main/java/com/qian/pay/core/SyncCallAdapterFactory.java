@@ -1,14 +1,14 @@
 package com.qian.pay.core;
 
-import java.io.IOException;
-import java.lang.annotation.Annotation;
-import java.lang.reflect.Type;
-
 import okhttp3.Request;
 import retrofit2.Call;
 import retrofit2.CallAdapter;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+
+import java.io.IOException;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Type;
 
 /**
  * 同步直连适配器：接口方法声明为返回实体（而不是 {@code Call<T>}），调用时同步执行并直接返回结果。

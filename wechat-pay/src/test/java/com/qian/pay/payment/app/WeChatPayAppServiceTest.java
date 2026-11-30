@@ -12,12 +12,14 @@ class WeChatPayAppServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryOrderByOutTradeNo() {
-        assertEndpoint(WeChatPayAppService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayAppService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out" +
+                "-trade-no/{out_trade_no}");
     }
 
     @Test
     void queryOrderByTransactionId() {
-        assertEndpoint(WeChatPayAppService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id/{transaction_id}");
+        assertEndpoint(WeChatPayAppService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id" +
+                "/{transaction_id}");
     }
 
     @Test
@@ -27,6 +29,7 @@ class WeChatPayAppServiceTest extends PayApiContractTestSupport {
 
     @Test
     void closeOrder() {
-        assertEndpoint(WeChatPayAppService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}/close");
+        assertEndpoint(WeChatPayAppService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no" +
+                "/{out_trade_no}/close");
     }
 }

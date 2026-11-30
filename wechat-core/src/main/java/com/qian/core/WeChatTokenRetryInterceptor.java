@@ -35,6 +35,11 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
             "/cgi-bin/component/clear_quota/v2",
             "/cgi-bin/component/api_component_token",
     };
+    /**
+     * 当前线程最后一次真正发出的请求。
+     * 解析响应体失败时（此时异常里没有 URL），调用适配器可据此拿到带 access_token 的真实 URL。
+     */
+    private static final ThreadLocal<Request> LAST_SENT_REQUEST = new ThreadLocal<>();
     private final ObjectMapper mapper = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     private final String appid;
@@ -46,11 +51,6 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
     private final HttpUrl tokenBaseUrl;
     private final okhttp3.OkHttpClient tokenHttpClient;
     private final Lock refreshLock = new ReentrantLock();
-    /**
-     * 当前线程最后一次真正发出的请求。
-     * 解析响应体失败时（此时异常里没有 URL），调用适配器可据此拿到带 access_token 的真实 URL。
-     */
-    private static final ThreadLocal<Request> LAST_SENT_REQUEST = new ThreadLocal<>();
 
     public WeChatTokenRetryInterceptor(String appid, String secret, WeChatTokenStorage tokenStorage) {
         this(appid, secret, tokenStorage, DEFAULT_API_HOST);
@@ -86,14 +86,6 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
     }
 
     /**
-     * 统一出口：记录真正发出的请求后再交给后续责任链。
-     */
-    private Response proceed(Chain chain, Request request) throws IOException {
-        LAST_SENT_REQUEST.set(request);
-        return chain.proceed(request);
-    }
-
-    /**
      * 判断该路径是否属于“自身不需要 access_token”的接口。
      *
      * @param path 请求路径，如 /cgi-bin/clear_quota/v2
@@ -109,6 +101,14 @@ public class WeChatTokenRetryInterceptor implements Interceptor {
             }
         }
         return false;
+    }
+
+    /**
+     * 统一出口：记录真正发出的请求后再交给后续责任链。
+     */
+    private Response proceed(Chain chain, Request request) throws IOException {
+        LAST_SENT_REQUEST.set(request);
+        return chain.proceed(request);
     }
 
     /**

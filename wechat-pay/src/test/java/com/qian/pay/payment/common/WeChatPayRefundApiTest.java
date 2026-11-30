@@ -17,11 +17,13 @@ class WeChatPayRefundApiTest extends PayApiContractTestSupport {
 
     @Test
     void queryRefund() {
-        assertEndpoint(WeChatPayRefundApi.class, "queryRefund", GET.class, "/v3/refund/domestic/refunds/{out_refund_no}");
+        assertEndpoint(WeChatPayRefundApi.class, "queryRefund", GET.class, "/v3/refund/domestic/refunds" +
+                "/{out_refund_no}");
     }
 
     @Test
     void applyAbnormalRefund() {
-        assertEndpoint(WeChatPayRefundApi.class, "applyAbnormalRefund", POST.class, "/v3/refund/domestic/refunds/{refund_id}/apply-abnormal-refund");
+        assertEndpoint(WeChatPayRefundApi.class, "applyAbnormalRefund", POST.class, "/v3/refund/domestic/refunds" +
+                "/{refund_id}/apply-abnormal-refund");
     }
 }

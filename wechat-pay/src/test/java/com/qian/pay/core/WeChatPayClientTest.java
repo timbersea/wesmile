@@ -1,18 +1,5 @@
 package com.qian.pay.core;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
-import java.security.KeyPair;
-import java.security.KeyPairGenerator;
-
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -26,6 +13,19 @@ import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * 端到端验证客户端：签名头、JSON 序列化、错误码映射、204 空应答。
@@ -41,44 +41,6 @@ class WeChatPayClientTest {
     private static volatile String lastPath;
     private static volatile String lastAuthorization;
     private static volatile String lastRequestBody;
-
-    interface DemoService {
-
-        @GET("/v3/demo/{id}")
-        DemoResp get(@Path("id") String id, @Query("mchid") String mchid);
-
-        @POST("/v3/demo")
-        DemoResp post(@Body DemoReq req);
-
-        @POST("/v3/demo/close")
-        Void close();
-    }
-
-    static class DemoReq {
-        @JsonProperty("out_trade_no")
-        private String outTradeNo;
-
-        public String getOutTradeNo() {
-            return outTradeNo;
-        }
-
-        public void setOutTradeNo(String outTradeNo) {
-            this.outTradeNo = outTradeNo;
-        }
-    }
-
-    static class DemoResp {
-        @JsonProperty("appid")
-        private String appid;
-
-        public String getAppid() {
-            return appid;
-        }
-
-        public void setAppid(String appid) {
-            this.appid = appid;
-        }
-    }
 
     @BeforeAll
     static void setUp() throws Exception {
@@ -156,10 +118,58 @@ class WeChatPayClientTest {
         assertNull(service.close());
     }
 
+    interface DemoService {
+
+        @GET("/v3/demo/{id}")
+        DemoResp get(@Path("id") String id, @Query("mchid") String mchid);
+
+        @POST("/v3/demo")
+        DemoResp post(@Body DemoReq req);
+
+        @POST("/v3/demo/close")
+        Void close();
+    }
+
+    static class DemoReq {
+        @JsonProperty("out_trade_no")
+        private String outTradeNo;
+
+        public String getOutTradeNo() {
+            return outTradeNo;
+        }
+
+        public void setOutTradeNo(String outTradeNo) {
+            this.outTradeNo = outTradeNo;
+        }
+    }
+
+    static class DemoResp {
+        @JsonProperty("appid")
+        private String appid;
+
+        public String getAppid() {
+            return appid;
+        }
+
+        public void setAppid(String appid) {
+            this.appid = appid;
+        }
+    }
+
     /**
      * 记录请求并返回预设应答
      */
     static class StubHandler implements HttpHandler {
+        private static String read(InputStream in) throws IOException {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[1024];
+            int len;
+            while ((len = in.read(chunk)) != -1) {
+                buffer.write(chunk, 0, len);
+            }
+            return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
+        }
+
         @Override
         public void handle(HttpExchange exchange) throws IOException {
             lastPath = exchange.getRequestURI().getPath()
@@ -179,16 +189,6 @@ class WeChatPayClientTest {
                 }
             }
             exchange.close();
-        }
-
-        private static String read(InputStream in) throws IOException {
-            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
-            byte[] chunk = new byte[1024];
-            int len;
-            while ((len = in.read(chunk)) != -1) {
-                buffer.write(chunk, 0, len);
-            }
-            return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 }

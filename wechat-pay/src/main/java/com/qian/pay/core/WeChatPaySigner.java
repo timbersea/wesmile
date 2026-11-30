@@ -2,9 +2,9 @@ package com.qian.pay.core;
 
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
+import java.security.PublicKey;
 import java.security.Signature;
 import java.security.cert.X509Certificate;
-import java.security.PublicKey;
 import java.util.Base64;
 import java.util.UUID;
 
@@ -35,26 +35,6 @@ public class WeChatPaySigner {
     }
 
     /**
-     * 生成 Authorization 头
-     *
-     * @param method HTTP 方法，如 GET、POST
-     * @param url    path + query，必须以 / 开头
-     * @param body   请求体 JSON，GET 或空 body 传 ""
-     */
-    public String authorization(String method, String url, String body) {
-        long timestamp = System.currentTimeMillis() / 1000;
-        String nonce = nonce();
-        String message = buildMessage(method, url, timestamp, nonce, body);
-        String signature = sign(message);
-        return SCHEMA + " "
-                + "mchid=\"" + config.getMchId() + "\","
-                + "nonce_str=\"" + nonce + "\","
-                + "signature=\"" + signature + "\","
-                + "timestamp=\"" + timestamp + "\","
-                + "serial_no=\"" + config.getSerialNo() + "\"";
-    }
-
-    /**
      * 构造待签名串
      */
     public static String buildMessage(String method, String url, long timestamp, String nonce, String body) {
@@ -76,6 +56,33 @@ public class WeChatPaySigner {
     }
 
     /**
+     * 32 位随机串
+     */
+    public static String nonce() {
+        return UUID.randomUUID().toString().replace("-", "");
+    }
+
+    /**
+     * 生成 Authorization 头
+     *
+     * @param method HTTP 方法，如 GET、POST
+     * @param url    path + query，必须以 / 开头
+     * @param body   请求体 JSON，GET 或空 body 传 ""
+     */
+    public String authorization(String method, String url, String body) {
+        long timestamp = System.currentTimeMillis() / 1000;
+        String nonce = nonce();
+        String message = buildMessage(method, url, timestamp, nonce, body);
+        String signature = sign(message);
+        return SCHEMA + " "
+                + "mchid=\"" + config.getMchId() + "\","
+                + "nonce_str=\"" + nonce + "\","
+                + "signature=\"" + signature + "\","
+                + "timestamp=\"" + timestamp + "\","
+                + "serial_no=\"" + config.getSerialNo() + "\"";
+    }
+
+    /**
      * RSA-SHA256 签名并 Base64 编码
      */
     public String sign(String message) {
@@ -87,13 +94,6 @@ public class WeChatPaySigner {
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException("微信支付请求签名失败", e);
         }
-    }
-
-    /**
-     * 32 位随机串
-     */
-    public static String nonce() {
-        return UUID.randomUUID().toString().replace("-", "");
     }
 
     // region 验签

@@ -12,21 +12,25 @@ class WeChatPayScoreParkingServiceTest extends PayApiContractTestSupport {
 
     @Test
     void createParkingEntry() {
-        assertEndpoint(WeChatPayScoreParkingService.class, "createParkingEntry", POST.class, "/v3/vehicle/parking/parkings");
+        assertEndpoint(WeChatPayScoreParkingService.class, "createParkingEntry", POST.class, "/v3/vehicle/parking" +
+                "/parkings");
     }
 
     @Test
     void queryParkingOrder() {
-        assertEndpoint(WeChatPayScoreParkingService.class, "queryParkingOrder", GET.class, "/v3/vehicle/transactions/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayScoreParkingService.class, "queryParkingOrder", GET.class, "/v3/vehicle/transactions" +
+                "/out-trade-no/{out_trade_no}");
     }
 
     @Test
     void queryParkingService() {
-        assertEndpoint(WeChatPayScoreParkingService.class, "queryParkingService", GET.class, "/v3/vehicle/parking/services/find");
+        assertEndpoint(WeChatPayScoreParkingService.class, "queryParkingService", GET.class, "/v3/vehicle/parking" +
+                "/services/find");
     }
 
     @Test
     void acceptParkingDeduction() {
-        assertEndpoint(WeChatPayScoreParkingService.class, "acceptParkingDeduction", POST.class, "/v3/vehicle/transactions/parking");
+        assertEndpoint(WeChatPayScoreParkingService.class, "acceptParkingDeduction", POST.class, "/v3/vehicle" +
+                "/transactions/parking");
     }
 }

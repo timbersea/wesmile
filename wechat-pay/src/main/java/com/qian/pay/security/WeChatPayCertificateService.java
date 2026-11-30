@@ -1,8 +1,9 @@
 package com.qian.pay.security;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 import retrofit2.http.GET;
+
+import java.util.List;
 
 /**
  * 微信支付 - 平台证书
@@ -13,7 +14,8 @@ import retrofit2.http.GET;
 public interface WeChatPayCertificateService {
 
     /**
-     * 提示 如果自行实现验证平台签名逻辑的话，需要注意以下事项: - 程序实现定期更新平台证书的逻辑，不要硬编码验证应答消息签名的平台证书。 - 定期调用该接口，间隔时间小于12 小时。 - 加密请求消息中的敏感信息时，使用最新的平台证书（即：证书启用时间较晚的证书）。 - 首次下载证书，可以使用微信支付提供的证书下载工具。 - 该接口没有query参数或者pat…
+     * 提示 如果自行实现验证平台签名逻辑的话，需要注意以下事项: - 程序实现定期更新平台证书的逻辑，不要硬编码验证应答消息签名的平台证书。 - 定期调用该接口，间隔时间小于12 小时。 -
+     * 加密请求消息中的敏感信息时，使用最新的平台证书（即：证书启用时间较晚的证书）。 - 首次下载证书，可以使用微信支付提供的证书下载工具。 - 该接口没有query参数或者pat…
      */
     @GET("/v3/certificates")
     DownloadCertificatesResp downloadCertificates();
@@ -40,6 +42,21 @@ public interface WeChatPayCertificateService {
              */
             @JsonProperty("serial_no")
             private String serialNo;
+            /**
+             * 【证书启用时间】 启用证书的时间，时间格式为RFC3339。每个平台证书的启用时间是固定的。
+             */
+            @JsonProperty("effective_time")
+            private Long effectiveTime;
+            /**
+             * 【证书弃用时间】 弃用证书的时间，时间格式为RFC3339。更换平台证书前，会提前24小时修改老证书的弃用时间，接口返回新老两个平台证书。更换完成后，接口会返回最新的平台证书。
+             */
+            @JsonProperty("expire_time")
+            private Long expireTime;
+            /**
+             * 【证书信息】 证书内容
+             */
+            @JsonProperty("encrypt_certificate")
+            private EncryptCertificate encryptCertificate;
 
             public String getSerialNo() {
                 return serialNo;
@@ -49,12 +66,6 @@ public interface WeChatPayCertificateService {
                 this.serialNo = serialNo;
             }
 
-            /**
-             * 【证书启用时间】 启用证书的时间，时间格式为RFC3339。每个平台证书的启用时间是固定的。
-             */
-            @JsonProperty("effective_time")
-            private Long effectiveTime;
-
             public Long getEffectiveTime() {
                 return effectiveTime;
             }
@@ -63,12 +74,6 @@ public interface WeChatPayCertificateService {
                 this.effectiveTime = effectiveTime;
             }
 
-            /**
-             * 【证书弃用时间】 弃用证书的时间，时间格式为RFC3339。更换平台证书前，会提前24小时修改老证书的弃用时间，接口返回新老两个平台证书。更换完成后，接口会返回最新的平台证书。
-             */
-            @JsonProperty("expire_time")
-            private Long expireTime;
-
             public Long getExpireTime() {
                 return expireTime;
             }
@@ -76,12 +81,6 @@ public interface WeChatPayCertificateService {
             public void setExpireTime(Long expireTime) {
                 this.expireTime = expireTime;
             }
-
-            /**
-             * 【证书信息】 证书内容
-             */
-            @JsonProperty("encrypt_certificate")
-            private EncryptCertificate encryptCertificate;
 
             public EncryptCertificate getEncryptCertificate() {
                 return encryptCertificate;
@@ -98,6 +97,21 @@ public interface WeChatPayCertificateService {
                  */
                 @JsonProperty("algorithm")
                 private String algorithm;
+                /**
+                 * 【加密证书的随机串】 对应到加密算法中的IV。
+                 */
+                @JsonProperty("nonce")
+                private String nonce;
+                /**
+                 * 【加密证书的附加数据】 加密证书的附加数据，固定为“certificate"。
+                 */
+                @JsonProperty("associated_data")
+                private String associatedData;
+                /**
+                 * 【加密后的证书内容】 使用API KEY和上述参数，可以解密出平台证书的明文。证书明文为PEM格式。（注意：更换证书时会出现PEM格式中的证书失效时间与接口返回的证书弃用时间不一致的情况）
+                 */
+                @JsonProperty("ciphertext")
+                private String ciphertext;
 
                 public String getAlgorithm() {
                     return algorithm;
@@ -107,12 +121,6 @@ public interface WeChatPayCertificateService {
                     this.algorithm = algorithm;
                 }
 
-                /**
-                 * 【加密证书的随机串】 对应到加密算法中的IV。
-                 */
-                @JsonProperty("nonce")
-                private String nonce;
-
                 public String getNonce() {
                     return nonce;
                 }
@@ -121,12 +129,6 @@ public interface WeChatPayCertificateService {
                     this.nonce = nonce;
                 }
 
-                /**
-                 * 【加密证书的附加数据】 加密证书的附加数据，固定为“certificate"。
-                 */
-                @JsonProperty("associated_data")
-                private String associatedData;
-
                 public String getAssociatedData() {
                     return associatedData;
                 }
@@ -134,12 +136,6 @@ public interface WeChatPayCertificateService {
                 public void setAssociatedData(String associatedData) {
                     this.associatedData = associatedData;
                 }
-
-                /**
-                 * 【加密后的证书内容】 使用API KEY和上述参数，可以解密出平台证书的明文。证书明文为PEM格式。（注意：更换证书时会出现PEM格式中的证书失效时间与接口返回的证书弃用时间不一致的情况）
-                 */
-                @JsonProperty("ciphertext")
-                private String ciphertext;
 
                 public String getCiphertext() {
                     return ciphertext;

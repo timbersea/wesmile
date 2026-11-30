@@ -1,16 +1,14 @@
 package com.qian.pay.core;
 
-import java.io.IOException;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-
-
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
 import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+
+import java.io.IOException;
 
 /**
  * 应答处理拦截器：
@@ -29,6 +27,11 @@ public class WeChatPayResponseInterceptor implements Interceptor {
     public WeChatPayResponseInterceptor(WeChatPayConfig config, WeChatPaySigner signer) {
         this.config = config;
         this.signer = signer;
+    }
+
+    private static String text(JsonNode node, String field) {
+        JsonNode value = node.get(field);
+        return value == null || value.isNull() ? null : value.asText();
     }
 
     @Override
@@ -99,11 +102,6 @@ public class WeChatPayResponseInterceptor implements Interceptor {
         }
         return new WeChatPayApiException(response.code(), code, detail,
                 request.url().toString(), reqBody, bodyString);
-    }
-
-    private static String text(JsonNode node, String field) {
-        JsonNode value = node.get(field);
-        return value == null || value.isNull() ? null : value.asText();
     }
 }
 

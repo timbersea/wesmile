@@ -1,13 +1,14 @@
 package com.qian.pay.marketing.staff;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
+
+import java.util.List;
 
 /**
  * 微信支付 - 支付即服务
@@ -36,10 +37,13 @@ public interface WeChatPayServiceStaffService {
     Void updateGuide(@Path("guide_id") String guideId, @Body UpdateGuideReq req);
 
     /**
-     * 用于查询已注册的服务人员ID等信息。 注意： 个人微信商家 1. 传入门店ID，查询该门店下的所有已注册服务人员的信息（每次查询不可超过10条） 2. 传入服务人员的工号（服务人员注册时填写）或手机号，查询单个服务人员的信息。 企业微信商家 1. 传入门店ID，查询该门店下的所有已注册服务人员的信息（每次查询不可超过10条） 2. 传入服务人员的企业微信员工…
+     * 用于查询已注册的服务人员ID等信息。 注意： 个人微信商家 1. 传入门店ID，查询该门店下的所有已注册服务人员的信息（每次查询不可超过10条） 2.
+     * 传入服务人员的工号（服务人员注册时填写）或手机号，查询单个服务人员的信息。 企业微信商家 1. 传入门店ID，查询该门店下的所有已注册服务人员的信息（每次查询不可超过10条） 2. 传入服务人员的企业微信员工…
      */
     @GET("/v3/smartguide/guides")
-    QueryGuidesResp queryGuides(@Query("store_id") Long storeId, @Query("userid") String userid, @Query("mobile") String mobile, @Query("work_id") String workId, @Query("limit") Long limit, @Query("offset") Long offset);
+    QueryGuidesResp queryGuides(@Query("store_id") Long storeId, @Query("userid") String userid,
+                                @Query("mobile") String mobile, @Query("work_id") String workId,
+                                @Query("limit") Long limit, @Query("offset") Long offset);
 
     class CreateGuideReq {
         /**
@@ -47,6 +51,43 @@ public interface WeChatPayServiceStaffService {
          */
         @JsonProperty("corpid")
         private String corpid;
+        /**
+         * 【门店ID】 门店在微信支付商户平台的唯一标识
+         */
+        @JsonProperty("store_id")
+        private Long storeId;
+        /**
+         * 【企业微信的员工ID】 员工在商户企业微信通讯录使用的唯一标识
+         */
+        @JsonProperty("userid")
+        private String userid;
+        /**
+         * 【企业微信的员工姓名】 员工在商户企业微信通讯录上的姓名，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考
+         * 获取平台证书序列号、 平台证书加密敏感信息指引
+         */
+        @JsonProperty("name")
+        private String name;
+        /**
+         * 【手机号码】 员工在商户企业微信通讯录上设置的手机号码，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考
+         * 获取平台证书序列号、 平台证书加密敏感信息指引
+         */
+        @JsonProperty("mobile")
+        private String mobile;
+        /**
+         * 【员工个人二维码URL】 员工在商户企业微信通讯录上的二维码串
+         */
+        @JsonProperty("qr_code")
+        private String qrCode;
+        /**
+         * 【头像URL】 员工在商户企业微信通讯录上头像的URL
+         */
+        @JsonProperty("avatar")
+        private String avatar;
+        /**
+         * 【群二维码URL】 员工所在的企业微信群的“群活码”二维码
+         */
+        @JsonProperty("group_qrcode")
+        private String groupQrcode;
 
         public String getCorpid() {
             return corpid;
@@ -56,12 +97,6 @@ public interface WeChatPayServiceStaffService {
             this.corpid = corpid;
         }
 
-        /**
-         * 【门店ID】 门店在微信支付商户平台的唯一标识
-         */
-        @JsonProperty("store_id")
-        private Long storeId;
-
         public Long getStoreId() {
             return storeId;
         }
@@ -69,12 +104,6 @@ public interface WeChatPayServiceStaffService {
         public void setStoreId(Long storeId) {
             this.storeId = storeId;
         }
-
-        /**
-         * 【企业微信的员工ID】 员工在商户企业微信通讯录使用的唯一标识
-         */
-        @JsonProperty("userid")
-        private String userid;
 
         public String getUserid() {
             return userid;
@@ -84,12 +113,6 @@ public interface WeChatPayServiceStaffService {
             this.userid = userid;
         }
 
-        /**
-         * 【企业微信的员工姓名】 员工在商户企业微信通讯录上的姓名，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考 获取平台证书序列号、 平台证书加密敏感信息指引
-         */
-        @JsonProperty("name")
-        private String name;
-
         public String getName() {
             return name;
         }
@@ -97,12 +120,6 @@ public interface WeChatPayServiceStaffService {
         public void setName(String name) {
             this.name = name;
         }
-
-        /**
-         * 【手机号码】 员工在商户企业微信通讯录上设置的手机号码，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考 获取平台证书序列号、 平台证书加密敏感信息指引
-         */
-        @JsonProperty("mobile")
-        private String mobile;
 
         public String getMobile() {
             return mobile;
@@ -112,12 +129,6 @@ public interface WeChatPayServiceStaffService {
             this.mobile = mobile;
         }
 
-        /**
-         * 【员工个人二维码URL】 员工在商户企业微信通讯录上的二维码串
-         */
-        @JsonProperty("qr_code")
-        private String qrCode;
-
         public String getQrCode() {
             return qrCode;
         }
@@ -126,12 +137,6 @@ public interface WeChatPayServiceStaffService {
             this.qrCode = qrCode;
         }
 
-        /**
-         * 【头像URL】 员工在商户企业微信通讯录上头像的URL
-         */
-        @JsonProperty("avatar")
-        private String avatar;
-
         public String getAvatar() {
             return avatar;
         }
@@ -139,12 +144,6 @@ public interface WeChatPayServiceStaffService {
         public void setAvatar(String avatar) {
             this.avatar = avatar;
         }
-
-        /**
-         * 【群二维码URL】 员工所在的企业微信群的“群活码”二维码
-         */
-        @JsonProperty("group_qrcode")
-        private String groupQrcode;
 
         public String getGroupQrcode() {
             return groupQrcode;
@@ -192,10 +191,32 @@ public interface WeChatPayServiceStaffService {
 
     class UpdateGuideReq {
         /**
-         * 【服务人员姓名】需更新的服务人员姓名，不更新不需传入，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考 获取平台证书序列号、 平台证书加密敏感信息指引
+         * 【服务人员姓名】需更新的服务人员姓名，不更新不需传入，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考
+         * 获取平台证书序列号、 平台证书加密敏感信息指引
          */
         @JsonProperty("name")
         private String name;
+        /**
+         * 【服务人员手机号码】需更新的服务人员手机号码，不更新不需传入，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考
+         * 获取平台证书序列号、 平台证书加密敏感信息指引
+         */
+        @JsonProperty("mobile")
+        private String mobile;
+        /**
+         * 【服务人员二维码URL】 需更新的服务人员二维码，不更新不需传入 企业微信商家适用，个人微信商家不可用
+         */
+        @JsonProperty("qr_code")
+        private String qrCode;
+        /**
+         * 【服务人员头像URL】 需更新的服务人员头像URL，不更新不需传入
+         */
+        @JsonProperty("avatar")
+        private String avatar;
+        /**
+         * 【群二维码URL】 需更新的服务人员所在的企业微信群的“群活码”二维码串
+         */
+        @JsonProperty("group_qrcode")
+        private String groupQrcode;
 
         public String getName() {
             return name;
@@ -205,12 +226,6 @@ public interface WeChatPayServiceStaffService {
             this.name = name;
         }
 
-        /**
-         * 【服务人员手机号码】需更新的服务人员手机号码，不更新不需传入，该字段需要使用微信支付公钥加密（推荐），请参考 获取微信支付公钥ID说明 以及 微信支付公钥加密敏感信息指引，也可以使用微信支付平台证书公钥加密，参考 获取平台证书序列号、 平台证书加密敏感信息指引
-         */
-        @JsonProperty("mobile")
-        private String mobile;
-
         public String getMobile() {
             return mobile;
         }
@@ -218,12 +233,6 @@ public interface WeChatPayServiceStaffService {
         public void setMobile(String mobile) {
             this.mobile = mobile;
         }
-
-        /**
-         * 【服务人员二维码URL】 需更新的服务人员二维码，不更新不需传入 企业微信商家适用，个人微信商家不可用
-         */
-        @JsonProperty("qr_code")
-        private String qrCode;
 
         public String getQrCode() {
             return qrCode;
@@ -233,12 +242,6 @@ public interface WeChatPayServiceStaffService {
             this.qrCode = qrCode;
         }
 
-        /**
-         * 【服务人员头像URL】 需更新的服务人员头像URL，不更新不需传入
-         */
-        @JsonProperty("avatar")
-        private String avatar;
-
         public String getAvatar() {
             return avatar;
         }
@@ -246,12 +249,6 @@ public interface WeChatPayServiceStaffService {
         public void setAvatar(String avatar) {
             this.avatar = avatar;
         }
-
-        /**
-         * 【群二维码URL】 需更新的服务人员所在的企业微信群的“群活码”二维码串
-         */
-        @JsonProperty("group_qrcode")
-        private String groupQrcode;
 
         public String getGroupQrcode() {
             return groupQrcode;
@@ -269,6 +266,21 @@ public interface WeChatPayServiceStaffService {
          */
         @JsonProperty("data")
         private List<Data> data;
+        /**
+         * 【服务人员数量】 符合条件筛选的服务人员数量
+         */
+        @JsonProperty("total_count")
+        private Long totalCount;
+        /**
+         * 【最大资源条数】 该次请求可返回的最大资源条数，不大于10
+         */
+        @JsonProperty("limit")
+        private Long limit;
+        /**
+         * 【请求资源起始位置】 该次请求资源的起始位置，默认值为0
+         */
+        @JsonProperty("offset")
+        private Long offset;
 
         public List<Data> getData() {
             return data;
@@ -278,12 +290,6 @@ public interface WeChatPayServiceStaffService {
             this.data = data;
         }
 
-        /**
-         * 【服务人员数量】 符合条件筛选的服务人员数量
-         */
-        @JsonProperty("total_count")
-        private Long totalCount;
-
         public Long getTotalCount() {
             return totalCount;
         }
@@ -292,12 +298,6 @@ public interface WeChatPayServiceStaffService {
             this.totalCount = totalCount;
         }
 
-        /**
-         * 【最大资源条数】 该次请求可返回的最大资源条数，不大于10
-         */
-        @JsonProperty("limit")
-        private Long limit;
-
         public Long getLimit() {
             return limit;
         }
@@ -305,12 +305,6 @@ public interface WeChatPayServiceStaffService {
         public void setLimit(Long limit) {
             this.limit = limit;
         }
-
-        /**
-         * 【请求资源起始位置】 该次请求资源的起始位置，默认值为0
-         */
-        @JsonProperty("offset")
-        private Long offset;
 
         public Long getOffset() {
             return offset;
@@ -327,6 +321,31 @@ public interface WeChatPayServiceStaffService {
              */
             @JsonProperty("guide_id")
             private String guideId;
+            /**
+             * 【门店ID】 门店在微信支付商户平台的唯一标识
+             */
+            @JsonProperty("store_id")
+            private Long storeId;
+            /**
+             * 【服务人员姓名】员工在商户企业微信通讯录上的姓名，该字段需进行解密处理，具体解密方法详见 如何使用API证书解密敏感字段
+             */
+            @JsonProperty("name")
+            private String name;
+            /**
+             * 【手机号码】服务人员通过小程序注册时填写的手机号码，使用微信商家不返回，该字段需进行解密处理，具体解密方法详见 如何使用API证书解密敏感字段
+             */
+            @JsonProperty("mobile")
+            private String mobile;
+            /**
+             * 【企业微信的员工ID】 员工在商户企业微信通讯录使用的唯一标识，使用微信商家不返回
+             */
+            @JsonProperty("userid")
+            private String userid;
+            /**
+             * 【工号】 服务人员通过小程序注册时填写的工号，使用微信商家不返回
+             */
+            @JsonProperty("work_id")
+            private String workId;
 
             public String getGuideId() {
                 return guideId;
@@ -336,12 +355,6 @@ public interface WeChatPayServiceStaffService {
                 this.guideId = guideId;
             }
 
-            /**
-             * 【门店ID】 门店在微信支付商户平台的唯一标识
-             */
-            @JsonProperty("store_id")
-            private Long storeId;
-
             public Long getStoreId() {
                 return storeId;
             }
@@ -349,12 +362,6 @@ public interface WeChatPayServiceStaffService {
             public void setStoreId(Long storeId) {
                 this.storeId = storeId;
             }
-
-            /**
-             * 【服务人员姓名】员工在商户企业微信通讯录上的姓名，该字段需进行解密处理，具体解密方法详见 如何使用API证书解密敏感字段
-             */
-            @JsonProperty("name")
-            private String name;
 
             public String getName() {
                 return name;
@@ -364,12 +371,6 @@ public interface WeChatPayServiceStaffService {
                 this.name = name;
             }
 
-            /**
-             * 【手机号码】服务人员通过小程序注册时填写的手机号码，使用微信商家不返回，该字段需进行解密处理，具体解密方法详见 如何使用API证书解密敏感字段
-             */
-            @JsonProperty("mobile")
-            private String mobile;
-
             public String getMobile() {
                 return mobile;
             }
@@ -378,12 +379,6 @@ public interface WeChatPayServiceStaffService {
                 this.mobile = mobile;
             }
 
-            /**
-             * 【企业微信的员工ID】 员工在商户企业微信通讯录使用的唯一标识，使用微信商家不返回
-             */
-            @JsonProperty("userid")
-            private String userid;
-
             public String getUserid() {
                 return userid;
             }
@@ -391,12 +386,6 @@ public interface WeChatPayServiceStaffService {
             public void setUserid(String userid) {
                 this.userid = userid;
             }
-
-            /**
-             * 【工号】 服务人员通过小程序注册时填写的工号，使用微信商家不返回
-             */
-            @JsonProperty("work_id")
-            private String workId;
 
             public String getWorkId() {
                 return workId;

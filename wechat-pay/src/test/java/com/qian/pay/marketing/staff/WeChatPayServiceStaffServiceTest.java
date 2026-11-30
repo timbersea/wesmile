@@ -18,12 +18,14 @@ class WeChatPayServiceStaffServiceTest extends PayApiContractTestSupport {
 
     @Test
     void assignGuide() {
-        assertEndpoint(WeChatPayServiceStaffService.class, "assignGuide", POST.class, "/v3/smartguide/guides/{guide_id}/assign");
+        assertEndpoint(WeChatPayServiceStaffService.class, "assignGuide", POST.class, "/v3/smartguide/guides" +
+                "/{guide_id}/assign");
     }
 
     @Test
     void updateGuide() {
-        assertEndpoint(WeChatPayServiceStaffService.class, "updateGuide", PATCH.class, "/v3/smartguide/guides/{guide_id}");
+        assertEndpoint(WeChatPayServiceStaffService.class, "updateGuide", PATCH.class, "/v3/smartguide/guides" +
+                "/{guide_id}");
     }
 
     @Test

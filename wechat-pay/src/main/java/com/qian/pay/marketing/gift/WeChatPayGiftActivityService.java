@@ -1,7 +1,6 @@
 package com.qian.pay.marketing.gift;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 import retrofit2.http.Body;
@@ -11,6 +10,8 @@ import retrofit2.http.POST;
 import retrofit2.http.Part;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
+
+import java.util.List;
 
 /**
  * 微信支付 - 支付有礼
@@ -36,13 +37,15 @@ public interface WeChatPayGiftActivityService {
      * 使用场景：商户创建活动后，可以通过该接口查询支付有礼的发券商户号，用于管理活动。 可调用商户：商户/服务商/渠道商
      */
     @GET("/v3/marketing/paygiftactivity/activities/{activity_id}/merchants")
-    GetActivityMerchantsResp getActivityMerchants(@Path("activity_id") String activityId, @Query("offset") Long offset, @Query("limit") Long limit);
+    GetActivityMerchantsResp getActivityMerchants(@Path("activity_id") String activityId,
+                                                  @Query("offset") Long offset, @Query("limit") Long limit);
 
     /**
      * 使用场景：商户创建活动后，可以通过该接口删除支付有礼的发券商户号，用于管理活动。 可调用商户：商户/服务商/渠道商
      */
     @POST("/v3/marketing/paygiftactivity/activities/{activity_id}/merchants/delete")
-    DeleteActivityMerchantsResp deleteActivityMerchants(@Path("activity_id") String activityId, @Body DeleteActivityMerchantsReq req);
+    DeleteActivityMerchantsResp deleteActivityMerchants(@Path("activity_id") String activityId,
+                                                        @Body DeleteActivityMerchantsReq req);
 
     /**
      * 使用场景：商户可以通过该接口停止支付有礼活动。 可调用商户：商户/服务商/渠道商
@@ -54,19 +57,24 @@ public interface WeChatPayGiftActivityService {
      * 使用场景：商户创建活动后，可以通过该接口增加支付有礼的发券商户号，用于管理活动。 可调用商户：商户/服务商/渠道商
      */
     @POST("/v3/marketing/paygiftactivity/activities/{activity_id}/merchants/add")
-    AddActivityMerchantsResp addActivityMerchants(@Path("activity_id") String activityId, @Body AddActivityMerchantsReq req);
+    AddActivityMerchantsResp addActivityMerchants(@Path("activity_id") String activityId,
+                                                  @Body AddActivityMerchantsReq req);
 
     /**
      * 使用场景：商户创建活动后，可以通过该接口查询支付有礼的活动指定商品，用于管理活动。 可调用商户：商户/服务商/渠道商
      */
     @GET("/v3/marketing/paygiftactivity/activities/{activity_id}/goods")
-    GetActivityGoodsResp getActivityGoods(@Path("activity_id") String activityId, @Query("offset") Long offset, @Query("limit") Long limit);
+    GetActivityGoodsResp getActivityGoods(@Path("activity_id") String activityId, @Query("offset") Long offset,
+                                          @Query("limit") Long limit);
 
     /**
      * 使用场景：商户根据一定过滤条件，查询已创建的支付有礼活动。 可调用商户：商户/服务商/渠道商
      */
     @GET("/v3/marketing/paygiftactivity/activities")
-    QueryPayGiftActivitiesResp queryPayGiftActivities(@Query("offset") Long offset, @Query("limit") Long limit, @Query("activity_name") String activityName, @Query("activity_status") String activityStatus, @Query("award_type") String awardType);
+    QueryPayGiftActivitiesResp queryPayGiftActivities(@Query("offset") Long offset, @Query("limit") Long limit,
+                                                      @Query("activity_name") String activityName, @Query(
+                                                              "activity_status") String activityStatus, @Query(
+                                                                      "award_type") String awardType);
 
     /**
      * 通过本接口上传图片后可获得图片url地址。图片url可在微信支付营销相关的API使用，包括商家券、代金券、支付有礼等。 接口频率：100/min
@@ -81,6 +89,62 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("activity_id")
         private String activityId;
+        /**
+         * 【活动类型】 活动类型 可选取值： FULL_SEND_ACT_TYPE: 满额送 STEP_SEND_ACT_TYPE: 阶梯送 SPECIFIC_SEND_ACT_TYPE: 满A送B
+         */
+        @JsonProperty("activity_type")
+        private String activityType;
+        /**
+         * 【活动基本信息】 创建活动时录入的基本信息
+         */
+        @JsonProperty("activity_base_info")
+        private ActivityBaseInfo activityBaseInfo;
+        /**
+         * 【活动奖品发放规则】 奖品派送规则，分别对应满送、阶梯送、满A送B中的一种
+         */
+        @JsonProperty("award_send_rule")
+        private AwardSendRule awardSendRule;
+        /**
+         * 【活动高级设置】 创建时传入的高级设置信息
+         */
+        @JsonProperty("advanced_setting")
+        private AdvancedSetting advancedSetting;
+        /**
+         * 【活动状态】 活动当前状态枚举值 可选取值： ACT_STATUS_UNKNOWN: 状态未知 CREATE_ACT_STATUS: 已创建 ONGOING_ACT_STATUS: 运行中
+         * TERMINATE_ACT_STATUS: 已终止 STOP_ACT_STATUS: 已暂停 OVER_TIME_ACT_STAT…
+         */
+        @JsonProperty("activity_status")
+        private String activityStatus;
+        /**
+         * 【创建商户号】 创建商户号
+         */
+        @JsonProperty("creator_merchant_id")
+        private String creatorMerchantId;
+        /**
+         * 【所属商户号】 所属商户号
+         */
+        @JsonProperty("belong_merchant_id")
+        private String belongMerchantId;
+        /**
+         * 【活动暂停时间】 活动暂停时间
+         */
+        @JsonProperty("pause_time")
+        private String pauseTime;
+        /**
+         * 【活动恢复时间】 活动恢复时间
+         */
+        @JsonProperty("recovery_time")
+        private String recoveryTime;
+        /**
+         * 【活动创建时间】 活动创建时间
+         */
+        @JsonProperty("create_time")
+        private String createTime;
+        /**
+         * 【活动更新时间】 活动更新时间
+         */
+        @JsonProperty("update_time")
+        private String updateTime;
 
         public String getActivityId() {
             return activityId;
@@ -90,12 +154,6 @@ public interface WeChatPayGiftActivityService {
             this.activityId = activityId;
         }
 
-        /**
-         * 【活动类型】 活动类型 可选取值： FULL_SEND_ACT_TYPE: 满额送 STEP_SEND_ACT_TYPE: 阶梯送 SPECIFIC_SEND_ACT_TYPE: 满A送B
-         */
-        @JsonProperty("activity_type")
-        private String activityType;
-
         public String getActivityType() {
             return activityType;
         }
@@ -103,12 +161,6 @@ public interface WeChatPayGiftActivityService {
         public void setActivityType(String activityType) {
             this.activityType = activityType;
         }
-
-        /**
-         * 【活动基本信息】 创建活动时录入的基本信息
-         */
-        @JsonProperty("activity_base_info")
-        private ActivityBaseInfo activityBaseInfo;
 
         public ActivityBaseInfo getActivityBaseInfo() {
             return activityBaseInfo;
@@ -118,12 +170,6 @@ public interface WeChatPayGiftActivityService {
             this.activityBaseInfo = activityBaseInfo;
         }
 
-        /**
-         * 【活动奖品发放规则】 奖品派送规则，分别对应满送、阶梯送、满A送B中的一种
-         */
-        @JsonProperty("award_send_rule")
-        private AwardSendRule awardSendRule;
-
         public AwardSendRule getAwardSendRule() {
             return awardSendRule;
         }
@@ -131,12 +177,6 @@ public interface WeChatPayGiftActivityService {
         public void setAwardSendRule(AwardSendRule awardSendRule) {
             this.awardSendRule = awardSendRule;
         }
-
-        /**
-         * 【活动高级设置】 创建时传入的高级设置信息
-         */
-        @JsonProperty("advanced_setting")
-        private AdvancedSetting advancedSetting;
 
         public AdvancedSetting getAdvancedSetting() {
             return advancedSetting;
@@ -146,12 +186,6 @@ public interface WeChatPayGiftActivityService {
             this.advancedSetting = advancedSetting;
         }
 
-        /**
-         * 【活动状态】 活动当前状态枚举值 可选取值： ACT_STATUS_UNKNOWN: 状态未知 CREATE_ACT_STATUS: 已创建 ONGOING_ACT_STATUS: 运行中 TERMINATE_ACT_STATUS: 已终止 STOP_ACT_STATUS: 已暂停 OVER_TIME_ACT_STAT…
-         */
-        @JsonProperty("activity_status")
-        private String activityStatus;
-
         public String getActivityStatus() {
             return activityStatus;
         }
@@ -159,12 +193,6 @@ public interface WeChatPayGiftActivityService {
         public void setActivityStatus(String activityStatus) {
             this.activityStatus = activityStatus;
         }
-
-        /**
-         * 【创建商户号】 创建商户号
-         */
-        @JsonProperty("creator_merchant_id")
-        private String creatorMerchantId;
 
         public String getCreatorMerchantId() {
             return creatorMerchantId;
@@ -174,12 +202,6 @@ public interface WeChatPayGiftActivityService {
             this.creatorMerchantId = creatorMerchantId;
         }
 
-        /**
-         * 【所属商户号】 所属商户号
-         */
-        @JsonProperty("belong_merchant_id")
-        private String belongMerchantId;
-
         public String getBelongMerchantId() {
             return belongMerchantId;
         }
@@ -187,12 +209,6 @@ public interface WeChatPayGiftActivityService {
         public void setBelongMerchantId(String belongMerchantId) {
             this.belongMerchantId = belongMerchantId;
         }
-
-        /**
-         * 【活动暂停时间】 活动暂停时间
-         */
-        @JsonProperty("pause_time")
-        private String pauseTime;
 
         public String getPauseTime() {
             return pauseTime;
@@ -202,12 +218,6 @@ public interface WeChatPayGiftActivityService {
             this.pauseTime = pauseTime;
         }
 
-        /**
-         * 【活动恢复时间】 活动恢复时间
-         */
-        @JsonProperty("recovery_time")
-        private String recoveryTime;
-
         public String getRecoveryTime() {
             return recoveryTime;
         }
@@ -216,12 +226,6 @@ public interface WeChatPayGiftActivityService {
             this.recoveryTime = recoveryTime;
         }
 
-        /**
-         * 【活动创建时间】 活动创建时间
-         */
-        @JsonProperty("create_time")
-        private String createTime;
-
         public String getCreateTime() {
             return createTime;
         }
@@ -229,12 +233,6 @@ public interface WeChatPayGiftActivityService {
         public void setCreateTime(String createTime) {
             this.createTime = createTime;
         }
-
-        /**
-         * 【活动更新时间】 活动更新时间
-         */
-        @JsonProperty("update_time")
-        private String updateTime;
 
         public String getUpdateTime() {
             return updateTime;
@@ -251,6 +249,57 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("activity_name")
             private String activityName;
+            /**
+             * 【活动副标题】 活动副标题
+             */
+            @JsonProperty("activity_second_title")
+            private String activitySecondTitle;
+            /**
+             * 【商户logo】 商户logo，送出优惠券时展示
+             */
+            @JsonProperty("merchant_logo_url")
+            private String merchantLogoUrl;
+            /**
+             * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
+             */
+            @JsonProperty("background_color")
+            private String backgroundColor;
+            /**
+             * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
+             */
+            @JsonProperty("begin_time")
+            private String beginTime;
+            /**
+             * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
+             */
+            @JsonProperty("end_time")
+            private String endTime;
+            /**
+             * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
+             */
+            @JsonProperty("available_periods")
+            private AvailablePeriods availablePeriods;
+            /**
+             * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
+             */
+            @JsonProperty("out_request_no")
+            private String outRequestNo;
+            /**
+             * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP:
+             * 引导用户前往小程序消费
+             */
+            @JsonProperty("delivery_purpose")
+            private String deliveryPurpose;
+            /**
+             * 【商家小程序appid】 投放目的为跳转小程序时必填
+             */
+            @JsonProperty("mini_programs_appid")
+            private String miniProgramsAppid;
+            /**
+             * 【商家小程序path】 投放目的为跳转小程序必填
+             */
+            @JsonProperty("mini_programs_path")
+            private String miniProgramsPath;
 
             public String getActivityName() {
                 return activityName;
@@ -260,12 +309,6 @@ public interface WeChatPayGiftActivityService {
                 this.activityName = activityName;
             }
 
-            /**
-             * 【活动副标题】 活动副标题
-             */
-            @JsonProperty("activity_second_title")
-            private String activitySecondTitle;
-
             public String getActivitySecondTitle() {
                 return activitySecondTitle;
             }
@@ -273,12 +316,6 @@ public interface WeChatPayGiftActivityService {
             public void setActivitySecondTitle(String activitySecondTitle) {
                 this.activitySecondTitle = activitySecondTitle;
             }
-
-            /**
-             * 【商户logo】 商户logo，送出优惠券时展示
-             */
-            @JsonProperty("merchant_logo_url")
-            private String merchantLogoUrl;
 
             public String getMerchantLogoUrl() {
                 return merchantLogoUrl;
@@ -288,12 +325,6 @@ public interface WeChatPayGiftActivityService {
                 this.merchantLogoUrl = merchantLogoUrl;
             }
 
-            /**
-             * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
-             */
-            @JsonProperty("background_color")
-            private String backgroundColor;
-
             public String getBackgroundColor() {
                 return backgroundColor;
             }
@@ -301,12 +332,6 @@ public interface WeChatPayGiftActivityService {
             public void setBackgroundColor(String backgroundColor) {
                 this.backgroundColor = backgroundColor;
             }
-
-            /**
-             * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
-             */
-            @JsonProperty("begin_time")
-            private String beginTime;
 
             public String getBeginTime() {
                 return beginTime;
@@ -316,12 +341,6 @@ public interface WeChatPayGiftActivityService {
                 this.beginTime = beginTime;
             }
 
-            /**
-             * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
-             */
-            @JsonProperty("end_time")
-            private String endTime;
-
             public String getEndTime() {
                 return endTime;
             }
@@ -329,12 +348,6 @@ public interface WeChatPayGiftActivityService {
             public void setEndTime(String endTime) {
                 this.endTime = endTime;
             }
-
-            /**
-             * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
-             */
-            @JsonProperty("available_periods")
-            private AvailablePeriods availablePeriods;
 
             public AvailablePeriods getAvailablePeriods() {
                 return availablePeriods;
@@ -344,12 +357,6 @@ public interface WeChatPayGiftActivityService {
                 this.availablePeriods = availablePeriods;
             }
 
-            /**
-             * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
-             */
-            @JsonProperty("out_request_no")
-            private String outRequestNo;
-
             public String getOutRequestNo() {
                 return outRequestNo;
             }
@@ -357,12 +364,6 @@ public interface WeChatPayGiftActivityService {
             public void setOutRequestNo(String outRequestNo) {
                 this.outRequestNo = outRequestNo;
             }
-
-            /**
-             * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP: 引导用户前往小程序消费
-             */
-            @JsonProperty("delivery_purpose")
-            private String deliveryPurpose;
 
             public String getDeliveryPurpose() {
                 return deliveryPurpose;
@@ -372,12 +373,6 @@ public interface WeChatPayGiftActivityService {
                 this.deliveryPurpose = deliveryPurpose;
             }
 
-            /**
-             * 【商家小程序appid】 投放目的为跳转小程序时必填
-             */
-            @JsonProperty("mini_programs_appid")
-            private String miniProgramsAppid;
-
             public String getMiniProgramsAppid() {
                 return miniProgramsAppid;
             }
@@ -385,12 +380,6 @@ public interface WeChatPayGiftActivityService {
             public void setMiniProgramsAppid(String miniProgramsAppid) {
                 this.miniProgramsAppid = miniProgramsAppid;
             }
-
-            /**
-             * 【商家小程序path】 投放目的为跳转小程序必填
-             */
-            @JsonProperty("mini_programs_path")
-            private String miniProgramsPath;
 
             public String getMiniProgramsPath() {
                 return miniProgramsPath;
@@ -407,6 +396,11 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("available_time")
                 private List<AvailableTime> availableTime;
+                /**
+                 * 【每日可用时间】 每日可用时间
+                 */
+                @JsonProperty("available_day_time")
+                private List<AvailableDayTime> availableDayTime;
 
                 public List<AvailableTime> getAvailableTime() {
                     return availableTime;
@@ -415,12 +409,6 @@ public interface WeChatPayGiftActivityService {
                 public void setAvailableTime(List<AvailableTime> availableTime) {
                     this.availableTime = availableTime;
                 }
-
-                /**
-                 * 【每日可用时间】 每日可用时间
-                 */
-                @JsonProperty("available_day_time")
-                private List<AvailableDayTime> availableDayTime;
 
                 public List<AvailableDayTime> getAvailableDayTime() {
                     return availableDayTime;
@@ -437,6 +425,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("begin_time")
                     private String beginTime;
+                    /**
+                     * 【可用结束时间】 可用结束时间
+                     */
+                    @JsonProperty("end_time")
+                    private String endTime;
 
                     public String getBeginTime() {
                         return beginTime;
@@ -445,12 +438,6 @@ public interface WeChatPayGiftActivityService {
                     public void setBeginTime(String beginTime) {
                         this.beginTime = beginTime;
                     }
-
-                    /**
-                     * 【可用结束时间】 可用结束时间
-                     */
-                    @JsonProperty("end_time")
-                    private String endTime;
 
                     public String getEndTime() {
                         return endTime;
@@ -468,6 +455,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("begin_day_time")
                     private String beginDayTime;
+                    /**
+                     * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
+                     */
+                    @JsonProperty("end_day_time")
+                    private String endDayTime;
 
                     public String getBeginDayTime() {
                         return beginDayTime;
@@ -476,12 +468,6 @@ public interface WeChatPayGiftActivityService {
                     public void setBeginDayTime(String beginDayTime) {
                         this.beginDayTime = beginDayTime;
                     }
-
-                    /**
-                     * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
-                     */
-                    @JsonProperty("end_day_time")
-                    private String endDayTime;
 
                     public String getEndDayTime() {
                         return endDayTime;
@@ -517,6 +503,32 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("transaction_amount_minimum")
                 private Long transactionAmountMinimum;
+                /**
+                 * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
+                 */
+                @JsonProperty("send_content")
+                private String sendContent;
+                /**
+                 * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
+                 */
+                @JsonProperty("award_type")
+                private String awardType;
+                /**
+                 * 【奖品基本信息列表】 奖品基本信息列表
+                 */
+                @JsonProperty("award_list")
+                private List<AwardList> awardList;
+                /**
+                 * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值： IN_SEVICE_COUPON_MERCHANT:
+                 * 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
+                 */
+                @JsonProperty("merchant_option")
+                private String merchantOption;
+                /**
+                 * 【发券商户号】 发券商户号，列表
+                 */
+                @JsonProperty("merchant_id_list")
+                private List<String> merchantIdList;
 
                 public Long getTransactionAmountMinimum() {
                     return transactionAmountMinimum;
@@ -526,12 +538,6 @@ public interface WeChatPayGiftActivityService {
                     this.transactionAmountMinimum = transactionAmountMinimum;
                 }
 
-                /**
-                 * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
-                 */
-                @JsonProperty("send_content")
-                private String sendContent;
-
                 public String getSendContent() {
                     return sendContent;
                 }
@@ -539,12 +545,6 @@ public interface WeChatPayGiftActivityService {
                 public void setSendContent(String sendContent) {
                     this.sendContent = sendContent;
                 }
-
-                /**
-                 * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
-                 */
-                @JsonProperty("award_type")
-                private String awardType;
 
                 public String getAwardType() {
                     return awardType;
@@ -554,12 +554,6 @@ public interface WeChatPayGiftActivityService {
                     this.awardType = awardType;
                 }
 
-                /**
-                 * 【奖品基本信息列表】 奖品基本信息列表
-                 */
-                @JsonProperty("award_list")
-                private List<AwardList> awardList;
-
                 public List<AwardList> getAwardList() {
                     return awardList;
                 }
@@ -568,12 +562,6 @@ public interface WeChatPayGiftActivityService {
                     this.awardList = awardList;
                 }
 
-                /**
-                 * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值： IN_SEVICE_COUPON_MERCHANT: 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
-                 */
-                @JsonProperty("merchant_option")
-                private String merchantOption;
-
                 public String getMerchantOption() {
                     return merchantOption;
                 }
@@ -581,12 +569,6 @@ public interface WeChatPayGiftActivityService {
                 public void setMerchantOption(String merchantOption) {
                     this.merchantOption = merchantOption;
                 }
-
-                /**
-                 * 【发券商户号】 发券商户号，列表
-                 */
-                @JsonProperty("merchant_id_list")
-                private List<String> merchantIdList;
 
                 public List<String> getMerchantIdList() {
                     return merchantIdList;
@@ -603,6 +585,16 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("stock_id")
                     private String stockId;
+                    /**
+                     * 【奖品原始图（大图）】 奖品大图，必填
+                     */
+                    @JsonProperty("original_image_url")
+                    private String originalImageUrl;
+                    /**
+                     * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
+                     */
+                    @JsonProperty("thumbnail_url")
+                    private String thumbnailUrl;
 
                     public String getStockId() {
                         return stockId;
@@ -612,12 +604,6 @@ public interface WeChatPayGiftActivityService {
                         this.stockId = stockId;
                     }
 
-                    /**
-                     * 【奖品原始图（大图）】 奖品大图，必填
-                     */
-                    @JsonProperty("original_image_url")
-                    private String originalImageUrl;
-
                     public String getOriginalImageUrl() {
                         return originalImageUrl;
                     }
@@ -625,12 +611,6 @@ public interface WeChatPayGiftActivityService {
                     public void setOriginalImageUrl(String originalImageUrl) {
                         this.originalImageUrl = originalImageUrl;
                     }
-
-                    /**
-                     * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
-                     */
-                    @JsonProperty("thumbnail_url")
-                    private String thumbnailUrl;
 
                     public String getThumbnailUrl() {
                         return thumbnailUrl;
@@ -646,10 +626,31 @@ public interface WeChatPayGiftActivityService {
 
         class AdvancedSetting {
             /**
-             * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户 DELIVERY_MEMBER_PERSON: 会员用户
+             * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户
+             * DELIVERY_MEMBER_PERSON: 会员用户
              */
             @JsonProperty("delivery_user_category")
             private String deliveryUserCategory;
+            /**
+             * 【商家会员appid】 当投放用户类别为会员用户时必填
+             */
+            @JsonProperty("merchant_member_appid")
+            private String merchantMemberAppid;
+            /**
+             * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
+             */
+            @JsonProperty("payment_mode")
+            private PaymentMode paymentMode;
+            /**
+             * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
+             */
+            @JsonProperty("payment_method_information")
+            private PaymentMethodInformation paymentMethodInformation;
+            /**
+             * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
+             */
+            @JsonProperty("goods_tags")
+            private List<String> goodsTags;
 
             public String getDeliveryUserCategory() {
                 return deliveryUserCategory;
@@ -659,12 +660,6 @@ public interface WeChatPayGiftActivityService {
                 this.deliveryUserCategory = deliveryUserCategory;
             }
 
-            /**
-             * 【商家会员appid】 当投放用户类别为会员用户时必填
-             */
-            @JsonProperty("merchant_member_appid")
-            private String merchantMemberAppid;
-
             public String getMerchantMemberAppid() {
                 return merchantMemberAppid;
             }
@@ -672,12 +667,6 @@ public interface WeChatPayGiftActivityService {
             public void setMerchantMemberAppid(String merchantMemberAppid) {
                 this.merchantMemberAppid = merchantMemberAppid;
             }
-
-            /**
-             * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
-             */
-            @JsonProperty("payment_mode")
-            private PaymentMode paymentMode;
 
             public PaymentMode getPaymentMode() {
                 return paymentMode;
@@ -687,12 +676,6 @@ public interface WeChatPayGiftActivityService {
                 this.paymentMode = paymentMode;
             }
 
-            /**
-             * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
-             */
-            @JsonProperty("payment_method_information")
-            private PaymentMethodInformation paymentMethodInformation;
-
             public PaymentMethodInformation getPaymentMethodInformation() {
                 return paymentMethodInformation;
             }
@@ -700,12 +683,6 @@ public interface WeChatPayGiftActivityService {
             public void setPaymentMethodInformation(PaymentMethodInformation paymentMethodInformation) {
                 this.paymentMethodInformation = paymentMethodInformation;
             }
-
-            /**
-             * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
-             */
-            @JsonProperty("goods_tags")
-            private List<String> goodsTags;
 
             public List<String> getGoodsTags() {
                 return goodsTags;
@@ -718,7 +695,8 @@ public interface WeChatPayGiftActivityService {
 
             class PaymentMode {
                 /**
-                 * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;FACE_PAY_SCENE:人脸支付; OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
+                 * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;FACE_PAY_SCENE:人脸支付;
+                 * OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
                  */
                 @JsonProperty("payment_scene_list")
                 private List<String> paymentSceneList;
@@ -739,6 +717,11 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("payment_method")
                 private String paymentMethod;
+                /**
+                 * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
+                 */
+                @JsonProperty("bank_abbreviation")
+                private String bankAbbreviation;
 
                 public String getPaymentMethod() {
                     return paymentMethod;
@@ -747,12 +730,6 @@ public interface WeChatPayGiftActivityService {
                 public void setPaymentMethod(String paymentMethod) {
                     this.paymentMethod = paymentMethod;
                 }
-
-                /**
-                 * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
-                 */
-                @JsonProperty("bank_abbreviation")
-                private String bankAbbreviation;
 
                 public String getBankAbbreviation() {
                     return bankAbbreviation;
@@ -772,6 +749,16 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("activity_base_info")
         private ActivityBaseInfo activityBaseInfo;
+        /**
+         * 【活动奖品发放规则】 满送活动规则
+         */
+        @JsonProperty("award_send_rule")
+        private AwardSendRule awardSendRule;
+        /**
+         * 【活动高级设置】 其他高级配置项
+         */
+        @JsonProperty("advanced_setting")
+        private AdvancedSetting advancedSetting;
 
         public ActivityBaseInfo getActivityBaseInfo() {
             return activityBaseInfo;
@@ -781,12 +768,6 @@ public interface WeChatPayGiftActivityService {
             this.activityBaseInfo = activityBaseInfo;
         }
 
-        /**
-         * 【活动奖品发放规则】 满送活动规则
-         */
-        @JsonProperty("award_send_rule")
-        private AwardSendRule awardSendRule;
-
         public AwardSendRule getAwardSendRule() {
             return awardSendRule;
         }
@@ -794,12 +775,6 @@ public interface WeChatPayGiftActivityService {
         public void setAwardSendRule(AwardSendRule awardSendRule) {
             this.awardSendRule = awardSendRule;
         }
-
-        /**
-         * 【活动高级设置】 其他高级配置项
-         */
-        @JsonProperty("advanced_setting")
-        private AdvancedSetting advancedSetting;
 
         public AdvancedSetting getAdvancedSetting() {
             return advancedSetting;
@@ -816,6 +791,57 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("activity_name")
             private String activityName;
+            /**
+             * 【活动副标题】 活动副标题
+             */
+            @JsonProperty("activity_second_title")
+            private String activitySecondTitle;
+            /**
+             * 【商户logo】 商户logo，送出优惠券时展示
+             */
+            @JsonProperty("merchant_logo_url")
+            private String merchantLogoUrl;
+            /**
+             * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
+             */
+            @JsonProperty("background_color")
+            private String backgroundColor;
+            /**
+             * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
+             */
+            @JsonProperty("begin_time")
+            private String beginTime;
+            /**
+             * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
+             */
+            @JsonProperty("end_time")
+            private String endTime;
+            /**
+             * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
+             */
+            @JsonProperty("available_periods")
+            private AvailablePeriods availablePeriods;
+            /**
+             * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
+             */
+            @JsonProperty("out_request_no")
+            private String outRequestNo;
+            /**
+             * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP:
+             * 引导用户前往小程序消费
+             */
+            @JsonProperty("delivery_purpose")
+            private String deliveryPurpose;
+            /**
+             * 【商家小程序appid】 投放目的为跳转小程序时必填
+             */
+            @JsonProperty("mini_programs_appid")
+            private String miniProgramsAppid;
+            /**
+             * 【商家小程序path】 投放目的为跳转小程序必填
+             */
+            @JsonProperty("mini_programs_path")
+            private String miniProgramsPath;
 
             public String getActivityName() {
                 return activityName;
@@ -825,12 +851,6 @@ public interface WeChatPayGiftActivityService {
                 this.activityName = activityName;
             }
 
-            /**
-             * 【活动副标题】 活动副标题
-             */
-            @JsonProperty("activity_second_title")
-            private String activitySecondTitle;
-
             public String getActivitySecondTitle() {
                 return activitySecondTitle;
             }
@@ -838,12 +858,6 @@ public interface WeChatPayGiftActivityService {
             public void setActivitySecondTitle(String activitySecondTitle) {
                 this.activitySecondTitle = activitySecondTitle;
             }
-
-            /**
-             * 【商户logo】 商户logo，送出优惠券时展示
-             */
-            @JsonProperty("merchant_logo_url")
-            private String merchantLogoUrl;
 
             public String getMerchantLogoUrl() {
                 return merchantLogoUrl;
@@ -853,12 +867,6 @@ public interface WeChatPayGiftActivityService {
                 this.merchantLogoUrl = merchantLogoUrl;
             }
 
-            /**
-             * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
-             */
-            @JsonProperty("background_color")
-            private String backgroundColor;
-
             public String getBackgroundColor() {
                 return backgroundColor;
             }
@@ -866,12 +874,6 @@ public interface WeChatPayGiftActivityService {
             public void setBackgroundColor(String backgroundColor) {
                 this.backgroundColor = backgroundColor;
             }
-
-            /**
-             * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
-             */
-            @JsonProperty("begin_time")
-            private String beginTime;
 
             public String getBeginTime() {
                 return beginTime;
@@ -881,12 +883,6 @@ public interface WeChatPayGiftActivityService {
                 this.beginTime = beginTime;
             }
 
-            /**
-             * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
-             */
-            @JsonProperty("end_time")
-            private String endTime;
-
             public String getEndTime() {
                 return endTime;
             }
@@ -894,12 +890,6 @@ public interface WeChatPayGiftActivityService {
             public void setEndTime(String endTime) {
                 this.endTime = endTime;
             }
-
-            /**
-             * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
-             */
-            @JsonProperty("available_periods")
-            private AvailablePeriods availablePeriods;
 
             public AvailablePeriods getAvailablePeriods() {
                 return availablePeriods;
@@ -909,12 +899,6 @@ public interface WeChatPayGiftActivityService {
                 this.availablePeriods = availablePeriods;
             }
 
-            /**
-             * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
-             */
-            @JsonProperty("out_request_no")
-            private String outRequestNo;
-
             public String getOutRequestNo() {
                 return outRequestNo;
             }
@@ -922,12 +906,6 @@ public interface WeChatPayGiftActivityService {
             public void setOutRequestNo(String outRequestNo) {
                 this.outRequestNo = outRequestNo;
             }
-
-            /**
-             * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP: 引导用户前往小程序消费
-             */
-            @JsonProperty("delivery_purpose")
-            private String deliveryPurpose;
 
             public String getDeliveryPurpose() {
                 return deliveryPurpose;
@@ -937,12 +915,6 @@ public interface WeChatPayGiftActivityService {
                 this.deliveryPurpose = deliveryPurpose;
             }
 
-            /**
-             * 【商家小程序appid】 投放目的为跳转小程序时必填
-             */
-            @JsonProperty("mini_programs_appid")
-            private String miniProgramsAppid;
-
             public String getMiniProgramsAppid() {
                 return miniProgramsAppid;
             }
@@ -950,12 +922,6 @@ public interface WeChatPayGiftActivityService {
             public void setMiniProgramsAppid(String miniProgramsAppid) {
                 this.miniProgramsAppid = miniProgramsAppid;
             }
-
-            /**
-             * 【商家小程序path】 投放目的为跳转小程序必填
-             */
-            @JsonProperty("mini_programs_path")
-            private String miniProgramsPath;
 
             public String getMiniProgramsPath() {
                 return miniProgramsPath;
@@ -972,6 +938,11 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("available_time")
                 private List<AvailableTime> availableTime;
+                /**
+                 * 【每日可用时间】 每日可用时间
+                 */
+                @JsonProperty("available_day_time")
+                private List<AvailableDayTime> availableDayTime;
 
                 public List<AvailableTime> getAvailableTime() {
                     return availableTime;
@@ -980,12 +951,6 @@ public interface WeChatPayGiftActivityService {
                 public void setAvailableTime(List<AvailableTime> availableTime) {
                     this.availableTime = availableTime;
                 }
-
-                /**
-                 * 【每日可用时间】 每日可用时间
-                 */
-                @JsonProperty("available_day_time")
-                private List<AvailableDayTime> availableDayTime;
 
                 public List<AvailableDayTime> getAvailableDayTime() {
                     return availableDayTime;
@@ -1002,6 +967,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("begin_time")
                     private String beginTime;
+                    /**
+                     * 【可用结束时间】 可用结束时间
+                     */
+                    @JsonProperty("end_time")
+                    private String endTime;
 
                     public String getBeginTime() {
                         return beginTime;
@@ -1010,12 +980,6 @@ public interface WeChatPayGiftActivityService {
                     public void setBeginTime(String beginTime) {
                         this.beginTime = beginTime;
                     }
-
-                    /**
-                     * 【可用结束时间】 可用结束时间
-                     */
-                    @JsonProperty("end_time")
-                    private String endTime;
 
                     public String getEndTime() {
                         return endTime;
@@ -1033,6 +997,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("begin_day_time")
                     private String beginDayTime;
+                    /**
+                     * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
+                     */
+                    @JsonProperty("end_day_time")
+                    private String endDayTime;
 
                     public String getBeginDayTime() {
                         return beginDayTime;
@@ -1041,12 +1010,6 @@ public interface WeChatPayGiftActivityService {
                     public void setBeginDayTime(String beginDayTime) {
                         this.beginDayTime = beginDayTime;
                     }
-
-                    /**
-                     * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
-                     */
-                    @JsonProperty("end_day_time")
-                    private String endDayTime;
 
                     public String getEndDayTime() {
                         return endDayTime;
@@ -1066,6 +1029,32 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("transaction_amount_minimum")
             private Long transactionAmountMinimum;
+            /**
+             * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
+             */
+            @JsonProperty("send_content")
+            private String sendContent;
+            /**
+             * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
+             */
+            @JsonProperty("award_type")
+            private String awardType;
+            /**
+             * 【奖品基本信息列表】 奖品基本信息列表
+             */
+            @JsonProperty("award_list")
+            private List<AwardList> awardList;
+            /**
+             * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值： IN_SEVICE_COUPON_MERCHANT:
+             * 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
+             */
+            @JsonProperty("merchant_option")
+            private String merchantOption;
+            /**
+             * 【发券商户号】 发券商户号，列表
+             */
+            @JsonProperty("merchant_id_list")
+            private List<String> merchantIdList;
 
             public Long getTransactionAmountMinimum() {
                 return transactionAmountMinimum;
@@ -1075,12 +1064,6 @@ public interface WeChatPayGiftActivityService {
                 this.transactionAmountMinimum = transactionAmountMinimum;
             }
 
-            /**
-             * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
-             */
-            @JsonProperty("send_content")
-            private String sendContent;
-
             public String getSendContent() {
                 return sendContent;
             }
@@ -1088,12 +1071,6 @@ public interface WeChatPayGiftActivityService {
             public void setSendContent(String sendContent) {
                 this.sendContent = sendContent;
             }
-
-            /**
-             * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
-             */
-            @JsonProperty("award_type")
-            private String awardType;
 
             public String getAwardType() {
                 return awardType;
@@ -1103,12 +1080,6 @@ public interface WeChatPayGiftActivityService {
                 this.awardType = awardType;
             }
 
-            /**
-             * 【奖品基本信息列表】 奖品基本信息列表
-             */
-            @JsonProperty("award_list")
-            private List<AwardList> awardList;
-
             public List<AwardList> getAwardList() {
                 return awardList;
             }
@@ -1117,12 +1088,6 @@ public interface WeChatPayGiftActivityService {
                 this.awardList = awardList;
             }
 
-            /**
-             * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值： IN_SEVICE_COUPON_MERCHANT: 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
-             */
-            @JsonProperty("merchant_option")
-            private String merchantOption;
-
             public String getMerchantOption() {
                 return merchantOption;
             }
@@ -1130,12 +1095,6 @@ public interface WeChatPayGiftActivityService {
             public void setMerchantOption(String merchantOption) {
                 this.merchantOption = merchantOption;
             }
-
-            /**
-             * 【发券商户号】 发券商户号，列表
-             */
-            @JsonProperty("merchant_id_list")
-            private List<String> merchantIdList;
 
             public List<String> getMerchantIdList() {
                 return merchantIdList;
@@ -1152,6 +1111,16 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("stock_id")
                 private String stockId;
+                /**
+                 * 【奖品原始图（大图）】 奖品大图，必填
+                 */
+                @JsonProperty("original_image_url")
+                private String originalImageUrl;
+                /**
+                 * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
+                 */
+                @JsonProperty("thumbnail_url")
+                private String thumbnailUrl;
 
                 public String getStockId() {
                     return stockId;
@@ -1161,12 +1130,6 @@ public interface WeChatPayGiftActivityService {
                     this.stockId = stockId;
                 }
 
-                /**
-                 * 【奖品原始图（大图）】 奖品大图，必填
-                 */
-                @JsonProperty("original_image_url")
-                private String originalImageUrl;
-
                 public String getOriginalImageUrl() {
                     return originalImageUrl;
                 }
@@ -1174,12 +1137,6 @@ public interface WeChatPayGiftActivityService {
                 public void setOriginalImageUrl(String originalImageUrl) {
                     this.originalImageUrl = originalImageUrl;
                 }
-
-                /**
-                 * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
-                 */
-                @JsonProperty("thumbnail_url")
-                private String thumbnailUrl;
 
                 public String getThumbnailUrl() {
                     return thumbnailUrl;
@@ -1194,10 +1151,31 @@ public interface WeChatPayGiftActivityService {
 
         class AdvancedSetting {
             /**
-             * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户 DELIVERY_MEMBER_PERSON: 会员用户
+             * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户
+             * DELIVERY_MEMBER_PERSON: 会员用户
              */
             @JsonProperty("delivery_user_category")
             private String deliveryUserCategory;
+            /**
+             * 【商家会员appid】 当投放用户类别为会员用户时必填
+             */
+            @JsonProperty("merchant_member_appid")
+            private String merchantMemberAppid;
+            /**
+             * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
+             */
+            @JsonProperty("payment_mode")
+            private PaymentMode paymentMode;
+            /**
+             * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
+             */
+            @JsonProperty("payment_method_information")
+            private PaymentMethodInformation paymentMethodInformation;
+            /**
+             * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
+             */
+            @JsonProperty("goods_tags")
+            private List<String> goodsTags;
 
             public String getDeliveryUserCategory() {
                 return deliveryUserCategory;
@@ -1207,12 +1185,6 @@ public interface WeChatPayGiftActivityService {
                 this.deliveryUserCategory = deliveryUserCategory;
             }
 
-            /**
-             * 【商家会员appid】 当投放用户类别为会员用户时必填
-             */
-            @JsonProperty("merchant_member_appid")
-            private String merchantMemberAppid;
-
             public String getMerchantMemberAppid() {
                 return merchantMemberAppid;
             }
@@ -1220,12 +1192,6 @@ public interface WeChatPayGiftActivityService {
             public void setMerchantMemberAppid(String merchantMemberAppid) {
                 this.merchantMemberAppid = merchantMemberAppid;
             }
-
-            /**
-             * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
-             */
-            @JsonProperty("payment_mode")
-            private PaymentMode paymentMode;
 
             public PaymentMode getPaymentMode() {
                 return paymentMode;
@@ -1235,12 +1201,6 @@ public interface WeChatPayGiftActivityService {
                 this.paymentMode = paymentMode;
             }
 
-            /**
-             * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
-             */
-            @JsonProperty("payment_method_information")
-            private PaymentMethodInformation paymentMethodInformation;
-
             public PaymentMethodInformation getPaymentMethodInformation() {
                 return paymentMethodInformation;
             }
@@ -1248,12 +1208,6 @@ public interface WeChatPayGiftActivityService {
             public void setPaymentMethodInformation(PaymentMethodInformation paymentMethodInformation) {
                 this.paymentMethodInformation = paymentMethodInformation;
             }
-
-            /**
-             * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
-             */
-            @JsonProperty("goods_tags")
-            private List<String> goodsTags;
 
             public List<String> getGoodsTags() {
                 return goodsTags;
@@ -1266,7 +1220,8 @@ public interface WeChatPayGiftActivityService {
 
             class PaymentMode {
                 /**
-                 * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;FACE_PAY_SCENE:人脸支付; OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
+                 * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;FACE_PAY_SCENE:人脸支付;
+                 * OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
                  */
                 @JsonProperty("payment_scene_list")
                 private List<String> paymentSceneList;
@@ -1287,6 +1242,11 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("payment_method")
                 private String paymentMethod;
+                /**
+                 * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
+                 */
+                @JsonProperty("bank_abbreviation")
+                private String bankAbbreviation;
 
                 public String getPaymentMethod() {
                     return paymentMethod;
@@ -1295,12 +1255,6 @@ public interface WeChatPayGiftActivityService {
                 public void setPaymentMethod(String paymentMethod) {
                     this.paymentMethod = paymentMethod;
                 }
-
-                /**
-                 * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
-                 */
-                @JsonProperty("bank_abbreviation")
-                private String bankAbbreviation;
 
                 public String getBankAbbreviation() {
                     return bankAbbreviation;
@@ -1320,6 +1274,11 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("activity_id")
         private String activityId;
+        /**
+         * 【创建时间】 创建时间
+         */
+        @JsonProperty("create_time")
+        private String createTime;
 
         public String getActivityId() {
             return activityId;
@@ -1328,12 +1287,6 @@ public interface WeChatPayGiftActivityService {
         public void setActivityId(String activityId) {
             this.activityId = activityId;
         }
-
-        /**
-         * 【创建时间】 创建时间
-         */
-        @JsonProperty("create_time")
-        private String createTime;
 
         public String getCreateTime() {
             return createTime;
@@ -1351,6 +1304,26 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("data")
         private List<Data> data;
+        /**
+         * 【总数】 商户数量
+         */
+        @JsonProperty("total_count")
+        private Long totalCount;
+        /**
+         * 【分页页码】 分页页码
+         */
+        @JsonProperty("offset")
+        private Long offset;
+        /**
+         * 【分页大小】 分页大小
+         */
+        @JsonProperty("limit")
+        private Long limit;
+        /**
+         * 【活动Id】 活动Id
+         */
+        @JsonProperty("activity_id")
+        private String activityId;
 
         public List<Data> getData() {
             return data;
@@ -1360,12 +1333,6 @@ public interface WeChatPayGiftActivityService {
             this.data = data;
         }
 
-        /**
-         * 【总数】 商户数量
-         */
-        @JsonProperty("total_count")
-        private Long totalCount;
-
         public Long getTotalCount() {
             return totalCount;
         }
@@ -1373,12 +1340,6 @@ public interface WeChatPayGiftActivityService {
         public void setTotalCount(Long totalCount) {
             this.totalCount = totalCount;
         }
-
-        /**
-         * 【分页页码】 分页页码
-         */
-        @JsonProperty("offset")
-        private Long offset;
 
         public Long getOffset() {
             return offset;
@@ -1388,12 +1349,6 @@ public interface WeChatPayGiftActivityService {
             this.offset = offset;
         }
 
-        /**
-         * 【分页大小】 分页大小
-         */
-        @JsonProperty("limit")
-        private Long limit;
-
         public Long getLimit() {
             return limit;
         }
@@ -1401,12 +1356,6 @@ public interface WeChatPayGiftActivityService {
         public void setLimit(Long limit) {
             this.limit = limit;
         }
-
-        /**
-         * 【活动Id】 活动Id
-         */
-        @JsonProperty("activity_id")
-        private String activityId;
 
         public String getActivityId() {
             return activityId;
@@ -1423,6 +1372,21 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("mchid")
             private String mchid;
+            /**
+             * 【商户名称】 商户名称
+             */
+            @JsonProperty("merchant_name")
+            private String merchantName;
+            /**
+             * 【创建时间】 创建时间
+             */
+            @JsonProperty("create_time")
+            private String createTime;
+            /**
+             * 【更新时间】 更新时间
+             */
+            @JsonProperty("update_time")
+            private String updateTime;
 
             public String getMchid() {
                 return mchid;
@@ -1432,12 +1396,6 @@ public interface WeChatPayGiftActivityService {
                 this.mchid = mchid;
             }
 
-            /**
-             * 【商户名称】 商户名称
-             */
-            @JsonProperty("merchant_name")
-            private String merchantName;
-
             public String getMerchantName() {
                 return merchantName;
             }
@@ -1446,12 +1404,6 @@ public interface WeChatPayGiftActivityService {
                 this.merchantName = merchantName;
             }
 
-            /**
-             * 【创建时间】 创建时间
-             */
-            @JsonProperty("create_time")
-            private String createTime;
-
             public String getCreateTime() {
                 return createTime;
             }
@@ -1459,12 +1411,6 @@ public interface WeChatPayGiftActivityService {
             public void setCreateTime(String createTime) {
                 this.createTime = createTime;
             }
-
-            /**
-             * 【更新时间】 更新时间
-             */
-            @JsonProperty("update_time")
-            private String updateTime;
 
             public String getUpdateTime() {
                 return updateTime;
@@ -1483,6 +1429,11 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("merchant_id_list")
         private List<String> merchantIdList;
+        /**
+         * 【请求业务单据号】 商户添加发券商户号的凭据号，商户侧需保持唯一性
+         */
+        @JsonProperty("delete_request_no")
+        private String deleteRequestNo;
 
         public List<String> getMerchantIdList() {
             return merchantIdList;
@@ -1491,12 +1442,6 @@ public interface WeChatPayGiftActivityService {
         public void setMerchantIdList(List<String> merchantIdList) {
             this.merchantIdList = merchantIdList;
         }
-
-        /**
-         * 【请求业务单据号】 商户添加发券商户号的凭据号，商户侧需保持唯一性
-         */
-        @JsonProperty("delete_request_no")
-        private String deleteRequestNo;
 
         public String getDeleteRequestNo() {
             return deleteRequestNo;
@@ -1514,6 +1459,11 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("activity_id")
         private String activityId;
+        /**
+         * 【删除时间】 成功删除发券商户号的时间
+         */
+        @JsonProperty("delete_time")
+        private String deleteTime;
 
         public String getActivityId() {
             return activityId;
@@ -1522,12 +1472,6 @@ public interface WeChatPayGiftActivityService {
         public void setActivityId(String activityId) {
             this.activityId = activityId;
         }
-
-        /**
-         * 【删除时间】 成功删除发券商户号的时间
-         */
-        @JsonProperty("delete_time")
-        private String deleteTime;
 
         public String getDeleteTime() {
             return deleteTime;
@@ -1545,6 +1489,11 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("terminate_time")
         private String terminateTime;
+        /**
+         * 【活动Id】 活动Id
+         */
+        @JsonProperty("activity_id")
+        private String activityId;
 
         public String getTerminateTime() {
             return terminateTime;
@@ -1553,12 +1502,6 @@ public interface WeChatPayGiftActivityService {
         public void setTerminateTime(String terminateTime) {
             this.terminateTime = terminateTime;
         }
-
-        /**
-         * 【活动Id】 活动Id
-         */
-        @JsonProperty("activity_id")
-        private String activityId;
 
         public String getActivityId() {
             return activityId;
@@ -1576,6 +1519,11 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("merchant_id_list")
         private List<String> merchantIdList;
+        /**
+         * 【请求业务单据号】 商户添加发券商户号的凭据号，商户侧需保持唯一性
+         */
+        @JsonProperty("add_request_no")
+        private String addRequestNo;
 
         public List<String> getMerchantIdList() {
             return merchantIdList;
@@ -1584,12 +1532,6 @@ public interface WeChatPayGiftActivityService {
         public void setMerchantIdList(List<String> merchantIdList) {
             this.merchantIdList = merchantIdList;
         }
-
-        /**
-         * 【请求业务单据号】 商户添加发券商户号的凭据号，商户侧需保持唯一性
-         */
-        @JsonProperty("add_request_no")
-        private String addRequestNo;
 
         public String getAddRequestNo() {
             return addRequestNo;
@@ -1607,6 +1549,16 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("activity_id")
         private String activityId;
+        /**
+         * 【校验失败的发券商户号】 未通过规则校验的发券商户号列表
+         */
+        @JsonProperty("invalid_merchant_id_list")
+        private List<InvalidMerchantIdList> invalidMerchantIdList;
+        /**
+         * 【添加时间】 成功添加发券商户号的时间
+         */
+        @JsonProperty("add_time")
+        private String addTime;
 
         public String getActivityId() {
             return activityId;
@@ -1616,12 +1568,6 @@ public interface WeChatPayGiftActivityService {
             this.activityId = activityId;
         }
 
-        /**
-         * 【校验失败的发券商户号】 未通过规则校验的发券商户号列表
-         */
-        @JsonProperty("invalid_merchant_id_list")
-        private List<InvalidMerchantIdList> invalidMerchantIdList;
-
         public List<InvalidMerchantIdList> getInvalidMerchantIdList() {
             return invalidMerchantIdList;
         }
@@ -1629,12 +1575,6 @@ public interface WeChatPayGiftActivityService {
         public void setInvalidMerchantIdList(List<InvalidMerchantIdList> invalidMerchantIdList) {
             this.invalidMerchantIdList = invalidMerchantIdList;
         }
-
-        /**
-         * 【添加时间】 成功添加发券商户号的时间
-         */
-        @JsonProperty("add_time")
-        private String addTime;
 
         public String getAddTime() {
             return addTime;
@@ -1651,6 +1591,11 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("mchid")
             private String mchid;
+            /**
+             * 【无效原因】 活动参与商户校验失败的原因
+             */
+            @JsonProperty("invalid_reason")
+            private String invalidReason;
 
             public String getMchid() {
                 return mchid;
@@ -1659,12 +1604,6 @@ public interface WeChatPayGiftActivityService {
             public void setMchid(String mchid) {
                 this.mchid = mchid;
             }
-
-            /**
-             * 【无效原因】 活动参与商户校验失败的原因
-             */
-            @JsonProperty("invalid_reason")
-            private String invalidReason;
 
             public String getInvalidReason() {
                 return invalidReason;
@@ -1683,6 +1622,26 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("data")
         private List<Data> data;
+        /**
+         * 【总数量】
+         */
+        @JsonProperty("total_count")
+        private Long totalCount;
+        /**
+         * 【分页页码】 分页页码
+         */
+        @JsonProperty("offset")
+        private Long offset;
+        /**
+         * 【分页大小】 分页大小
+         */
+        @JsonProperty("limit")
+        private Long limit;
+        /**
+         * 【活动ID】 活动ID
+         */
+        @JsonProperty("activity_id")
+        private String activityId;
 
         public List<Data> getData() {
             return data;
@@ -1692,12 +1651,6 @@ public interface WeChatPayGiftActivityService {
             this.data = data;
         }
 
-        /**
-         * 【总数量】
-         */
-        @JsonProperty("total_count")
-        private Long totalCount;
-
         public Long getTotalCount() {
             return totalCount;
         }
@@ -1705,12 +1658,6 @@ public interface WeChatPayGiftActivityService {
         public void setTotalCount(Long totalCount) {
             this.totalCount = totalCount;
         }
-
-        /**
-         * 【分页页码】 分页页码
-         */
-        @JsonProperty("offset")
-        private Long offset;
 
         public Long getOffset() {
             return offset;
@@ -1720,12 +1667,6 @@ public interface WeChatPayGiftActivityService {
             this.offset = offset;
         }
 
-        /**
-         * 【分页大小】 分页大小
-         */
-        @JsonProperty("limit")
-        private Long limit;
-
         public Long getLimit() {
             return limit;
         }
@@ -1733,12 +1674,6 @@ public interface WeChatPayGiftActivityService {
         public void setLimit(Long limit) {
             this.limit = limit;
         }
-
-        /**
-         * 【活动ID】 活动ID
-         */
-        @JsonProperty("activity_id")
-        private String activityId;
 
         public String getActivityId() {
             return activityId;
@@ -1755,6 +1690,16 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("goods_id")
             private String goodsId;
+            /**
+             * 【创建时间】 创建时间
+             */
+            @JsonProperty("create_time")
+            private String createTime;
+            /**
+             * 【更新时间】 更新时间
+             */
+            @JsonProperty("update_time")
+            private String updateTime;
 
             public String getGoodsId() {
                 return goodsId;
@@ -1764,12 +1709,6 @@ public interface WeChatPayGiftActivityService {
                 this.goodsId = goodsId;
             }
 
-            /**
-             * 【创建时间】 创建时间
-             */
-            @JsonProperty("create_time")
-            private String createTime;
-
             public String getCreateTime() {
                 return createTime;
             }
@@ -1777,12 +1716,6 @@ public interface WeChatPayGiftActivityService {
             public void setCreateTime(String createTime) {
                 this.createTime = createTime;
             }
-
-            /**
-             * 【更新时间】 更新时间
-             */
-            @JsonProperty("update_time")
-            private String updateTime;
 
             public String getUpdateTime() {
                 return updateTime;
@@ -1801,6 +1734,21 @@ public interface WeChatPayGiftActivityService {
          */
         @JsonProperty("data")
         private List<Data> data;
+        /**
+         * 【总数】 总数
+         */
+        @JsonProperty("total_count")
+        private Long totalCount;
+        /**
+         * 【分页页码】 分页页码
+         */
+        @JsonProperty("offset")
+        private Long offset;
+        /**
+         * 【分页大小】 分页大小
+         */
+        @JsonProperty("limit")
+        private Long limit;
 
         public List<Data> getData() {
             return data;
@@ -1810,12 +1758,6 @@ public interface WeChatPayGiftActivityService {
             this.data = data;
         }
 
-        /**
-         * 【总数】 总数
-         */
-        @JsonProperty("total_count")
-        private Long totalCount;
-
         public Long getTotalCount() {
             return totalCount;
         }
@@ -1824,12 +1766,6 @@ public interface WeChatPayGiftActivityService {
             this.totalCount = totalCount;
         }
 
-        /**
-         * 【分页页码】 分页页码
-         */
-        @JsonProperty("offset")
-        private Long offset;
-
         public Long getOffset() {
             return offset;
         }
@@ -1837,12 +1773,6 @@ public interface WeChatPayGiftActivityService {
         public void setOffset(Long offset) {
             this.offset = offset;
         }
-
-        /**
-         * 【分页大小】 分页大小
-         */
-        @JsonProperty("limit")
-        private Long limit;
 
         public Long getLimit() {
             return limit;
@@ -1859,6 +1789,52 @@ public interface WeChatPayGiftActivityService {
              */
             @JsonProperty("activity_id")
             private String activityId;
+            /**
+             * 【活动类型】 活动类型 可选取值： FULL_SEND_ACT_TYPE: 满额送 STEP_SEND_ACT_TYPE: 阶梯送 SPECIFIC_SEND_ACT_TYPE: 满A送B
+             */
+            @JsonProperty("activity_type")
+            private String activityType;
+            /**
+             * 【活动基本信息】 创建活动时录入的基本信息
+             */
+            @JsonProperty("activity_base_info")
+            private ActivityBaseInfo activityBaseInfo;
+            /**
+             * 【活动奖品发放规则】 奖品派送规则，分别对应满送、阶梯送、满A送B中的一种
+             */
+            @JsonProperty("award_send_rule")
+            private AwardSendRule awardSendRule;
+            /**
+             * 【活动高级设置】 创建时传入的高级设置信息
+             */
+            @JsonProperty("advanced_setting")
+            private AdvancedSetting advancedSetting;
+            /**
+             * 【活动状态】 活动当前状态枚举值 可选取值： ACT_STATUS_UNKNOWN: 状态未知 CREATE_ACT_STATUS: 已创建 ONGOING_ACT_STATUS: 运行中
+             * TERMINATE_ACT_STATUS: 已终止 STOP_ACT_STATUS: 已暂停 OVER_TIME_ACT_STAT…
+             */
+            @JsonProperty("activity_status")
+            private String activityStatus;
+            /**
+             * 【创建商户号】 创建商户号
+             */
+            @JsonProperty("creator_merchant_id")
+            private String creatorMerchantId;
+            /**
+             * 【所属商户号】 所属商户号
+             */
+            @JsonProperty("belong_merchant_id")
+            private String belongMerchantId;
+            /**
+             * 【活动创建时间】 活动创建时间
+             */
+            @JsonProperty("create_time")
+            private String createTime;
+            /**
+             * 【活动更新时间】 活动更新时间
+             */
+            @JsonProperty("update_time")
+            private String updateTime;
 
             public String getActivityId() {
                 return activityId;
@@ -1868,12 +1844,6 @@ public interface WeChatPayGiftActivityService {
                 this.activityId = activityId;
             }
 
-            /**
-             * 【活动类型】 活动类型 可选取值： FULL_SEND_ACT_TYPE: 满额送 STEP_SEND_ACT_TYPE: 阶梯送 SPECIFIC_SEND_ACT_TYPE: 满A送B
-             */
-            @JsonProperty("activity_type")
-            private String activityType;
-
             public String getActivityType() {
                 return activityType;
             }
@@ -1881,12 +1851,6 @@ public interface WeChatPayGiftActivityService {
             public void setActivityType(String activityType) {
                 this.activityType = activityType;
             }
-
-            /**
-             * 【活动基本信息】 创建活动时录入的基本信息
-             */
-            @JsonProperty("activity_base_info")
-            private ActivityBaseInfo activityBaseInfo;
 
             public ActivityBaseInfo getActivityBaseInfo() {
                 return activityBaseInfo;
@@ -1896,12 +1860,6 @@ public interface WeChatPayGiftActivityService {
                 this.activityBaseInfo = activityBaseInfo;
             }
 
-            /**
-             * 【活动奖品发放规则】 奖品派送规则，分别对应满送、阶梯送、满A送B中的一种
-             */
-            @JsonProperty("award_send_rule")
-            private AwardSendRule awardSendRule;
-
             public AwardSendRule getAwardSendRule() {
                 return awardSendRule;
             }
@@ -1909,12 +1867,6 @@ public interface WeChatPayGiftActivityService {
             public void setAwardSendRule(AwardSendRule awardSendRule) {
                 this.awardSendRule = awardSendRule;
             }
-
-            /**
-             * 【活动高级设置】 创建时传入的高级设置信息
-             */
-            @JsonProperty("advanced_setting")
-            private AdvancedSetting advancedSetting;
 
             public AdvancedSetting getAdvancedSetting() {
                 return advancedSetting;
@@ -1924,12 +1876,6 @@ public interface WeChatPayGiftActivityService {
                 this.advancedSetting = advancedSetting;
             }
 
-            /**
-             * 【活动状态】 活动当前状态枚举值 可选取值： ACT_STATUS_UNKNOWN: 状态未知 CREATE_ACT_STATUS: 已创建 ONGOING_ACT_STATUS: 运行中 TERMINATE_ACT_STATUS: 已终止 STOP_ACT_STATUS: 已暂停 OVER_TIME_ACT_STAT…
-             */
-            @JsonProperty("activity_status")
-            private String activityStatus;
-
             public String getActivityStatus() {
                 return activityStatus;
             }
@@ -1937,12 +1883,6 @@ public interface WeChatPayGiftActivityService {
             public void setActivityStatus(String activityStatus) {
                 this.activityStatus = activityStatus;
             }
-
-            /**
-             * 【创建商户号】 创建商户号
-             */
-            @JsonProperty("creator_merchant_id")
-            private String creatorMerchantId;
 
             public String getCreatorMerchantId() {
                 return creatorMerchantId;
@@ -1952,12 +1892,6 @@ public interface WeChatPayGiftActivityService {
                 this.creatorMerchantId = creatorMerchantId;
             }
 
-            /**
-             * 【所属商户号】 所属商户号
-             */
-            @JsonProperty("belong_merchant_id")
-            private String belongMerchantId;
-
             public String getBelongMerchantId() {
                 return belongMerchantId;
             }
@@ -1966,12 +1900,6 @@ public interface WeChatPayGiftActivityService {
                 this.belongMerchantId = belongMerchantId;
             }
 
-            /**
-             * 【活动创建时间】 活动创建时间
-             */
-            @JsonProperty("create_time")
-            private String createTime;
-
             public String getCreateTime() {
                 return createTime;
             }
@@ -1979,12 +1907,6 @@ public interface WeChatPayGiftActivityService {
             public void setCreateTime(String createTime) {
                 this.createTime = createTime;
             }
-
-            /**
-             * 【活动更新时间】 活动更新时间
-             */
-            @JsonProperty("update_time")
-            private String updateTime;
 
             public String getUpdateTime() {
                 return updateTime;
@@ -2001,6 +1923,57 @@ public interface WeChatPayGiftActivityService {
                  */
                 @JsonProperty("activity_name")
                 private String activityName;
+                /**
+                 * 【活动副标题】 活动副标题
+                 */
+                @JsonProperty("activity_second_title")
+                private String activitySecondTitle;
+                /**
+                 * 【商户logo】 商户logo，送出优惠券时展示
+                 */
+                @JsonProperty("merchant_logo_url")
+                private String merchantLogoUrl;
+                /**
+                 * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
+                 */
+                @JsonProperty("background_color")
+                private String backgroundColor;
+                /**
+                 * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
+                 */
+                @JsonProperty("begin_time")
+                private String beginTime;
+                /**
+                 * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
+                 */
+                @JsonProperty("end_time")
+                private String endTime;
+                /**
+                 * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
+                 */
+                @JsonProperty("available_periods")
+                private AvailablePeriods availablePeriods;
+                /**
+                 * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
+                 */
+                @JsonProperty("out_request_no")
+                private String outRequestNo;
+                /**
+                 * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP:
+                 * 引导用户前往小程序消费
+                 */
+                @JsonProperty("delivery_purpose")
+                private String deliveryPurpose;
+                /**
+                 * 【商家小程序appid】 投放目的为跳转小程序时必填
+                 */
+                @JsonProperty("mini_programs_appid")
+                private String miniProgramsAppid;
+                /**
+                 * 【商家小程序path】 投放目的为跳转小程序必填
+                 */
+                @JsonProperty("mini_programs_path")
+                private String miniProgramsPath;
 
                 public String getActivityName() {
                     return activityName;
@@ -2010,12 +1983,6 @@ public interface WeChatPayGiftActivityService {
                     this.activityName = activityName;
                 }
 
-                /**
-                 * 【活动副标题】 活动副标题
-                 */
-                @JsonProperty("activity_second_title")
-                private String activitySecondTitle;
-
                 public String getActivitySecondTitle() {
                     return activitySecondTitle;
                 }
@@ -2023,12 +1990,6 @@ public interface WeChatPayGiftActivityService {
                 public void setActivitySecondTitle(String activitySecondTitle) {
                     this.activitySecondTitle = activitySecondTitle;
                 }
-
-                /**
-                 * 【商户logo】 商户logo，送出优惠券时展示
-                 */
-                @JsonProperty("merchant_logo_url")
-                private String merchantLogoUrl;
 
                 public String getMerchantLogoUrl() {
                     return merchantLogoUrl;
@@ -2038,12 +1999,6 @@ public interface WeChatPayGiftActivityService {
                     this.merchantLogoUrl = merchantLogoUrl;
                 }
 
-                /**
-                 * 【背景颜色】 代金券的背景颜色，可设置10种颜色，颜色取值可参考 开发指引 3.2.1 background_color取值，默认为微信支付绿色， 颜色取值为颜色图中的颜色名称。
-                 */
-                @JsonProperty("background_color")
-                private String backgroundColor;
-
                 public String getBackgroundColor() {
                     return backgroundColor;
                 }
@@ -2051,12 +2006,6 @@ public interface WeChatPayGiftActivityService {
                 public void setBackgroundColor(String backgroundColor) {
                     this.backgroundColor = backgroundColor;
                 }
-
-                /**
-                 * 【活动开始时间】 活动开始时间，最长可以配置1年内的活动，活动有效期最长90天
-                 */
-                @JsonProperty("begin_time")
-                private String beginTime;
 
                 public String getBeginTime() {
                     return beginTime;
@@ -2066,12 +2015,6 @@ public interface WeChatPayGiftActivityService {
                     this.beginTime = beginTime;
                 }
 
-                /**
-                 * 【活动结束时间】 活动结束时间，最长可以配置1年内的活动，活动有效期最长90天
-                 */
-                @JsonProperty("end_time")
-                private String endTime;
-
                 public String getEndTime() {
                     return endTime;
                 }
@@ -2079,12 +2022,6 @@ public interface WeChatPayGiftActivityService {
                 public void setEndTime(String endTime) {
                     this.endTime = endTime;
                 }
-
-                /**
-                 * 【可用时间段】 可自定义活动有效时间内可用的多个时间段以及天内时间点
-                 */
-                @JsonProperty("available_periods")
-                private AvailablePeriods availablePeriods;
 
                 public AvailablePeriods getAvailablePeriods() {
                     return availablePeriods;
@@ -2094,12 +2031,6 @@ public interface WeChatPayGiftActivityService {
                     this.availablePeriods = availablePeriods;
                 }
 
-                /**
-                 * 【商户请求单号】 商户创建批次凭据号（格式：商户id+日期+流水号），商户侧需保持唯一性，可包含英文字母，数字，｜，_，*，-等内容，不允许出现其他不合法符号
-                 */
-                @JsonProperty("out_request_no")
-                private String outRequestNo;
-
                 public String getOutRequestNo() {
                     return outRequestNo;
                 }
@@ -2107,12 +2038,6 @@ public interface WeChatPayGiftActivityService {
                 public void setOutRequestNo(String outRequestNo) {
                     this.outRequestNo = outRequestNo;
                 }
-
-                /**
-                 * 【投放目的】 OFF_LINE_PAY：拉用户回店消费；JUMP_MINI_APP：引导用户前往小程序消费 可选取值： OFF_LINE_PAY: 拉用户回店消费 JUMP_MINI_APP: 引导用户前往小程序消费
-                 */
-                @JsonProperty("delivery_purpose")
-                private String deliveryPurpose;
 
                 public String getDeliveryPurpose() {
                     return deliveryPurpose;
@@ -2122,12 +2047,6 @@ public interface WeChatPayGiftActivityService {
                     this.deliveryPurpose = deliveryPurpose;
                 }
 
-                /**
-                 * 【商家小程序appid】 投放目的为跳转小程序时必填
-                 */
-                @JsonProperty("mini_programs_appid")
-                private String miniProgramsAppid;
-
                 public String getMiniProgramsAppid() {
                     return miniProgramsAppid;
                 }
@@ -2135,12 +2054,6 @@ public interface WeChatPayGiftActivityService {
                 public void setMiniProgramsAppid(String miniProgramsAppid) {
                     this.miniProgramsAppid = miniProgramsAppid;
                 }
-
-                /**
-                 * 【商家小程序path】 投放目的为跳转小程序必填
-                 */
-                @JsonProperty("mini_programs_path")
-                private String miniProgramsPath;
 
                 public String getMiniProgramsPath() {
                     return miniProgramsPath;
@@ -2157,6 +2070,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("available_time")
                     private List<AvailableTime> availableTime;
+                    /**
+                     * 【每日可用时间】 每日可用时间
+                     */
+                    @JsonProperty("available_day_time")
+                    private List<AvailableDayTime> availableDayTime;
 
                     public List<AvailableTime> getAvailableTime() {
                         return availableTime;
@@ -2165,12 +2083,6 @@ public interface WeChatPayGiftActivityService {
                     public void setAvailableTime(List<AvailableTime> availableTime) {
                         this.availableTime = availableTime;
                     }
-
-                    /**
-                     * 【每日可用时间】 每日可用时间
-                     */
-                    @JsonProperty("available_day_time")
-                    private List<AvailableDayTime> availableDayTime;
 
                     public List<AvailableDayTime> getAvailableDayTime() {
                         return availableDayTime;
@@ -2187,6 +2099,11 @@ public interface WeChatPayGiftActivityService {
                          */
                         @JsonProperty("begin_time")
                         private String beginTime;
+                        /**
+                         * 【可用结束时间】 可用结束时间
+                         */
+                        @JsonProperty("end_time")
+                        private String endTime;
 
                         public String getBeginTime() {
                             return beginTime;
@@ -2195,12 +2112,6 @@ public interface WeChatPayGiftActivityService {
                         public void setBeginTime(String beginTime) {
                             this.beginTime = beginTime;
                         }
-
-                        /**
-                         * 【可用结束时间】 可用结束时间
-                         */
-                        @JsonProperty("end_time")
-                        private String endTime;
 
                         public String getEndTime() {
                             return endTime;
@@ -2218,6 +2129,11 @@ public interface WeChatPayGiftActivityService {
                          */
                         @JsonProperty("begin_day_time")
                         private String beginDayTime;
+                        /**
+                         * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
+                         */
+                        @JsonProperty("end_day_time")
+                        private String endDayTime;
 
                         public String getBeginDayTime() {
                             return beginDayTime;
@@ -2226,12 +2142,6 @@ public interface WeChatPayGiftActivityService {
                         public void setBeginDayTime(String beginDayTime) {
                             this.beginDayTime = beginDayTime;
                         }
-
-                        /**
-                         * 【每日可用结束时间】 每日可用结束时间 (格式:135959,表示13:59:59)
-                         */
-                        @JsonProperty("end_day_time")
-                        private String endDayTime;
 
                         public String getEndDayTime() {
                             return endDayTime;
@@ -2267,6 +2177,32 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("transaction_amount_minimum")
                     private Long transactionAmountMinimum;
+                    /**
+                     * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
+                     */
+                    @JsonProperty("send_content")
+                    private String sendContent;
+                    /**
+                     * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
+                     */
+                    @JsonProperty("award_type")
+                    private String awardType;
+                    /**
+                     * 【奖品基本信息列表】 奖品基本信息列表
+                     */
+                    @JsonProperty("award_list")
+                    private List<AwardList> awardList;
+                    /**
+                     * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值：
+                     * IN_SEVICE_COUPON_MERCHANT: 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
+                     */
+                    @JsonProperty("merchant_option")
+                    private String merchantOption;
+                    /**
+                     * 【发券商户号】 发券商户号，列表
+                     */
+                    @JsonProperty("merchant_id_list")
+                    private List<String> merchantIdList;
 
                     public Long getTransactionAmountMinimum() {
                         return transactionAmountMinimum;
@@ -2276,12 +2212,6 @@ public interface WeChatPayGiftActivityService {
                         this.transactionAmountMinimum = transactionAmountMinimum;
                     }
 
-                    /**
-                     * 【发放内容】 发放内容，可选单张券或礼包，选礼包时奖品限定3-5个 可选取值： SINGLE_COUPON: 单张券 GIFT_PACKAGE: 礼包
-                     */
-                    @JsonProperty("send_content")
-                    private String sendContent;
-
                     public String getSendContent() {
                         return sendContent;
                     }
@@ -2289,12 +2219,6 @@ public interface WeChatPayGiftActivityService {
                     public void setSendContent(String sendContent) {
                         this.sendContent = sendContent;
                     }
-
-                    /**
-                     * 【奖品类型】 奖品类型，暂时只支持商家券 可选取值： BUSIFAVOR: 商家券
-                     */
-                    @JsonProperty("award_type")
-                    private String awardType;
 
                     public String getAwardType() {
                         return awardType;
@@ -2304,12 +2228,6 @@ public interface WeChatPayGiftActivityService {
                         this.awardType = awardType;
                     }
 
-                    /**
-                     * 【奖品基本信息列表】 奖品基本信息列表
-                     */
-                    @JsonProperty("award_list")
-                    private List<AwardList> awardList;
-
                     public List<AwardList> getAwardList() {
                         return awardList;
                     }
@@ -2318,12 +2236,6 @@ public interface WeChatPayGiftActivityService {
                         this.awardList = awardList;
                     }
 
-                    /**
-                     * 【发券商户号选项】 发券商户号选取规则，支持选择在用券商户或手动输入商户号两种，选择手动时，发券商户号必填（商家券只支持手动输入） 可选取值： IN_SEVICE_COUPON_MERCHANT: 在用券商户号 MANUAL_INPUT_MERCHANT: 手动输入发券商户号
-                     */
-                    @JsonProperty("merchant_option")
-                    private String merchantOption;
-
                     public String getMerchantOption() {
                         return merchantOption;
                     }
@@ -2331,12 +2243,6 @@ public interface WeChatPayGiftActivityService {
                     public void setMerchantOption(String merchantOption) {
                         this.merchantOption = merchantOption;
                     }
-
-                    /**
-                     * 【发券商户号】 发券商户号，列表
-                     */
-                    @JsonProperty("merchant_id_list")
-                    private List<String> merchantIdList;
 
                     public List<String> getMerchantIdList() {
                         return merchantIdList;
@@ -2353,6 +2259,16 @@ public interface WeChatPayGiftActivityService {
                          */
                         @JsonProperty("stock_id")
                         private String stockId;
+                        /**
+                         * 【奖品原始图（大图）】 奖品大图，必填
+                         */
+                        @JsonProperty("original_image_url")
+                        private String originalImageUrl;
+                        /**
+                         * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
+                         */
+                        @JsonProperty("thumbnail_url")
+                        private String thumbnailUrl;
 
                         public String getStockId() {
                             return stockId;
@@ -2362,12 +2278,6 @@ public interface WeChatPayGiftActivityService {
                             this.stockId = stockId;
                         }
 
-                        /**
-                         * 【奖品原始图（大图）】 奖品大图，必填
-                         */
-                        @JsonProperty("original_image_url")
-                        private String originalImageUrl;
-
                         public String getOriginalImageUrl() {
                             return originalImageUrl;
                         }
@@ -2375,12 +2285,6 @@ public interface WeChatPayGiftActivityService {
                         public void setOriginalImageUrl(String originalImageUrl) {
                             this.originalImageUrl = originalImageUrl;
                         }
-
-                        /**
-                         * 【奖品缩略图（小图）】 奖品小图，当选多张券时必填
-                         */
-                        @JsonProperty("thumbnail_url")
-                        private String thumbnailUrl;
 
                         public String getThumbnailUrl() {
                             return thumbnailUrl;
@@ -2396,10 +2300,31 @@ public interface WeChatPayGiftActivityService {
 
             class AdvancedSetting {
                 /**
-                 * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户 DELIVERY_MEMBER_PERSON: 会员用户
+                 * 【投放用户类别】 DELIVERY_ALL_PERSON:所有用户；DELIVERY_MEMBER_PERSON：会员用户 可选取值： DELIVERY_ALL_PERSON: 所有用户
+                 * DELIVERY_MEMBER_PERSON: 会员用户
                  */
                 @JsonProperty("delivery_user_category")
                 private String deliveryUserCategory;
+                /**
+                 * 【商家会员appid】 当投放用户类别为会员用户时必填
+                 */
+                @JsonProperty("merchant_member_appid")
+                private String merchantMemberAppid;
+                /**
+                 * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
+                 */
+                @JsonProperty("payment_mode")
+                private PaymentMode paymentMode;
+                /**
+                 * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
+                 */
+                @JsonProperty("payment_method_information")
+                private PaymentMethodInformation paymentMethodInformation;
+                /**
+                 * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
+                 */
+                @JsonProperty("goods_tags")
+                private List<String> goodsTags;
 
                 public String getDeliveryUserCategory() {
                     return deliveryUserCategory;
@@ -2409,12 +2334,6 @@ public interface WeChatPayGiftActivityService {
                     this.deliveryUserCategory = deliveryUserCategory;
                 }
 
-                /**
-                 * 【商家会员appid】 当投放用户类别为会员用户时必填
-                 */
-                @JsonProperty("merchant_member_appid")
-                private String merchantMemberAppid;
-
                 public String getMerchantMemberAppid() {
                     return merchantMemberAppid;
                 }
@@ -2422,12 +2341,6 @@ public interface WeChatPayGiftActivityService {
                 public void setMerchantMemberAppid(String merchantMemberAppid) {
                     this.merchantMemberAppid = merchantMemberAppid;
                 }
-
-                /**
-                 * 【支付模式】 主要用于指定可用的支付场景，不限制支付模式不填，限制选填（商家券暂不开放）
-                 */
-                @JsonProperty("payment_mode")
-                private PaymentMode paymentMode;
 
                 public PaymentMode getPaymentMode() {
                     return paymentMode;
@@ -2437,12 +2350,6 @@ public interface WeChatPayGiftActivityService {
                     this.paymentMode = paymentMode;
                 }
 
-                /**
-                 * 【支付方式信息】 支付方式信息，不填为不限制（商家券暂不开放）
-                 */
-                @JsonProperty("payment_method_information")
-                private PaymentMethodInformation paymentMethodInformation;
-
                 public PaymentMethodInformation getPaymentMethodInformation() {
                     return paymentMethodInformation;
                 }
@@ -2450,12 +2357,6 @@ public interface WeChatPayGiftActivityService {
                 public void setPaymentMethodInformation(PaymentMethodInformation paymentMethodInformation) {
                     this.paymentMethodInformation = paymentMethodInformation;
                 }
-
-                /**
-                 * 【订单优惠标记】 商户下单时需要传入相同的标记(goods_tag)，用户同时符合其他规则才能享受优惠
-                 */
-                @JsonProperty("goods_tags")
-                private List<String> goodsTags;
 
                 public List<String> getGoodsTags() {
                     return goodsTags;
@@ -2468,7 +2369,8 @@ public interface WeChatPayGiftActivityService {
 
                 class PaymentMode {
                     /**
-                     * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;FACE_PAY_SCENE:人脸支付; OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
+                     * 【支付场景列表】 APP_SCENE：App场景；SWING_CARD:刷卡;NO_SECRET_SCENE:免密支付;MINIAPP_SCENE:小程序;
+                     * FACE_PAY_SCENE:人脸支付; OTHER_SCENE:其他支付场景 可选取值： APP_SCENE: app场景 SWING_CARD_SCENE: 刷…
                      */
                     @JsonProperty("payment_scene_list")
                     private List<String> paymentSceneList;
@@ -2489,6 +2391,11 @@ public interface WeChatPayGiftActivityService {
                      */
                     @JsonProperty("payment_method")
                     private String paymentMethod;
+                    /**
+                     * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
+                     */
+                    @JsonProperty("bank_abbreviation")
+                    private String bankAbbreviation;
 
                     public String getPaymentMethod() {
                         return paymentMethod;
@@ -2497,12 +2404,6 @@ public interface WeChatPayGiftActivityService {
                     public void setPaymentMethod(String paymentMethod) {
                         this.paymentMethod = paymentMethod;
                     }
-
-                    /**
-                     * 【银行简称】 银行简称，指定支付方式为银行卡必填，详询附录
-                     */
-                    @JsonProperty("bank_abbreviation")
-                    private String bankAbbreviation;
 
                     public String getBankAbbreviation() {
                         return bankAbbreviation;
