@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 文件管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudCommonFileService {
     /**
      * 获取文件上传链接
      * 接口英文名：getUploadTcbFileLink
-     * 通过本接口可以获取文件上传链接。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取文件上传链接。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/uploadfile")
     WeChatGetUploadTcbFileLinkResp getUploadTcbFileLink(
@@ -28,8 +27,7 @@ public interface WeChatCloudCommonFileService {
     /**
      * 获取文件下载链接
      * 接口英文名：getDownloadTcbFileLink
-     * 通过本接口可以获取文件下载链接.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取文件下载链接.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/batchdownloadfile")
     WeChatGetDownloadTcbFileLinkResp getDownloadTcbFileLink(
@@ -38,8 +36,7 @@ public interface WeChatCloudCommonFileService {
     /**
      * 删除文件
      * 接口英文名：deleteTcbCloudFile
-     * 通过本接口可以删除文件.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以删除文件.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/batchdeletefile")
     WeChatDeleteTcbCloudFileResp deleteTcbCloudFile(

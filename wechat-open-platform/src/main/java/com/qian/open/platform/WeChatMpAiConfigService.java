@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - AI能力管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */

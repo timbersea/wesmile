@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 扫码关注公众号接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -21,7 +21,7 @@ public interface WeChatMpSubscribeComponentService {
      * 获取已设置公众号信息
      * 接口英文名：getShowItem
      * 使用本接口可以[获取扫码关注组件](/miniprogram/dev/component/official-account.md)所展示的公众号信息。使用过程中如遇到问题，可在[开放平台服务商专区]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595</a>)发帖交流。
      */
     @GET("wxa/getshowwxaitem")
     WeChatGetShowItemResp getShowItem();

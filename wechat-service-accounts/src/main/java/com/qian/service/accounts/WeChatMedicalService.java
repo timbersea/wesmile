@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 公众号服务平台 - 微信就医助手接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/service/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/service/api/index.md">https://developers.weixin.qq.com/doc/service/api/index.md</a>
  *
  * @author auto-gen
  */
@@ -16,8 +16,7 @@ public interface WeChatMedicalService {
     /**
      * 消息推送接口
      * 接口英文名：cityservice_sendchannelmsg
-     * 用于下发就医助手消息，结合通用参数和不同子状态status参数组合实现各类业务消息推送，要获取所有status参数，请查看[微信就医助手开发文档](https://docs.qq
-     * .com/doc/DQXRyQURVdHJsaGJy)。
+     * 用于下发就医助手消息，结合通用参数和不同子状态status参数组合实现各类业务消息推送，要获取所有status参数，请查看<a href="https://docs.qq.com/doc/DQXRyQURVdHJsaGJy">微信就医助手开发文档</a>。
      */
     @POST("cityservice/sendchannelmsg")
     WeChatCityserviceSendchannelmsgResp cityserviceSendchannelmsg(

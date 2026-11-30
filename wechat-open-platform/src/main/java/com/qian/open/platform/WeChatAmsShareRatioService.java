@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - 结算分成比例接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatAmsShareRatioService {
      * 接口英文名：SetShareRatio
      * 关于小程序流量主代运营的详细介绍以及使用步骤、常见问题等请查看[小程序流量主代运营介绍](/doc/oplatform/Third-party_Platforms/2
      * .0/product/COMPONENT_OPERATOR_AMS/component_ams.md)，本文为小程序流量主代运营功能的接口文档。 该 API
-     * 用于服务商设定与全部小程序广告收入分账的比例。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/13556986872674385
+     * 用于服务商设定与全部小程序广告收入分账的比例。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](<a href="https://developers.weixin.qq.com/community/minihome/mixflow/13556986872674385">https://developers.weixin.qq.com/community/minihome/mixflow/13556986872674385</a>
      */
     @POST("wxa/setdefaultamsinfo")
     WeChatSetShareRatioResp setShareRatio(
@@ -28,8 +27,7 @@ public interface WeChatAmsShareRatioService {
     /**
      * 查询分账比例
      * 接口英文名：GetShareRatio
-     * 该 API 用于查询服务商与小程序广告收入分账的比例。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询服务商与小程序广告收入分账的比例。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/getdefaultamsinfo")
     WeChatGetShareRatioResp getShareRatio(
@@ -38,8 +36,7 @@ public interface WeChatAmsShareRatioService {
     /**
      * 设置自定义分账比例
      * 接口英文名：SetCustomShareRatio
-     * 该 API 用于服务商针对单个小程序设置个性化的广告收入分账的比例。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于服务商针对单个小程序设置个性化的广告收入分账的比例。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/setdefaultamsinfo")
     WeChatSetCustomShareRatioResp setCustomShareRatio(
@@ -48,8 +45,7 @@ public interface WeChatAmsShareRatioService {
     /**
      * 查询自定义分账比例
      * 接口英文名：GetCustomShareRatio
-     * 该 API 用于查询服务商针对单个小程序设置的个性化广告收入分账比例。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询服务商针对单个小程序设置的个性化广告收入分账比例。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/getdefaultamsinfo")
     WeChatGetCustomShareRatioResp getCustomShareRatio(

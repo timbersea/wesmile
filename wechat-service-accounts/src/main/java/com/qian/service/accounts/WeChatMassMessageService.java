@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * 公众号服务平台 - 群发消息接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/service/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/service/api/index.md">https://developers.weixin.qq.com/doc/service/api/index.md</a>
  *
  * @author auto-gen
  */

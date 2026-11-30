@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - openApi管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -100,7 +100,7 @@ public interface WeChatOpenApiQuotaService {
     class WeChatGetApiQuotaReq {
         /**
          * api的请求地址，例如"/cgi-bin/message/custom/send";不要前缀
-         * “https://api.weixin.qq.com” ，也不要漏了"/",否则都会7600
+         * “<a href="https://api.weixin.qq.com”">https://api.weixin.qq.com”</a> ，也不要漏了"/",否则都会7600
          * 3的报错
          */
         @JsonProperty("cgi_path")

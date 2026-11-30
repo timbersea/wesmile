@@ -10,11 +10,14 @@
 异常里带 `errcode / errmsg / url / requestBody / responseBody`，直接 `toString()` 打日志即可定位：
 
 ```java
-try {
-    api.getorder(req);
-} catch (WechatApiException e) {
-    log.warn("微信接口调用失败: {}", e.toString());
-}
+try{
+  api.getorder(req);
+}catch(
+WechatApiException e){
+  log.
+
+warn("微信接口调用失败: {}",e.toString());
+  }
 ```
 
 `access_token` 相关的两个错误码已由 `WeChatTokenRetryInterceptor` 自动处理，业务代码不必关心：

@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 小程序代码管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -40,8 +40,7 @@ public interface WeChatMpCodeService {
     /**
      * 获取体验版二维码
      * 接口英文名：getTrialQRCode
-     * 调用本接口可以获取小程序的体验版二维码。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以获取小程序的体验版二维码。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      * 注：文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。
      */
     @GET("wxa/get_qrcode")
@@ -51,7 +50,7 @@ public interface WeChatMpCodeService {
     /**
      * 提交代码审核
      * 接口英文名：submitAudit
-     * 使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/submit_audit")
     WeChatSubmitAuditResp submitAudit(
@@ -60,8 +59,7 @@ public interface WeChatMpCodeService {
     /**
      * 查询审核单状态
      * 接口英文名：getAuditStatus
-     * 通过接口[提交代码审核](api_submitaudit)后，调用本接口可以查询指定发布审核单的审核状态。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过接口[提交代码审核](api_submitaudit)后，调用本接口可以查询指定发布审核单的审核状态。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/get_auditstatus")
     WeChatGetAuditStatusResp getAuditStatus(
@@ -70,8 +68,7 @@ public interface WeChatMpCodeService {
     /**
      * 撤回代码审核
      * 接口英文名：undoAudit
-     * 调用本接口可以撤回当前的代码审核单。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以撤回当前的代码审核单。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @GET("wxa/undocodeaudit")
     WeChatUndoAuditResp undoAudit();
@@ -79,8 +76,7 @@ public interface WeChatMpCodeService {
     /**
      * 发布已通过审核的小程序
      * 接口英文名：release
-     * 调用本接口可以发布最后一个审核通过的小程序代码版本。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以发布最后一个审核通过的小程序代码版本。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/release")
     WeChatReleaseResp release();
@@ -88,8 +84,7 @@ public interface WeChatMpCodeService {
     /**
      * 小程序版本回退
      * 接口英文名：revertCodeRelease
-     * 调用本接口可以将小程序的线上版本进行回退。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以将小程序的线上版本进行回退。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      * 注：文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。
      */
     @GET("wxa/revertcoderelease")
@@ -142,8 +137,7 @@ public interface WeChatMpCodeService {
     /**
      * 查询各版本用户占比
      * 接口英文名：getSupportVersion
-     * 调用本接口可以查询小程序当前设置的最低基础库版本，以及小程序在各个基础库版本的用户占比。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以查询小程序当前设置的最低基础库版本，以及小程序在各个基础库版本的用户占比。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/wxopen/getweappsupportversion")
     WeChatGetSupportVersionResp getSupportVersion();
@@ -161,7 +155,7 @@ public interface WeChatMpCodeService {
      * 查询服务商审核额度
      * 接口英文名：setCodeAuditQuota
      * 服务商可以调用该接口，查询当月平台分配的提审限额和剩余可提审次数，以及当月分配的审核加急次数和剩余加急次数。（所有旗下小程序共用该额度） 使用过程中如遇到问题，可在[开放平台服务商专区]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595</a>)发帖交流。
      * 若额度不足，需要申请提额，查看[第三方小程序提审quota](/doc/oplatform/Third-party_Platforms/2.0/troubleshooting/submit_quota.md)。
      */
     @GET("wxa/queryquota")
@@ -171,7 +165,7 @@ public interface WeChatMpCodeService {
      * 加急代码审核
      * 接口英文名：speedupCodeAudit
      * 有加急次数的第三方可以通过该接口，对已经提审的小程序进行加急操作，加急后的小程序预计2-12小时内审完。但是若代码中包含较复杂逻辑或其他特殊情况，可能会导致审核时间延长。使用过程中如遇到问题，可在[开放平台服务商专区]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595</a>)发帖交流。
      */
     @POST("wxa/speedupaudit")
     WeChatSpeedupCodeAuditResp speedupCodeAudit(
@@ -188,8 +182,7 @@ public interface WeChatMpCodeService {
     /**
      * 查询最新一次审核单状态
      * 接口英文名：getLatestAuditStatus
-     * 调用本接口可以查询最新一次提审单的审核状态。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 调用本接口可以查询最新一次提审单的审核状态。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @GET("wxa/get_latest_auditstatus")
     WeChatGetLatestAuditStatusResp getLatestAuditStatus();

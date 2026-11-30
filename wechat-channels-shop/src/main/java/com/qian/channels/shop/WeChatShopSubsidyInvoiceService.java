@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信小店 - 发票管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */

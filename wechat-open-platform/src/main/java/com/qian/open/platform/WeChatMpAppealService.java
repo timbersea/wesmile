@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 违规和申诉管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -28,8 +28,7 @@ public interface WeChatMpAppealService {
     /**
      * 获取小程序违规处罚记录
      * 接口英文名：getIllegalRecords
-     * 调用本 API 可以获取小程序的违规处罚记录。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本 API 可以获取小程序的违规处罚记录。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/getillegalrecords")
     WeChatGetIllegalRecordsResp getIllegalRecords(
@@ -38,8 +37,7 @@ public interface WeChatMpAppealService {
     /**
      * 获取小程序申诉记录
      * 接口英文名：getAppealRecords
-     * 调用本 API 可以获取小程序的申诉记录。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本 API 可以获取小程序的申诉记录。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/getappealrecords")
     WeChatGetAppealRecordsResp getAppealRecords(

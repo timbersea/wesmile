@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 广告屏蔽接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatAmsAdBlackService {
     /**
      * 获取屏蔽的广告主
      * 接口英文名：GetBlackList
-     * 该 API 用于查询当前小程序广告屏蔽的广告主。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询当前小程序广告屏蔽的广告主。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetBlackListResp getBlackList();
@@ -27,8 +26,7 @@ public interface WeChatAmsAdBlackService {
     /**
      * 设置屏蔽的广告主
      * 接口英文名：SetBlackList
-     * 该 API 用于设置小程序广告屏蔽的广告主。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于设置小程序广告屏蔽的广告主。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatSetBlackListResp setBlackList(
@@ -37,8 +35,7 @@ public interface WeChatAmsAdBlackService {
     /**
      * 获取行业屏蔽信息
      * 接口英文名：GetAmsCategoryBlackList
-     * 该 API 用于查询小程序广告行业屏蔽信息。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询小程序广告行业屏蔽信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAmsCategoryBlackListResp getAmsCategoryBlackList();
@@ -46,8 +43,7 @@ public interface WeChatAmsAdBlackService {
     /**
      * 设置行业屏蔽信息
      * 接口英文名：SetAmsCategoryBlackList
-     * 该 API 用于设置小程序广告行业屏蔽信息。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于设置小程序广告行业屏蔽信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatSetAmsCategoryBlackListResp setAmsCategoryBlackList(

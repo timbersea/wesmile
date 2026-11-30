@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信小店 - 电子面单接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */
@@ -98,8 +98,7 @@ public interface WeChatShopElectronicWaybillService {
     /**
      * 电子面单取号
      * 接口英文名：ewaybill_createorder
-     * 可通过该接口发起电子面单取号。 相关文档：[微信小店「电子面单操作」使用指南](https://store.weixin.qq
-     * .com/chengzhang/webdoc/wiki/540/8928bda6d81898f4/growth_center_manual_for_store)
+     * 可通过该接口发起电子面单取号。 相关文档：<a href="https://store.weixin.qq.com/chengzhang/webdoc/wiki/540/8928bda6d81898f4/growth_center_manual_for_store">微信小店「电子面单操作」使用指南</a>
      */
     @POST("channels/ec/logistics/ewaybill/biz/order/create")
     WeChatEwaybillCreateorderResp ewaybillCreateorder(

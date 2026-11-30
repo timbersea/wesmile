@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信小店 - 企业微信接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */
@@ -17,8 +17,7 @@ public interface WeChatShopWorkService {
      * 获取关联账号企微id
      * 接口英文名：shop_get_wecom_openid
      * 该接口用于获取企业微信在微信小店侧的`wecom_corp_id`和`wecom_user_id`，可用于其他API作为查询参数。 1. 查询的企业`corp_id`需要是店铺的关联账号，否则查询失败。 2.
-     * 查询的成员`user_id`需要在**微信小店**应用的可见范围内，否则查询失败。 ![](https://res.wx.qq
-     * .com/shop/public/2025-04-21/ff71076a-39ff-4277-9d94-da0b926925fa.png)
+     * 查询的成员`user_id`需要在**微信小店**应用的可见范围内，否则查询失败。
      */
     @POST("channels/ec/wecom/get_wecom_id")
     WeChatShopGetWecomOpenidResp shopGetWecomOpenid(

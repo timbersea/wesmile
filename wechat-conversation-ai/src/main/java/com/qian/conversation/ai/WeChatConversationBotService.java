@@ -10,10 +10,10 @@ import java.util.Map;
 
 /**
  * 微信对话开放平台 - 机器人管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md">https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md</a>
  * <p>
  * 包含机器人导入/覆盖、机器人发布、查询发布进度、调用智能对话四个接口。
- * 域名：https://openaiapi.weixin.qq.com ，鉴权走请求头（X-APPID / X-OPENAI-TOKEN、request_id、timestamp、nonce、sign）。
+ * 域名：<a href="https://openaiapi.weixin.qq.com">https://openaiapi.weixin.qq.com</a> ，鉴权走请求头（X-APPID / X-OPENAI-TOKEN、request_id、timestamp、nonce、sign）。
  *
  * @author auto-gen
  */

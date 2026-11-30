@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 广告位管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 创建广告单元
      * 接口英文名：AgencyCreateAdunit
-     * 该 API 用于为小程序创建广告单元。 使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于为小程序创建广告单元。 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatAgencyCreateAdunitResp agencyCreateAdunit(
@@ -28,8 +27,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 更新广告单元
      * 接口英文名：AgencyUpdateAdunit
-     * 该 API 用于为小程序更新广告单元。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于为小程序更新广告单元。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatAgencyUpdateAdunitResp agencyUpdateAdunit(
@@ -38,8 +36,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取原生模板广告模板类型
      * 接口英文名：AgencyGetTmplType
-     * 该 API 用于查询原生模板广告模板类型。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询原生模板广告模板类型。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatAgencyGetTmplTypeResp agencyGetTmplType(
@@ -48,8 +45,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取原生模板广告自定义模板绑定情况
      * 接口英文名：GetAgencyTmplIdList
-     * 该 API 用于查询服务商自定义创建的原生模板绑定的广告单元列表。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询服务商自定义创建的原生模板绑定的广告单元列表。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAgencyTmplIdListResp getAgencyTmplIdList(
@@ -58,8 +54,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 设置封面广告位开关状态
      * 接口英文名：SetCoverAdposStatus
-     * 该 API 用于设置小程序封面广告位开关状态。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于设置小程序封面广告位开关状态。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatSetCoverAdposStatusResp setCoverAdposStatus(
@@ -68,8 +63,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 设置封面广告位场景值
      * 接口英文名：SetCoverAdposScene
-     * 该 API 用于设置小程序封面广告位场景值。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于设置小程序封面广告位场景值。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatSetCoverAdposSceneResp setCoverAdposScene(
@@ -78,8 +72,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取封面广告位状态
      * 接口英文名：GetCoverAdposStatus
-     * 该 API 用于查询小程序封面广告位状态。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询小程序封面广告位状态。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetCoverAdposStatusResp getCoverAdposStatus();
@@ -87,8 +80,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取封面广告位场景设置
      * 接口英文名：GetCoverAdposScene
-     * 该 API 用于查询小程序封面广告场景值。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询小程序封面广告场景值。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetCoverAdposSceneResp getCoverAdposScene();
@@ -96,8 +88,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取广告位或指定广告单元的信息
      * 接口英文名：GetAdunitList
-     * 该 API 用于查询广告位（除封面广告位）或指定广告单元的信息。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询广告位（除封面广告位）或指定广告单元的信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAdunitListResp getAdunitList(
@@ -106,8 +97,7 @@ public interface WeChatAmsAdUnitService {
     /**
      * 获取广告单元代码
      * 接口英文名：GetAdunitCode
-     * 该 API 用于查询广告单元代码。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询广告单元代码。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAdunitCodeResp getAdunitCode(

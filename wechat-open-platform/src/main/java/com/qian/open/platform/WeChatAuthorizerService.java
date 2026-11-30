@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 授权账号管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -27,8 +27,7 @@ public interface WeChatAuthorizerService {
     /**
      * 获取授权账号详情
      * 接口英文名：getAuthorizerInfo
-     * 该 API 用于获取授权方的基本信息，包括头像、昵称、账号类型、认证类型、原始ID等信息。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 该 API 用于获取授权方的基本信息，包括头像、昵称、账号类型、认证类型、原始ID等信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("cgi-bin/component/api_get_authorizer_info")
     WeChatGetAuthorizerInfoResp getAuthorizerInfo(
@@ -37,8 +36,7 @@ public interface WeChatAuthorizerService {
     /**
      * 设置授权方选项信息
      * 接口英文名：setAuthorizerOptionInfo
-     * 本 API 用于设置授权方的公众号/小程序的选项信息，如：地理位置上报，语音识别开关，多客服开关。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 本 API 用于设置授权方的公众号/小程序的选项信息，如：地理位置上报，语音识别开关，多客服开关。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("cgi-bin/component/set_authorizer_option")
     WeChatSetAuthorizerOptionInfoResp setAuthorizerOptionInfo(
@@ -47,8 +45,7 @@ public interface WeChatAuthorizerService {
     /**
      * 获取授权方选项信息
      * 接口英文名：getAuthorizerOptionInfo
-     * 本 API 用于获取授权方的公众号/小程序的选项设置信息，如：地理位置上报，语音识别开关，多客服开关。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 本 API 用于获取授权方的公众号/小程序的选项设置信息，如：地理位置上报，语音识别开关，多客服开关。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("cgi-bin/component/get_authorizer_option")
     WeChatGetAuthorizerOptionInfoResp getAuthorizerOptionInfo(

@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 公众号服务平台 - OCR识别接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/service/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/service/api/index.md">https://developers.weixin.qq.com/doc/service/api/index.md</a>
  *
  * @author auto-gen
  */
@@ -81,8 +81,7 @@ public interface WeChatOcrService {
      * 接口英文名：idcardOcr
      * 本接口提供身份证正反面OCR识别功能。
      * 此接口为后台接口，可基于自有业务承载情况，搭配小程序的拍照、相册选照等一起使用，即可完成身份证照片的采集、上传、识别、信息返回等流程，用于需要基于身份证、银行卡等实体卡或证，采集照片或文字信息等的业务场景。
-     * 支持已认证的订阅号、服务号、企业号、小程序可直接调用，次数限制为100次/天。如有更高额度调用需求，可前往[服务平台](https://fuwu.weixin.qq
-     * .com/service/detail/000ce4cec24ca026d37900ed551415)进行购买。
+     * 支持已认证的订阅号、服务号、企业号、小程序可直接调用，次数限制为100次/天。如有更高额度调用需求，可前往<a href="https://fuwu.weixin.qq.com/service/detail/000ce4cec24ca026d37900ed551415">服务平台</a>进行购买。
      */
     @POST("cv/ocr/idcard")
     WeChatIdcardOcrResp idcardOcr(

@@ -18,7 +18,7 @@ import java.util.List;
 
 /**
  * 微信支付 - 消费者投诉2.0
- * 官方文档：https://pay.weixin.qq.com/doc/v3/merchant/
+ * 官方文档：<a href="https://pay.weixin.qq.com/doc/v3/merchant/">https://pay.weixin.qq.com/doc/v3/merchant/</a>
  *
  * @author auto-gen
  */
@@ -425,8 +425,7 @@ public interface WeChatPayComplaintService {
             @JsonProperty("media_type")
             private String mediaType;
             /**
-             * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " https://api.mch.weixin.qq
-* .com/v3/merchant-service/images/xxxxx" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
+             * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " <a href="https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx">https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx</a>" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
              */
             @JsonProperty("media_url")
             private List<String> mediaUrl;
@@ -966,8 +965,7 @@ public interface WeChatPayComplaintService {
                 @JsonProperty("media_type")
                 private String mediaType;
                 /**
-                 * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " https://api.mch.weixin.qq
-                * .com/v3/merchant-service/images/xxxxx" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
+                 * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " <a href="https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx">https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx</a>" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
                  */
                 @JsonProperty("media_url")
                 private List<String> mediaUrl;
@@ -1441,8 +1439,7 @@ public interface WeChatPayComplaintService {
                 @JsonProperty("media_type")
                 private String mediaType;
                 /**
-                 * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " https://api.mch.weixin.qq
-                 * .com/v3/merchant-service/images/xxxxx" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
+                 * 【媒体文件请求url】 微信返回的媒体文件请求url，详细调用请参考： 图片请求接口 示例 " <a href="https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx">https://api.mch.weixin.qq.com/v3/merchant-service/images/xxxxx</a>" 中 "xxxxx" 代表媒体文件标识 ID(meida_id)
                  */
                 @JsonProperty("media_url")
                 private List<String> mediaUrl;

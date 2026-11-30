@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 存储管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudBatchStorageService {
     /**
      * 获取上传文件链接
      * 接口英文名：getUploadFileLink
-     * 通过本接口可以获取上传文件链接，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取上传文件链接，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/uploadfile")
     WeChatGetUploadFileLinkResp getUploadFileLink(
@@ -28,8 +27,7 @@ public interface WeChatCloudBatchStorageService {
     /**
      * 删除文件
      * 接口英文名：deleteTcbFile
-     * 通过本接口可以删除云开发环境内云存储的文件，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以删除云开发环境内云存储的文件，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchdeletefile")
     WeChatDeleteTcbFileResp deleteTcbFile(
@@ -38,8 +36,7 @@ public interface WeChatCloudBatchStorageService {
     /**
      * 获取文件列表
      * 接口英文名：getTcbFile
-     * 通过本接口可以查看文件列表，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以查看文件列表，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/getbucket")
     WeChatGetTcbFileResp getTcbFile(
@@ -48,8 +45,7 @@ public interface WeChatCloudBatchStorageService {
     /**
      * 获取下载文件链接
      * 接口英文名：getDownloadFileLink
-     * 通过本接口可以获取下载文件链接，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取下载文件链接，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchdownloadfile")
     WeChatGetDownloadFileLinkResp getDownloadFileLink(

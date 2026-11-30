@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 基础信息管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -19,8 +19,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 获取基本信息
      * 接口英文名：getAccountBasicInfo
-     * 调用本 API 可以获取小程序的基本信息，所属权限集为30。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。 补充：该接口同适用于获取公众号基本信息，所属权限集为3；
+     * 调用本 API 可以获取小程序的基本信息，所属权限集为30。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。 补充：该接口同适用于获取公众号基本信息，所属权限集为3；
      */
     @POST("cgi-bin/account/getaccountbasicinfo")
     WeChatGetAccountBasicInfoResp getAccountBasicInfo();
@@ -28,8 +27,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 查询绑定的开放平台账号
      * 接口英文名：getBindOpenAccount
-     * 该 API 用于查询公众号或小程序是否绑定的开放平台账号。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于查询公众号或小程序是否绑定的开放平台账号。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @GET("cgi-bin/open/have")
     WeChatGetBindOpenAccountResp getBindOpenAccount();
@@ -37,8 +35,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 小程序名称检测
      * 接口英文名：checkNickName
-     * 调用本 API 可以检测微信认证的名称是否符合规则。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 调用本 API 可以检测微信认证的名称是否符合规则。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("cgi-bin/wxverify/checkwxverifynickname")
     WeChatCheckNickNameResp checkNickName(
@@ -65,8 +62,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 设置小程序介绍
      * 接口英文名：setSignature
-     * 调用本接口可以修改功能介绍。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以修改功能介绍。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/account/modifysignature")
     WeChatSetSignatureResp setSignature(
@@ -75,8 +71,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 获取搜索状态
      * 接口英文名：getSearchStatus
-     * 通过本接口可以查询小程序当前是否可被搜索。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以查询小程序当前是否可被搜索。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @GET("wxa/getwxasearchstatus")
     WeChatGetSearchStatusResp getSearchStatus();
@@ -102,7 +97,7 @@ public interface WeChatMpBasicInfoService {
     /**
      * 修改头像
      * 接口英文名：setHeadImage
-     * ![](https://res8.wxqcloud.qq.com.cn/wxdoc/0ee1c622-23b1-4648-b653-2265b1cf5995.png)
+     *
      */
     @POST("cgi-bin/account/modifyheadimage")
     WeChatSetHeadImageResp setHeadImage(

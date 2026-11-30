@@ -9,9 +9,9 @@ import java.util.Map;
 
 /**
  * 微信对话开放平台 - 换取 Accesstoken 接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md">https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md</a>
  * <p>
- * 注意：该套接口的域名与其他微信接口不同，为 https://openaiapi.weixin.qq.com ，
+ * 注意：该套接口的域名与其他微信接口不同，为 <a href="https://openaiapi.weixin.qq.com">https://openaiapi.weixin.qq.com</a> ，
  * 鉴权走请求头（X-APPID、request_id、timestamp、nonce、sign），不走 access_token 查询参数，
  * 因此调用方需要自行构造签名并填入 {@code headers}。
  *

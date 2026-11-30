@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - 域名管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -199,7 +199,7 @@ public interface WeChatThirdPartyDomainService {
         private String action;
         /**
          * 最多可以添加300个小程序业务域名，以;隔开。注意：域名不需带
-         * 有http:// 等协议内容，也不能在域名末尾附加详细的 URI 地址
+         * 有<code>http://</code> 等协议内容，也不能在域名末尾附加详细的 URI 地址
          * ，严格按照类似 www.qq.com 的写法。
          * 非必填
          */

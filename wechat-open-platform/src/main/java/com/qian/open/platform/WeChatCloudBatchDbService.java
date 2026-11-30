@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 数据库管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 数据库导入
      * 接口英文名：dbImport
-     * 通过本接口可以数据库导入，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库导入，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbimport")
     WeChatDbImportResp dbImport(
@@ -28,8 +27,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 数据库导出
      * 接口英文名：dbExport
-     * 通过本接口可以数据库导出，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库导出，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbexport")
     WeChatDbExportResp dbExport(
@@ -38,8 +36,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 数据库状态查询
      * 接口英文名：getMigrationState
-     * 通过本接口可以数据库导入/导出状态查询，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库导入/导出状态查询，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbmigrationstate")
     WeChatGetMigrationStateResp getMigrationState(
@@ -48,8 +45,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 数据库聚合
      * 接口英文名：dbAggregate
-     * 通过本接口可以数据库聚合，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库聚合，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbaggregate")
     WeChatDbAggregateResp dbAggregate(
@@ -58,8 +54,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 获取数据库操作权限
      * 接口英文名：getPermission
-     * 通过本接口可以获取数据库操作权限，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取数据库操作权限，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbgetacl")
     WeChatGetPermissionResp getPermission(
@@ -68,8 +63,7 @@ public interface WeChatCloudBatchDbService {
     /**
      * 修改数据库操作权限
      * 接口英文名：setPermission
-     * 通过本接口可以修改数据库操作权限，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以修改数据库操作权限，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/dbmodifyacl")
     WeChatSetPermissionResp setPermission(

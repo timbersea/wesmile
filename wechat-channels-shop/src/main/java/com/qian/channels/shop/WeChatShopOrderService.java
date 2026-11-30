@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信小店 - 订单管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */
@@ -63,8 +63,7 @@ public interface WeChatShopOrderService {
     /**
      * 修改订单地址
      * 接口英文名：changeorderaddress
-     * 可通过该接口对订单地址进行修改，提交修改后将进入「协商」流程，需要买家同意后方可修改成功，具体规则详见：[微信小店「代改址协商」使用指南](https://store.weixin.qq
-     * .com/chengzhang/webdoc/wiki/8898/da4116143fbabb91/growth_center_manual_for_store/3?bpath=%252Fmanual%252Fshop)
+     * 可通过该接口对订单地址进行修改，提交修改后将进入「协商」流程，需要买家同意后方可修改成功，具体规则详见：<a href="https://store.weixin.qq.com/chengzhang/webdoc/wiki/8898/da4116143fbabb91/growth_center_manual_for_store/3?bpath=%252Fmanual%252Fshop">微信小店「代改址协商」使用指南</a>
      * 。用户协商结果将以事件推送通知。 相关事件通知： [订单其他信息更新](/doc/store/shop/notify/order_callback/channels_ec_order_ext_i
      */
     @POST("channels/ec/order/address/update")

@@ -500,7 +500,8 @@ com.qian.pay
 代码由 `script/wechat_pay_codegen.py` 依据 `script/pay_api_catalog.csv` 与官方 markdown 自动生成，可重复执行覆盖。
 
 - 接口文件 25 个，方法 128 个（继承去重后），嵌套 Req/Resp 模型若干。
-- 契约测试 25 个文件、128 个用例，另有 `com.qian.pay.core` 17 个内核用例，`mvn -pl wechat-pay test` 共 145 个用例全部通过。
+- 契约测试 25 个文件、128 个用例（离线校验方法名/HTTP 方法/路径）；真实请求测试 25 个文件、128 个用例（读环境变量里的商户证书，未配置凭证自动
+  skip）；`com.qian.pay.core` 17 个内核用例。`mvn -pl wechat-pay test` 共 273 个用例，无凭证时 128 个跳过。
 
 ### 内核（`com.qian.pay.core`）
 
@@ -524,12 +525,12 @@ com.qian.pay
 
 ```java
 WeChatPayConfig config = WeChatPayConfig.create()
-        .mchId("1900000001")
-        .serialNo("5157F09EFDC096DE15EBE81A47057A7232F1B8E1")
-        .privateKeyPem(PemUtils.readFile("apiclient_key.pem"))
-        .apiV3Key("01234567890123456789012345678901")
-        .publicKeyId("PUB_KEY_ID_0000000000000000000000000000000000")
-        .publicKeyPem(PemUtils.readFile("pub_key.pem"));
+  .mchId("1900000001")
+  .serialNo("5157F09EFDC096DE15EBE81A47057A7232F1B8E1")
+  .privateKeyPem(PemUtils.readFile("apiclient_key.pem"))
+  .apiV3Key("01234567890123456789012345678901")
+  .publicKeyId("PUB_KEY_ID_0000000000000000000000000000000000")
+  .publicKeyPem(PemUtils.readFile("pub_key.pem"));
 
 WeChatPayClient client = WeChatPayClient.create(config);
 WeChatPayJsapiService jsapi = client.create(WeChatPayJsapiService.class);

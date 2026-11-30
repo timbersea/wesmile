@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信小店 - 精选展示位接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatShopHomeShowcaseService {
     /**
      * 提交精选展示位申请
      * 接口英文名：submitbannerapply
-     * 通过该接口提交精选展示位申请，审核通过后会展示在店铺主页。 配置链接和描述信息，向用户展示你精选的商品或内容。 ![](https://res.wx.qq
-     * .com/shop/public/2024-08-23/6b2fec40-38dc-425b-a413-10f166e38bf0.png)
+     * 通过该接口提交精选展示位申请，审核通过后会展示在店铺主页。 配置链接和描述信息，向用户展示你精选的商品或内容。
      */
     @POST("channels/ec/basics/homepage/banner/apply/submit")
     WeChatSubmitbannerapplyResp submitbannerapply(

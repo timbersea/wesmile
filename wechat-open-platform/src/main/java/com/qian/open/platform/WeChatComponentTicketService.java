@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 第三方平台调用凭证接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatComponentTicketService {
     /**
      * 启动票据推送服务
      * 接口英文名：startPushTicket
-     * 该 API 用于启动ticket推送服务。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于启动ticket推送服务。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/component/api_start_push_ticket")
     WeChatStartPushTicketResp startPushTicket(
@@ -28,8 +27,7 @@ public interface WeChatComponentTicketService {
     /**
      * 获取预授权码
      * 接口英文名：getPreAuthCode
-     * 该接口用于获取预授权码（pre_auth_code）是第三方平台方实现授权托管的必备信息，每个预授权码有效期为 1800秒。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers
-     * .weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该接口用于获取预授权码（pre_auth_code）是第三方平台方实现授权托管的必备信息，每个预授权码有效期为 1800秒。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/component/api_create_preauthcode")
     WeChatGetPreAuthCodeResp getPreAuthCode(
@@ -39,8 +37,7 @@ public interface WeChatComponentTicketService {
      * 获取授权账号调用令牌
      * 接口英文名：getAuthorizerAccessToken
      * 该接口用于获取授权账号的authorizer_access_token。authorizer_access_token 有效期为 2 小时，authorizer_access_token 失效时，可以使用
-     * authorizer_refresh_token 获取新的 authorizer_access_token。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * authorizer_refresh_token 获取新的 authorizer_access_token。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/component/api_authorizer_token")
     WeChatGetAuthorizerAccessTokenResp getAuthorizerAccessToken(

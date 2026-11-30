@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 公众号服务平台 - 商户开票接口接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/service/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/service/api/index.md">https://developers.weixin.qq.com/doc/service/api/index.md</a>
  *
  * @author auto-gen
  */
@@ -39,7 +39,7 @@ public interface WeChatInvoiceBizService {
     /**
      * 获取授权页链接
      * 接口英文名：invoicebizgetauthurl
-     * 本接口供商户调用。商户通过本接口传入订单号、开票平台标识等参数，获取授权页的链接。在微信中向用户展示授权页，当用户点击了授权页上的“领取发票”/“申请开票”按钮后，即完成了订单号与该用户的授权关系绑定，后续开票平台可凭此订单号发起将发票卡券插入用户卡包的请求，微信也将据此授权关系校验是否放行插卡请求。 授权页包括三种样式，商户可以通过传入不同type的值进行调用。各样式授权页如下图所示： ![](https://mmbiz.qpic.cn/mmbiz_png/PiajxSqBRaEJsqKkSJGg4TEQxEQHwQQeO3CLqKtiakEH6icbLrg3Ay45zzb75Kutwia2
+     * 本接口供商户调用。商户通过本接口传入订单号、开票平台标识等参数，获取授权页的链接。在微信中向用户展示授权页，当用户点击了授权页上的“领取发票”/“申请开票”按钮后，即完成了订单号与该用户的授权关系绑定，后续开票平台可凭此订单号发起将发票卡券插入用户卡包的请求，微信也将据此授权关系校验是否放行插卡请求。 授权页包括三种样式，商户可以通过传入不同type的值进行调用。各样式授权页如下图所示：
      */
     @POST("card/invoice/getauthurl")
     WeChatInvoicebizgetauthurlResp invoicebizgetauthurl(
@@ -50,9 +50,7 @@ public interface WeChatInvoiceBizService {
      * 接口英文名：invoicebizrejectinsert
      * 用户完成授权后，商户若发现用户提交信息错误、或者发生了退款时，可以调用该接口拒绝开票并告知用户。
      * 拒绝开票后，该订单无法向用户再次开票。已经拒绝开票的订单，无法再次使用，如果要重新开票，需使用新的order_id，获取授权链接，让用户再次授权。 调用接口后用户侧收到的通知消息如下图所示： ![]
-     * (https://mmbiz.qpic
-     * .cn/mmbiz_png/PiajxSqBRaEJsqKkSJGg4TJaOxRGecbtOgI6ictdeopotbtRIabfbQ6hECA0GgKJU2MlEXUWulTPX2pa34Zb1DdA/0
-     * ?wx_fmt=png)
+     * (<a href="https://mmbiz.qpic.cn/mmbiz_png/PiajxSqBRaEJsqKkSJGg4TJaOxRGecbtOgI6ictdeopotbtRIabfbQ6hECA0GgKJU2MlEXUWulTPX2pa34Zb1DdA/0?wx_fmt=png">https://mmbiz.qpic.cn/mmbiz_png/PiajxSqBRaEJsqKkSJGg4TJaOxRGecbtOgI6ictdeopotbtRIabfbQ6hECA0GgKJU2MlEXUWulTPX2pa34Zb1DdA/0?wx_fmt=png</a>)
      */
     @POST("card/invoice/rejectinsert")
     WeChatInvoicebizrejectinsertResp invoicebizrejectinsert(

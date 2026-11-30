@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 结算数据接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatAmsSettlementService {
     /**
      * 获取小程序结算收入数据
      * 接口英文名：GetSettlement
-     * 该 API 用于获取小程序结算收入数据。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取小程序结算收入数据。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetSettlementResp getSettlement(
@@ -28,8 +27,7 @@ public interface WeChatAmsSettlementService {
     /**
      * 获取服务商结算收入数据
      * 接口英文名：GetAgencySettlement
-     * 该 API 用于获取服务商结算收入数据。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取服务商结算收入数据。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/getdefaultamsinfo")
     WeChatGetAgencySettlementResp getAgencySettlement(

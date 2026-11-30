@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 云函数管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 创建云函数
      * 接口英文名：createFunction
-     * 通过本接口可以创建云函数。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以创建云函数。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/createfunction")
     WeChatCreateFunctionResp createFunction(
@@ -28,8 +27,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 获取代码保护密钥
      * 接口英文名：getCodeSecret
-     * 通过本接口可以获取代码保护密钥。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取代码保护密钥。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/getcodesecret")
     WeChatGetCodeSecretResp getCodeSecret();
@@ -37,8 +35,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 获取上传凭证
      * 接口英文名：getYploadSignature
-     * 通过本接口可以获取上传云函数签名header 。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取上传云函数签名header 。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/getuploadsignature")
     WeChatGetYploadSignatureResp getYploadSignature(
@@ -47,8 +44,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 获取云函数列表
      * 接口英文名：getFuntionList
-     * 通过本接口可以获取云函数列表。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取云函数列表。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/listfunctions")
     WeChatGetFuntionListResp getFuntionList(
@@ -57,8 +53,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 获取云函数下载地址
      * 接口英文名：getFuntionLink
-     * 通过本接口可以获取云函数下载地址。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取云函数下载地址。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/downloadfunction")
     WeChatGetFuntionLinkResp getFuntionLink(
@@ -67,8 +62,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 上传云函数配置
      * 接口英文名：getUploadFuntionConfig
-     * 通过本接口可以上传云函数配置。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以上传云函数配置。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/uploadfuncconfig")
     WeChatGetUploadFuntionConfigResp getUploadFuntionConfig(
@@ -77,8 +71,7 @@ public interface WeChatCloudCommonFunctionService {
     /**
      * 获取云函数配置
      * 接口英文名：getFuntionConfig
-     * 通过本接口可以获取云函数配置。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取云函数配置。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/getfuncconfig")
     WeChatGetFuntionConfigResp getFuntionConfig(

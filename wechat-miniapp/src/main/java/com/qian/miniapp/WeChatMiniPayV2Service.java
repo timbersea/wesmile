@@ -6,7 +6,7 @@ import retrofit2.http.POST;
 
 /**
  * 小程序支付 V2 接口（和公众号支付底层一致，仅trade_type=JSAPI）
- * 文档地址：https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_1
+ * 文档地址：<a href="https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_1">https://pay.weixin.qq.com/wiki/doc/api/wxa/wxa_api.php?chapter=9_1</a>
  *
  * @author auto-gen
  */

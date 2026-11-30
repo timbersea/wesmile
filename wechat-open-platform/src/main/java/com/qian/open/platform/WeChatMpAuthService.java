@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 小程序微信认证接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -904,8 +904,7 @@ public interface WeChatMpAuthService {
 
     class WeChatSecwxaapiReauthReqAuthData {
         /**
-         * 企业为1，个体工商户 为12，个人是15，详情参考： https://dev
-         * elopers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/min
+         * 企业为1，个体工商户 为12，个人是15，详情参考： <a href="https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/min">https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/min</a>
          * iprogram-management/basic-info-management/getAccountBasicI
          * nfo.html#%E8%B0%83%E7%94%A8%E6%96%B9%E5%BC%8F
          */

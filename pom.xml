@@ -2,35 +2,35 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+  <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.qian</groupId>
-    <artifactId>wesmile</artifactId>
-    <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
+  <groupId>com.qian</groupId>
+  <artifactId>wesmile</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
 
-    <properties>
-        <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <bouncycastle.version>1.85</bouncycastle.version>
-    </properties>
+  <properties>
+    <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <bouncycastle.version>1.85</bouncycastle.version>
+  </properties>
 
-    <modules>
-        <module>wechat-service-accounts</module>
-        <module>wechat-core</module>
-        <module>wechat-miniapp</module>
-        <module>wechat-official-account</module>
-        <module>wechat-open-platform</module>
-        <module>wechat-channels-shop</module>
-        <module>wechat-channels</module>
-        <module>wechat-conversation-ai</module>
-        <!-- 必须放在最后：汇总前面所有模块的单元测试结果 -->
-        <module>wechat-report</module>
-        <module>wechat-pay</module>
-    </modules>
+  <modules>
+    <module>wechat-service-accounts</module>
+    <module>wechat-core</module>
+    <module>wechat-miniapp</module>
+    <module>wechat-official-account</module>
+    <module>wechat-open-platform</module>
+    <module>wechat-channels-shop</module>
+    <module>wechat-channels</module>
+    <module>wechat-conversation-ai</module>
+    <!-- 必须放在最后：汇总前面所有模块的单元测试结果 -->
+    <module>wechat-report</module>
+    <module>wechat-pay</module>
+  </modules>
 
     <dependencyManagement>
         <dependencies>
@@ -45,21 +45,31 @@
                 <artifactId>okhttp</artifactId>
                 <version>4.9.0</version>
             </dependency>
-            <!--使用jackson,因为spring自带，java大多数是spring生态-->
+            <!--
+              Jackson 统一用 BOM 管理（databind / core / annotations 同一版本线，避免混版）。
+              选定 2.19.2：修复了 2.12.x 及更早版本累积的反序列化类 CVE。
+              converter-jackson 2.11.0 自带的 jackson-databind 2.11.0 会被这里的 BOM 覆盖，
+              所以不需要再在 converter-jackson 上写 exclusion 排除旧版——
+              排除后反而要求每个用到 ObjectMapper 的模块自己声明依赖，很容易在某条构建路径上缺类。
+            -->
             <dependency>
-                <groupId>com.fasterxml.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>2.12.7.1</version>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>2.19.2</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
+            <!-- SLF4J 2.0.x：门面与 logback 1.3.x 配套，二者必须同版本线 -->
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
-                <version>1.7.28</version>
+                <version>2.0.17</version>
             </dependency>
+            <!-- logback 1.3.x 是 SLF4J 2.0.x 下仍支持 JDK 8 的版本线（1.4+ 需要 JDK 11） -->
             <dependency>
                 <groupId>ch.qos.logback</groupId>
                 <artifactId>logback-classic</artifactId>
-                <version>1.2.13</version>
+                <version>1.3.12</version>
                 <scope>runtime</scope>
             </dependency>
             <dependency>
@@ -68,7 +78,7 @@
                 <version>5.12.2</version>
                 <scope>test</scope>
             </dependency>
-            <!-- Jackson 转换器 -->
+            <!-- Jackson 转换器：不要排除 jackson-databind，否则仅靠传递依赖的模块会缺类 -->
             <dependency>
                 <groupId>com.squareup.retrofit2</groupId>
                 <artifactId>converter-jackson</artifactId>
@@ -82,209 +92,209 @@
         </dependencies>
     </dependencyManagement>
 
-    <build>
-        <!--
-          测试日志配置统一放在仓库根目录 config/ 下，各模块不再自带 src/test/resources/logback.xml。
-          maven.multiModuleProjectDirectory 由 mvn 启动脚本设置为仓库根目录（找不到 .mvn 时取当前目录），
-          因此在仓库根执行 mvn 即可让所有模块把 config/logback-test.xml 复制到 target/test-classes。
-        -->
-        <testResources>
-            <testResource>
-                <directory>${maven.multiModuleProjectDirectory}/config</directory>
-            </testResource>
-            <testResource>
-                <directory>${project.basedir}/src/test/resources</directory>
-            </testResource>
-        </testResources>
+  <build>
+    <!--
+      测试日志配置统一放在仓库根目录 config/ 下，各模块不再自带 src/test/resources/logback.xml。
+      maven.multiModuleProjectDirectory 由 mvn 启动脚本设置为仓库根目录（找不到 .mvn 时取当前目录），
+      因此在仓库根执行 mvn 即可让所有模块把 config/logback-test.xml 复制到 target/test-classes。
+    -->
+    <testResources>
+      <testResource>
+        <directory>${maven.multiModuleProjectDirectory}/config</directory>
+      </testResource>
+      <testResource>
+        <directory>${project.basedir}/src/test/resources</directory>
+      </testResource>
+    </testResources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.8.1</version>
+        <configuration>
+          <encoding>UTF-8</encoding><!--资源文件以utf8-->
+          <showDeprecation>true</showDeprecation>
+          <showWarnings>true</showWarnings>
+          <!-- 添加-Xlint:unchecked参数；-Xlint:-options 关掉“未与 -source 8 一起设置引导类路径”的噪音 -->
+          <compilerArgs>
+            <arg>-Xlint:unchecked</arg>
+            <arg>-Xlint:-options</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+      <!--jar包关联源码-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.0.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- 执行单元测试的插件 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version> <!-- 最新版本可查询 Maven 仓库 -->
+        <configuration>
+          <!-- 可选：指定测试类（默认匹配 *Test.java） -->
+          <!-- <includes>
+            <include>**/*Test.java</include>
+          </includes> -->
+          <!-- 可选：排除某些测试类 -->
+          <!-- <excludes>
+            <exclude>**/*IntegrationTest.java</exclude>
+          </excludes> -->
+          <!-- 可选：测试失败后是否继续执行其他测试（默认 false） -->
+          <testFailureIgnore>true</testFailureIgnore>
+        </configuration>
+      </plugin>
+      <!-- 生成源码交叉引用（XRef），供 surefire 报告里的类名/方法名跳转 -->
+      <!-- 必须声明在 surefire-report 之前，绑定同一个 test 阶段才能先生成后引用 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jxr-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+          <!-- 默认输出在 target/reports，surefire 报告只认 target/site，这里对齐 -->
+          <outputDirectory>${project.build.directory}/site</outputDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <id>jxr-main</id>
+            <phase>test</phase>
+            <goals>
+              <goal>jxr</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>jxr-test</id>
+            <phase>test</phase>
+            <goals>
+              <goal>test-jxr</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- 生成单元测试报告的插件 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-report-plugin</artifactId>
+        <version>3.2.5</version> <!-- 与 surefire 插件版本保持一致 -->
+        <executions>
+          <execution>
+            <id>surefire-report</id>
+            <!-- 绑定到test阶段，测试跑完自动生成HTML报告 -->
+            <phase>test</phase>
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- JaCoCo 代码覆盖率插件 -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.11</version> <!-- 最新版本可查询 Maven 仓库 -->
+        <executions>
+          <!-- 1. 准备 JaCoCo 运行环境（在测试前执行） -->
+          <execution>
+            <id>prepare-agent</id>
+            <goals>
+              <goal>prepare-agent</goal>
+            </goals>
+          </execution>
+
+          <!-- 2. 生成测试覆盖率报告（在测试后执行） -->
+          <execution>
+            <id>report</id>
+            <phase>test</phase> <!-- 绑定到 test 阶段，执行测试后生成报告 -->
+            <goals>
+              <goal>report</goal>
+            </goals>
+          </execution>
+
+          <!-- （可选）3. 检查覆盖率阈值，不达标则构建失败 -->
+          <!--                    <execution>-->
+          <!--                        <id>check</id>-->
+          <!--                        <phase>test</phase>-->
+          <!--                        <goals>-->
+          <!--                            <goal>check</goal>-->
+          <!--                        </goals>-->
+          <!--                        <configuration>-->
+          <!--                            <rules>-->
+          <!--                                <rule>-->
+          <!--                                    <element>CLASS</element> &lt;!&ndash; 检查维度：类 &ndash;&gt;-->
+          <!--                                    <limits>-->
+          <!--                                        &lt;!&ndash; 行覆盖率最低 80% &ndash;&gt;-->
+          <!--                                        <limit>-->
+          <!--                                            <counter>LINE</counter>-->
+          <!--                                            <value>COVEREDRATIO</value>-->
+          <!--                                            <minimum>0.1</minimum>-->
+          <!--                                        </limit>-->
+          <!--                                        &lt;!&ndash; 方法覆盖率最低 80% &ndash;&gt;-->
+          <!--                                        <limit>-->
+          <!--                                            <counter>METHOD</counter>-->
+          <!--                                            <value>COVEREDRATIO</value>-->
+          <!--                                            <minimum>0.1</minimum>-->
+          <!--                                        </limit>-->
+          <!--                                    </limits>-->
+          <!--                                </rule>-->
+          <!--                            </rules>-->
+          <!--                        </configuration>-->
+          <!--                    </execution>-->
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!--
+      根工程是 pom 聚合工程，没有 src，跑 jxr / surefire-report 只会得到
+      “Unable to locate Test Source XRef to link to - DISABLED”。
+      该 profile 只在没有 src 目录的工程（即根工程）生效，把这两个执行关掉。
+    -->
+    <profile>
+      <id>aggregator-no-report</id>
+      <activation>
+        <file>
+          <missing>src</missing>
+        </file>
+      </activation>
+      <build>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-                <configuration>
-                    <encoding>UTF-8</encoding><!--资源文件以utf8-->
-                    <showDeprecation>true</showDeprecation>
-                    <showWarnings>true</showWarnings>
-                    <!-- 添加-Xlint:unchecked参数；-Xlint:-options 关掉“未与 -source 8 一起设置引导类路径”的噪音 -->
-                    <compilerArgs>
-                        <arg>-Xlint:unchecked</arg>
-                        <arg>-Xlint:-options</arg>
-                    </compilerArgs>
-                </configuration>
-            </plugin>
-            <!--jar包关联源码-->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-source-plugin</artifactId>
-                <version>3.0.1</version>
-                <executions>
-                    <execution>
-                        <id>attach-sources</id>
-                        <goals>
-                            <goal>jar-no-fork</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- 执行单元测试的插件 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version> <!-- 最新版本可查询 Maven 仓库 -->
-                <configuration>
-                    <!-- 可选：指定测试类（默认匹配 *Test.java） -->
-                    <!-- <includes>
-                      <include>**/*Test.java</include>
-                    </includes> -->
-                    <!-- 可选：排除某些测试类 -->
-                    <!-- <excludes>
-                      <exclude>**/*IntegrationTest.java</exclude>
-                    </excludes> -->
-                    <!-- 可选：测试失败后是否继续执行其他测试（默认 false） -->
-                    <testFailureIgnore>true</testFailureIgnore>
-                </configuration>
-            </plugin>
-            <!-- 生成源码交叉引用（XRef），供 surefire 报告里的类名/方法名跳转 -->
-            <!-- 必须声明在 surefire-report 之前，绑定同一个 test 阶段才能先生成后引用 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jxr-plugin</artifactId>
-                <version>3.6.0</version>
-                <configuration>
-                    <!-- 默认输出在 target/reports，surefire 报告只认 target/site，这里对齐 -->
-                    <outputDirectory>${project.build.directory}/site</outputDirectory>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>jxr-main</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>jxr</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>jxr-test</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>test-jxr</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- 生成单元测试报告的插件 -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-report-plugin</artifactId>
-                <version>3.2.5</version> <!-- 与 surefire 插件版本保持一致 -->
-                <executions>
-                    <execution>
-                        <id>surefire-report</id>
-                        <!-- 绑定到test阶段，测试跑完自动生成HTML报告 -->
-                        <phase>test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- JaCoCo 代码覆盖率插件 -->
-            <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.11</version> <!-- 最新版本可查询 Maven 仓库 -->
-                <executions>
-                    <!-- 1. 准备 JaCoCo 运行环境（在测试前执行） -->
-                    <execution>
-                        <id>prepare-agent</id>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                    </execution>
-
-                    <!-- 2. 生成测试覆盖率报告（在测试后执行） -->
-                    <execution>
-                        <id>report</id>
-                        <phase>test</phase> <!-- 绑定到 test 阶段，执行测试后生成报告 -->
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-
-                    <!-- （可选）3. 检查覆盖率阈值，不达标则构建失败 -->
-                    <!--                    <execution>-->
-                    <!--                        <id>check</id>-->
-                    <!--                        <phase>test</phase>-->
-                    <!--                        <goals>-->
-                    <!--                            <goal>check</goal>-->
-                    <!--                        </goals>-->
-                    <!--                        <configuration>-->
-                    <!--                            <rules>-->
-                    <!--                                <rule>-->
-                    <!--                                    <element>CLASS</element> &lt;!&ndash; 检查维度：类 &ndash;&gt;-->
-                    <!--                                    <limits>-->
-                    <!--                                        &lt;!&ndash; 行覆盖率最低 80% &ndash;&gt;-->
-                    <!--                                        <limit>-->
-                    <!--                                            <counter>LINE</counter>-->
-                    <!--                                            <value>COVEREDRATIO</value>-->
-                    <!--                                            <minimum>0.1</minimum>-->
-                    <!--                                        </limit>-->
-                    <!--                                        &lt;!&ndash; 方法覆盖率最低 80% &ndash;&gt;-->
-                    <!--                                        <limit>-->
-                    <!--                                            <counter>METHOD</counter>-->
-                    <!--                                            <value>COVEREDRATIO</value>-->
-                    <!--                                            <minimum>0.1</minimum>-->
-                    <!--                                        </limit>-->
-                    <!--                                    </limits>-->
-                    <!--                                </rule>-->
-                    <!--                            </rules>-->
-                    <!--                        </configuration>-->
-                    <!--                    </execution>-->
-                </executions>
-            </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jxr-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>jxr-main</id>
+                <phase>none</phase>
+              </execution>
+              <execution>
+                <id>jxr-test</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-report-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>surefire-report</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
         </plugins>
-    </build>
-
-    <profiles>
-        <!--
-          根工程是 pom 聚合工程，没有 src，跑 jxr / surefire-report 只会得到
-          “Unable to locate Test Source XRef to link to - DISABLED”。
-          该 profile 只在没有 src 目录的工程（即根工程）生效，把这两个执行关掉。
-        -->
-        <profile>
-            <id>aggregator-no-report</id>
-            <activation>
-                <file>
-                    <missing>src</missing>
-                </file>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-jxr-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>jxr-main</id>
-                                <phase>none</phase>
-                            </execution>
-                            <execution>
-                                <id>jxr-test</id>
-                                <phase>none</phase>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-report-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>surefire-report</id>
-                                <phase>none</phase>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
+      </build>
+    </profile>
+  </profiles>
 </project>

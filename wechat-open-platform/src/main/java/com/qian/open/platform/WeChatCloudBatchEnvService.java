@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 环境管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 转换云环境
      * 接口英文名：changeTcbEnv
-     * 通过本接口可以将腾讯云控制台创建的环境变更为微信小程序的环境。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 通过本接口可以将腾讯云控制台创建的环境变更为微信小程序的环境。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("tcb/modifyenv")
     WeChatChangeTcbEnvResp changeTcbEnv(
@@ -28,8 +27,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 管理微信令牌权限
      * 接口英文名：setCloudAccessToken
-     * 通过本接口可以开启或关闭cloudbase_access_token的使用权限。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以开启或关闭cloudbase_access_token的使用权限。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/usecloudaccesstoken")
     WeChatSetCloudAccessTokenResp setCloudAccessToken(
@@ -38,8 +36,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 查询环境共享信息
      * 接口英文名：getShareCloudbaseEnv
-     * 通过本接口可以批量查询小程序被共享的环境id。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以批量查询小程序被共享的环境id。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchgetenvid")
     WeChatGetShareCloudbaseEnvResp getShareCloudbaseEnv(
@@ -48,8 +45,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 获取环境信息
      * 接口英文名：getTcbEnvList
-     * 通过本接口可以获取环境列表。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取环境列表。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/describeenvs")
     WeChatGetTcbEnvListResp getTcbEnvList();
@@ -57,8 +53,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 创建环境
      * 接口英文名：createTcbEnv
-     * 通过本接口可以创建环境。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以创建环境。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/createenv")
     WeChatCreateTcbEnvResp createTcbEnv(
@@ -67,8 +62,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 环境共享
      * 接口英文名：shareCloudbaseEnv
-     * 通过本接口可以将环境共享给小程序（也称将小程序与环境绑定）。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以将环境共享给小程序（也称将小程序与环境绑定）。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchshareenv")
     WeChatShareCloudbaseEnvResp shareCloudbaseEnv(
@@ -77,8 +71,7 @@ public interface WeChatCloudBatchEnvService {
     /**
      * 解除环境共享关联关系
      * 接口英文名：unshareCloudbaseEnv
-     * 通过本接口可以解除和对应小程序环境共享关联关系（也称将小程序解除环境绑定）。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以解除和对应小程序环境共享关联关系（也称将小程序解除环境绑定）。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchunshareenv")
     WeChatUnshareCloudbaseEnvResp unshareCloudbaseEnv(

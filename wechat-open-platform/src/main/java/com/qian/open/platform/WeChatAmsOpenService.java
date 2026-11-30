@@ -6,7 +6,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - 开通流量主接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -15,8 +15,7 @@ public interface WeChatAmsOpenService {
     /**
      * 检测是否能开通流量主
      * 接口英文名：AgencyCheckCanOpenPublisher
-     * 该 API 用于服务商检测小程序是否达到开通流量主门槛。 使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595) 发帖交流。
+     * 该 API 用于服务商检测小程序是否达到开通流量主门槛。 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a> 发帖交流。
      */
     @POST("wxa/operationams")
     WeChatAgencyCheckCanOpenPublisherResp agencyCheckCanOpenPublisher();
@@ -24,8 +23,7 @@ public interface WeChatAmsOpenService {
     /**
      * 开通流量主
      * 接口英文名：AgencyCreatePublisher
-     * 该 API 用于为小程序开通流量主。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于为小程序开通流量主。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatAgencyCreatePublisherResp agencyCreatePublisher();
