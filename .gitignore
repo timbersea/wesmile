@@ -105,12 +105,6 @@ dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
-#you can create a test class with your appid and secret not include to git reposotory
-/src/test/java/MYAPITest.java
-#for test log
-/src/main/resources/logback-test.xml
-/src/main/resources/
-/src/test/resources/
 #define your config in this file which ignored
 access_toke.cache
 tools
