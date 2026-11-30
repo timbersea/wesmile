@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信开放平台 - 开放平台账号管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -25,8 +25,7 @@ public interface WeChatOpenAccountService {
     /**
      * 解除绑定开放平台账号
      * 接口英文名：unbindOpenAccount
-     * 该 API 用于将一个公众号或小程序与指定开放平台账号解绑。开发者须确认所指定账号与当前该公众号或小程序所绑定的开放平台账号一致。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers
-     * .weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于将一个公众号或小程序与指定开放平台账号解绑。开发者须确认所指定账号与当前该公众号或小程序所绑定的开放平台账号一致。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/open/unbind")
     WeChatUnbindOpenAccountResp unbindOpenAccount(
@@ -35,8 +34,7 @@ public interface WeChatOpenAccountService {
     /**
      * 获取开放平台账号
      * 接口英文名：getOpenAccount
-     * 该 API 用于获取公众号或小程序所绑定的开放平台账号。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取公众号或小程序所绑定的开放平台账号。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/open/get")
     WeChatGetOpenAccountResp getOpenAccount(

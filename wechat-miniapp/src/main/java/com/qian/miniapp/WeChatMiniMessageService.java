@@ -6,8 +6,7 @@ import retrofit2.http.POST;
 
 /**
  * 小程序订阅消息接口
- * 文档地址：https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/subscribe-message/subscribeMessage.send
- * .html
+ * 文档地址：<a href="https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/subscribe-message/subscribeMessage.send.html">https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/subscribe-message/subscribeMessage.send.html</a>
  *
  * @author auto-gen
  */

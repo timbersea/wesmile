@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 微信小店 - 主页背景图接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/store/shop/API/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/store/shop/API/index.md">https://developers.weixin.qq.com/doc/store/shop/API/index.md</a>
  *
  * @author auto-gen
  */
@@ -16,8 +16,7 @@ public interface WeChatShopHomeBackgroundService {
     /**
      * 提交背景图申请
      * 接口英文名：submitbackgroundapply
-     * 通过该接口提交主页背景图申请，审核通过后背景图会展示在店铺主页。 可上传一张背景图，按16:9比例展示在主页顶部。 ![](https://res.wx.qq
-     * .com/shop/public/2024-08-25/1fb57b60-a45d-4dd6-9029-590706296506.png)
+     * 通过该接口提交主页背景图申请，审核通过后背景图会展示在店铺主页。 可上传一张背景图，按16:9比例展示在主页顶部。
      */
     @POST("channels/ec/basics/homepage/background/apply/submit")
     WeChatSubmitbackgroundapplyResp submitbackgroundapply(

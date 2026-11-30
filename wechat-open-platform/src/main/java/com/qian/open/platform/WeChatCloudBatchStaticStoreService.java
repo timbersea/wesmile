@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 静态网页管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudBatchStaticStoreService {
     /**
      * 查看静态网站状态
      * 接口英文名：getStaticStore
-     * 通过本接口可以查看静态网站状态，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以查看静态网站状态，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/describestaticstore")
     WeChatGetStaticStoreResp getStaticStore(
@@ -28,8 +27,7 @@ public interface WeChatCloudBatchStaticStoreService {
     /**
      * 开通静态网站
      * 接口英文名：createStaticStore
-     * 通过本接口可以开通静态网站，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以开通静态网站，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/createstaticstore")
     WeChatCreateStaticStoreResp createStaticStore(
@@ -38,8 +36,7 @@ public interface WeChatCloudBatchStaticStoreService {
     /**
      * 获取上传静态网站文件链接
      * 接口英文名：getUploadStaticStoreFile
-     * 通过本接口可以获取上传静态网站文件链接，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取上传静态网站文件链接，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/staticuploadfile")
     WeChatGetUploadStaticStoreFileResp getUploadStaticStoreFile(
@@ -48,8 +45,7 @@ public interface WeChatCloudBatchStaticStoreService {
     /**
      * 获取静态网站文件列表
      * 接口英文名：getStaticStoreFile
-     * 通过本接口可以配置获取静态网站文件列表，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以配置获取静态网站文件列表，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/staticfilelist")
     WeChatGetStaticStoreFileResp getStaticStoreFile(

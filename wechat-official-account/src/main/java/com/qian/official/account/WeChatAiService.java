@@ -8,7 +8,7 @@ import retrofit2.http.Query;
 
 /**
  * 公众号服务平台 - 开放接口接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/subscription/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/subscription/api/index.md">https://developers.weixin.qq.com/doc/subscription/api/index.md</a>
  *
  * @author auto-gen
  */

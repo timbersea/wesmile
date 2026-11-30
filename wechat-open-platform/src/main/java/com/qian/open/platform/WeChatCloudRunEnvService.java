@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 环境管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudRunEnvService {
     /**
      * 获取环境信息
      * 接口英文名：getWxCloudBaseRunEnvs
-     * 通过本接口可以查询微信云托管环境信息。 使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以查询微信云托管环境信息。 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/describecloudbaserunenvs")
     WeChatGetWxCloudBaseRunEnvsResp getWxCloudBaseRunEnvs();
@@ -27,8 +26,7 @@ public interface WeChatCloudRunEnvService {
     /**
      * 创建云托管环境
      * 接口英文名：createCloudbaseEnv
-     * 通过本接口可以创建微信云托管环境，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以创建微信云托管环境，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/createcloudbaserunenv")
     WeChatCreateCloudbaseEnvResp createCloudbaseEnv(

@@ -653,6 +653,79 @@ def write_interface(pkg, iface, extends, api_title, rows):
     return out_file
 
 
+def live_call(iface, r):
+    """拼出真实请求测试里的一行调用表达式。"""
+    info = parse_doc(fetch(r["docId"], OFFLINE))
+    path = info["path"] or r["path"]
+    name = TITLE_NAMES[r["title"]]
+    if ".md" in path.lower() or "download_url" in path.lower():
+        return "api().%s(PayTestBase.downloadUrl())" % name
+
+    args = []
+    for p in re.findall(r"\{([^}]+)\}", path):
+        args.append('PayTestBase.sample("%s")' % p)
+    for qname, qtype, _qreq, _qdesc in info["query"]:
+        if "." in qname:
+            continue
+        if qname == "mchid":
+            args.append("PayTestBase.mchId()")
+        elif qtype.lower().startswith(("int", "number")):
+            args.append('PayTestBase.sampleLong("%s")' % qname)
+        else:
+            args.append('PayTestBase.sample("%s")' % qname)
+
+    multipart = bool(info["form"]) or "image-upload" in path.lower() or "/images/upload" in path.lower()
+    if multipart:
+        args.append("PayTestBase.filePart()")
+        args.append("PayTestBase.metaPart()")
+    elif info["body"] and any("." not in b[0] for b in info["body"]):
+        args.append("new %s.%sReq()" % (iface, pascal(name)))
+
+    return "api().%s(%s)" % (name, ", ".join(args))
+
+
+def write_live_test(pkg, iface, api_title, rows):
+    """生成真实请求测试：未配置商户证书时整类跳过。"""
+    parts = []
+    parts.append("package %s;" % pkg)
+    parts.append("")
+    parts.append("import com.qian.pay.PayTestBase;")
+    parts.append("import org.junit.jupiter.api.BeforeAll;")
+    parts.append("import org.junit.jupiter.api.Test;")
+    parts.append("")
+    parts.append("/**")
+    parts.append(" * %s 真实请求测试：读取环境变量里的商户证书直连微信支付。" % api_title)
+    parts.append(" * <p>")
+    parts.append(" * 未配置凭证时整类 skipped；配置后如返回签名/鉴权错误则失败，业务错误码视为请求已到达网关。")
+    parts.append(" */")
+    parts.append("class %sLiveTest extends PayTestBase {" % iface)
+    parts.append("")
+    parts.append("    private static %s api;" % iface)
+    parts.append("")
+    parts.append("    private static %s api() {" % iface)
+    parts.append("        if (api == null) {")
+    parts.append("            api = PayTestBase.api(%s.class);" % iface)
+    parts.append("        }")
+    parts.append("        return api;")
+    parts.append("    }")
+    for r in rows:
+        parts.append("")
+        parts.append("    @Test")
+        parts.append("    void %s() {" % TITLE_NAMES[r["title"]])
+        parts.append("        assumeConfigured();")
+        parts.append("        call(() -> %s);" % live_call(iface, r))
+        parts.append("    }")
+    parts.append("}")
+
+    rel = os.path.join(*pkg.split("."))
+    out_dir = os.path.join(TEST_ROOT, rel)
+    os.makedirs(out_dir, exist_ok=True)
+    out_file = os.path.join(out_dir, iface + "LiveTest.java")
+    with open(out_file, "w", encoding="utf-8") as f:
+        f.write("\n".join(parts) + "\n")
+    return out_file
+
+
 def specs_for(rows):
     """从目录行推导测试用的方法名/HTTP 方法/路径，与生成接口保持一致。"""
     specs = []
@@ -719,6 +792,7 @@ def main():
         methods = build_interface(items, pkg, iface, extends)
         path = write_interface(pkg, iface, extends, product, methods)
         write_test(pkg, iface, product, specs_for(methods))
+        write_live_test(pkg, iface, product, methods)
         count += 1
         print("%-58s %2d methods" % (path.replace(OUT_ROOT + os.sep, ""), len(methods)))
     print("interfaces: %d" % count)

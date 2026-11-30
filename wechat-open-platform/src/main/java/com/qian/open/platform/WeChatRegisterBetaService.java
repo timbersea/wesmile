@@ -8,7 +8,7 @@ import retrofit2.http.Query;
 
 /**
  * 微信开放平台 - 注册试用小程序接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -17,8 +17,7 @@ public interface WeChatRegisterBetaService {
     /**
      * 修改试用小程序名称
      * 接口英文名：modifyBetaMiniprogramNickName
-     * 该接口用于修改试用小程序名称。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该接口用于修改试用小程序名称。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/setbetaweappnickname")
     WeChatModifyBetaMiniprogramNickNameResp modifyBetaMiniprogramNickName(
@@ -39,8 +38,7 @@ public interface WeChatRegisterBetaService {
     /**
      * 注册试用小程序
      * 接口英文名：registerBetaMiniprogram
-     * 该接口用于快速创建试用小程序。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该接口用于快速创建试用小程序。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxa/component/fastregisterbetaweapp")
     WeChatRegisterBetaMiniprogramResp registerBetaMiniprogram(

@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 小程序认证及备案接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatMpAuthIcpService {
     /**
      * 申请小程序认证及备案
      * 接口英文名：submitAuthAndIcp
-     * 使用该接口可一步申请小程序认证及备案。 使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发贴交流。
+     * 使用该接口可一步申请小程序认证及备案。 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发贴交流。
      */
     @POST("wxa/sec/submit_auth_and_icp")
     WeChatSubmitAuthAndIcpResp submitAuthAndIcp(

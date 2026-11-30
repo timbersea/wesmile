@@ -9,9 +9,9 @@ import java.util.Map;
 
 /**
  * 微信对话开放平台 - 异步任务接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md">https://developers.weixin.qq.com/doc/aispeech/confapi/dialog/token.md</a>
  * <p>
- * 域名：https://openaiapi.weixin.qq.com ，鉴权走请求头（X-OPENAI-TOKEN / X-APPID、request_id、timestamp、nonce、sign）。
+ * 域名：<a href="https://openaiapi.weixin.qq.com">https://openaiapi.weixin.qq.com</a> ，鉴权走请求头（X-OPENAI-TOKEN / X-APPID、request_id、timestamp、nonce、sign）。
  *
  * @author auto-gen
  */

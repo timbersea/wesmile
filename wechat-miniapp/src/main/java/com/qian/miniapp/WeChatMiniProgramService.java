@@ -8,7 +8,7 @@ import retrofit2.http.Query;
 
 /**
  * 小程序基础接口
- * 文档地址：https://developers.weixin.qq.com/miniprogram/dev/api-backend/
+ * 文档地址：<a href="https://developers.weixin.qq.com/miniprogram/dev/api-backend/">https://developers.weixin.qq.com/miniprogram/dev/api-backend/</a>
  *
  * @author auto-gen
  */

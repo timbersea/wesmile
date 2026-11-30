@@ -1,6 +1,5 @@
 package com.qian.core;
 
-import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import org.jetbrains.annotations.NotNull;
 import retrofit2.Retrofit;
@@ -17,11 +16,8 @@ public class WeChat {
     private String appSecret;
     private Retrofit retrofit;
     private WeChatTokenStorage wxTokenStorage;
-    private boolean enableLog = true;
-    private OkHttpClient okHttpClient;
-    private Interceptor interceptor;
 
-    // region 构造器
+  // region 构造器
 
     /**
      * 无参构造，后续必须调用 init(appid,appSecret) 初始化
@@ -45,8 +41,7 @@ public class WeChat {
         this.appSecret = appSecret;
         this.apiHost = apiHost == null || apiHost.trim().isEmpty() ? DEFAULT_API_HOST : apiHost;
         this.wxTokenStorage = wxTokenStorage == null ? new InMemoryWxTokenStorage() : wxTokenStorage;
-        this.enableLog = enableLog;
-        // 构造即初始化，否则 createService 会报“尚未初始化”，host 也传不进 token 拦截器
+      // 构造即初始化，否则 createService 会报“尚未初始化”，host 也传不进 token 拦截器
         this.buildRetrofit();
     }
     // endregion

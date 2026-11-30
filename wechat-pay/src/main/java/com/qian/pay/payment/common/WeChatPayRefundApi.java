@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 微信支付 - 订单退款
- * 官方文档：https://pay.weixin.qq.com/doc/v3/merchant/
+ * 官方文档：<a href="https://pay.weixin.qq.com/doc/v3/merchant/">https://pay.weixin.qq.com/doc/v3/merchant/</a>
  *
  * @author auto-gen
  */

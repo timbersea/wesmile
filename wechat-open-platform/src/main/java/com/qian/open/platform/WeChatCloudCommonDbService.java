@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 数据库管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -27,8 +27,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 获取集合信息
      * 接口英文名：getDatabaseCollection
-     * 通过本接口可以获取特定云环境下集合信息。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取特定云环境下集合信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasecollectionget")
     WeChatGetDatabaseCollectionResp getDatabaseCollection(
@@ -37,8 +36,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 新增集合
      * 接口英文名：addDatabaseCollection
-     * 通过本接口可以新增集合.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以新增集合.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasecollectionadd")
     WeChatAddDatabaseCollectionResp addDatabaseCollection(
@@ -47,8 +45,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 删除集合
      * 接口英文名：deleteDatabaseCollection
-     * 通过本接口可以删除集合.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以删除集合.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasecollectiondelete")
     WeChatDeleteDatabaseCollectionResp deleteDatabaseCollection(
@@ -57,8 +54,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库聚合
      * 接口英文名：aggregateDatabase
-     * 通过本接口可以数据库聚合。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 通过本接口可以数据库聚合。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("tcb/databaseaggregate")
     WeChatAggregateDatabaseResp aggregateDatabase(
@@ -67,8 +63,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库导入
      * 接口英文名：importDatabaseItem
-     * 通过本接口可以进行数据库导入.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以进行数据库导入.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasemigrateimport")
     WeChatImportDatabaseItemResp importDatabaseItem(
@@ -77,8 +72,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库导出
      * 接口英文名：exportDatabaseItem
-     * 通过本接口可以进行数据库导出.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以进行数据库导出.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasemigrateexport")
     WeChatExportDatabaseItemResp exportDatabaseItem(
@@ -87,8 +81,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库迁移状态查询
      * 接口英文名：getDatabaseMigrateStatus
-     * 通过本接口可以数据库迁移状态查询.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库迁移状态查询.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasemigratequeryinfo")
     WeChatGetDatabaseMigrateStatusResp getDatabaseMigrateStatus(
@@ -97,8 +90,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 更新数据库索引
      * 接口英文名：updateDatabaseIndex
-     * 通过本接口可以变更数据库索引.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以变更数据库索引.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/updateindex")
     WeChatUpdateDatabaseIndexResp updateDatabaseIndex(
@@ -107,8 +99,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 统计集合记录数
      * 接口英文名：getDatabaseCount
-     * 通过本接口可以统计集合记录数或统计查询语句对应的结果记录数。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以统计集合记录数或统计查询语句对应的结果记录数。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasecount")
     WeChatGetDatabaseCountResp getDatabaseCount(
@@ -117,8 +108,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库插入记录
      * 接口英文名：addDatabaseItem
-     * 通过本接口可以数据库插入记录。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库插入记录。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databaseadd")
     WeChatAddDatabaseItemResp addDatabaseItem(
@@ -127,8 +117,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库删除记录
      * 接口英文名：deleteDatabaseItem
-     * 通过本接口可以数据库删除记录.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库删除记录.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasedelete")
     WeChatDeleteDatabaseItemResp deleteDatabaseItem(
@@ -137,8 +126,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库查询记录
      * 接口英文名：getDatabaseRecord
-     * 通过本接口可以数据库查询记录.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库查询记录.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databasequery")
     WeChatGetDatabaseRecordResp getDatabaseRecord(
@@ -147,8 +135,7 @@ public interface WeChatCloudCommonDbService {
     /**
      * 数据库更新记录
      * 接口英文名：updateDatabaseRecord
-     * 通过本接口可以数据库更新记录.使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以数据库更新记录.使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/databaseupdate")
     WeChatUpdateDatabaseRecordResp updateDatabaseRecord(

@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 广告数据接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatAmsAdDataService {
     /**
      * 获取小程序广告汇总数据
      * 接口英文名：GetAdposGenenral
-     * 该 API 用于获取小程序广告汇总数据。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取小程序广告汇总数据。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAdposGenenralResp getAdposGenenral(
@@ -28,8 +27,7 @@ public interface WeChatAmsAdDataService {
     /**
      * 获取小程序广告细分数据
      * 接口英文名：GetAdposDetail
-     * 该 API 用于获取小程序广告细分数据。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取小程序广告细分数据。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/operationams")
     WeChatGetAdposDetailResp getAdposDetail(
@@ -38,8 +36,7 @@ public interface WeChatAmsAdDataService {
     /**
      * 获取服务商广告汇总数据
      * 接口英文名：GetAgencyAdsStat
-     * 该 API 用于获取服务商通过流量主代运营模式产生的广告汇总数据。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该 API 用于获取服务商通过流量主代运营模式产生的广告汇总数据。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区交流专区 | 微信开放社区</a>发帖交流。
      */
     @POST("wxa/getdefaultamsinfo")
     WeChatGetAgencyAdsStatResp getAgencyAdsStat(
@@ -49,7 +46,7 @@ public interface WeChatAmsAdDataService {
      * 获取服务商广告明细数据
      * 接口英文名：GetAgencyAdsDetail
      * 该 API 用于获取授权服务商进行流量主代运营，分小程序产生的广告细分数据，最小颗粒度为广告单元id（aduint）。使用过程中如遇到问题，可在[开放平台服务商专区交流专区 | 微信开放社区]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595</a>)发帖交流。
      */
     @POST("wxa/getdefaultamsinfo")
     WeChatGetAgencyAdsDetailResp getAgencyAdsDetail(

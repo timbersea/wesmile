@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 小程序码接口
- * 文档地址：https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.get.html
+ * 文档地址：<a href="https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.get.html">https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/qr-code/wxacode.get.html</a>
  *
  * @author auto-gen
  */

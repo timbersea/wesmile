@@ -1,58 +1,58 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>com.qian</groupId>
-        <artifactId>wesmile</artifactId>
-        <version>1.0-SNAPSHOT</version>
-    </parent>
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.qian</groupId>
+    <artifactId>wesmile</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
 
-    <artifactId>wechat-report</artifactId>
-    <packaging>pom</packaging>
+  <artifactId>wechat-report</artifactId>
+  <packaging>pom</packaging>
 
-    <name>wechat-report</name>
-    <description>汇总各子模块的单元测试结果，生成一张总的 HTML 报告</description>
+  <name>wechat-report</name>
+  <description>汇总各子模块的单元测试结果，生成一张总的 HTML 报告</description>
 
-    <!--
-      聚合报告必须排在所有业务模块之后：Maven 按模块顺序逐个跑完整生命周期，
-      放在最后才能读到全部子模块 target/surefire-reports 下的测试结果。
+  <!--
+    聚合报告必须排在所有业务模块之后：Maven 按模块顺序逐个跑完整生命周期，
+    放在最后才能读到全部子模块 target/surefire-reports 下的测试结果。
 
-      说明：surefire-report 的 aggregate=true 只在“根工程”上生效（它取的是根工程的
-      collectedProjects），在子模块里执行不会汇总任何内容；根工程又总是最先构建，
-      那时子模块还没有测试结果。因此这里用脚本解析各模块的 TEST-*.xml 自己出汇总页。
-    -->
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.1.0</version>
-                <executions>
-                    <execution>
-                        <id>aggregate-surefire-report</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <!--
-                                  用 Python 解析各模块的 TEST-*.xml 生成汇总页。
-                                  failonerror=false：机器上没有 python 时只告警，不打断构建；
-                                  命令名不是 python 的环境（如只有 python3）可手动跑
-                                  python3 script/aggregate_surefire.py。
-                                -->
-                                <exec executable="python" dir="${maven.multiModuleProjectDirectory}"
-                                      failonerror="false">
-                                    <arg value="${maven.multiModuleProjectDirectory}/script/aggregate_surefire.py"/>
-                                </exec>
-                                <echo level="info"
-                                      message="聚合测试报告: ${maven.multiModuleProjectDirectory}/target/site/surefire-report.html"/>
-                            </target>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
+    说明：surefire-report 的 aggregate=true 只在“根工程”上生效（它取的是根工程的
+    collectedProjects），在子模块里执行不会汇总任何内容；根工程又总是最先构建，
+    那时子模块还没有测试结果。因此这里用脚本解析各模块的 TEST-*.xml 自己出汇总页。
+  -->
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>aggregate-surefire-report</id>
+            <phase>test</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <!--
+                  用 Python 解析各模块的 TEST-*.xml 生成汇总页。
+                  failonerror=false：机器上没有 python 时只告警，不打断构建；
+                  命令名不是 python 的环境（如只有 python3）可手动跑
+                  python3 script/aggregate_surefire.py。
+                -->
+                <exec executable="python" dir="${maven.multiModuleProjectDirectory}"
+                      failonerror="false">
+                  <arg value="${maven.multiModuleProjectDirectory}/script/aggregate_surefire.py"/>
+                </exec>
+                <echo level="info"
+                      message="聚合测试报告: ${maven.multiModuleProjectDirectory}/target/site/surefire-report.html"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

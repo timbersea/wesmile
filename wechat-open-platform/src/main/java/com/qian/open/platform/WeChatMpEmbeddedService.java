@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 半屏小程序管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -20,8 +20,7 @@ public interface WeChatMpEmbeddedService {
     /**
      * 添加半屏小程序
      * 接口英文名：addEmbedded
-     * 本接口用于添加半屏小程序。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 本接口用于添加半屏小程序。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("wxaapi/wxaembedded/add_embedded")
     WeChatAddEmbeddedResp addEmbedded(
@@ -70,8 +69,7 @@ public interface WeChatMpEmbeddedService {
     /**
      * 设置授权方式
      * 接口英文名：setAuthorizedEmbedded
-     * 调用本接口可以设置半屏小程序授权方式。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以设置半屏小程序授权方式。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("wxaapi/wxaembedded/set_authorize")
     WeChatSetAuthorizedEmbeddedResp setAuthorizedEmbedded(

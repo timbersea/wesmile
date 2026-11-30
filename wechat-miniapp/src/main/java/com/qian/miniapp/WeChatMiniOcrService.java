@@ -6,7 +6,7 @@ import retrofit2.http.POST;
 
 /**
  * 小程序OCR识别接口
- * 文档地址：https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/ocr/ocr.business.recognize.html
+ * 文档地址：<a href="https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/ocr/ocr.business.recognize.html">https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/ocr/ocr.business.recognize.html</a>
  *
  * @author auto-gen
  */

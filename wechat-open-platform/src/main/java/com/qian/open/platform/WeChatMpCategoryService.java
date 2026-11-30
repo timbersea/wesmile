@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 小程序类目管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -19,8 +19,7 @@ public interface WeChatMpCategoryService {
     /**
      * 获取可设置的所有类目
      * 接口英文名：getAllCategories
-     * 本接口可以获取该小程序允许设置的所有类目且仅支持获取一级类目和二级类目，注意不同主体所允许设置的类目不同。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 本接口可以获取该小程序允许设置的所有类目且仅支持获取一级类目和二级类目，注意不同主体所允许设置的类目不同。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @GET("cgi-bin/wxopen/getallcategories")
     WeChatGetAllCategoriesResp getAllCategories();
@@ -28,8 +27,7 @@ public interface WeChatMpCategoryService {
     /**
      * 获取已设置的所有类目
      * 接口英文名：getSettingCategories
-     * 使用本接口获取小程序已设置的所有类目。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 使用本接口获取小程序已设置的所有类目。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @GET("cgi-bin/wxopen/getcategory")
     WeChatGetSettingCategoriesResp getSettingCategories();
@@ -37,8 +35,7 @@ public interface WeChatMpCategoryService {
     /**
      * 获取不同类型主体可设置的类目
      * 接口英文名：getAllCategoriesByType
-     * 本接口用于获取不同主体对应的可设置的类目信息，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 本接口用于获取不同主体对应的可设置的类目信息，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/wxopen/getcategoriesbytype")
     WeChatGetAllCategoriesByTypeResp getAllCategoriesByType(
@@ -47,8 +44,7 @@ public interface WeChatMpCategoryService {
     /**
      * 添加类目
      * 接口英文名：addCategory
-     * 调用本接口可以给小程序添加类目，添加的类目需要在[所有可设置的类目列表](api_getallcategories)中。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin
-     * .qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以给小程序添加类目，添加的类目需要在[所有可设置的类目列表](api_getallcategories)中。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/wxopen/addcategory")
     WeChatAddCategoryResp addCategory(
@@ -57,8 +53,7 @@ public interface WeChatMpCategoryService {
     /**
      * 删除类目
      * 接口英文名：deleteCategory
-     * 调用本接口可以删除小程序的指定类目。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 调用本接口可以删除小程序的指定类目。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/wxopen/deletecategory")
     WeChatDeleteCategoryResp deleteCategory(
@@ -68,8 +63,7 @@ public interface WeChatMpCategoryService {
      * 修改类目资质信息
      * 接口英文名：modifyCategory
      * 通过[获取已设置的类目列表接口](api_getsettingcategories)
-     * 可以获取当前小程序已设置的类目列表。如果某一下类目审核不通过需要补充或者修改资质信息，可以调用本接口进行处理。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 可以获取当前小程序已设置的类目列表。如果某一下类目审核不通过需要补充或者修改资质信息，可以调用本接口进行处理。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("cgi-bin/wxopen/modifycategory")
     WeChatModifyCategoryResp modifyCategory(
@@ -78,8 +72,7 @@ public interface WeChatMpCategoryService {
     /**
      * 获取类目名称信息
      * 接口英文名：getAllCategoryName
-     * 接口可获取已设置的二级类目及用于代码审核的可选三级类目。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 接口可获取已设置的二级类目及用于代码审核的可选三级类目。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @GET("wxa/get_category")
     WeChatGetAllCategoryNameResp getAllCategoryName();

@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 小程序备案接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -21,8 +21,7 @@ public interface WeChatMpIcpFilingService {
      * 查询人脸核身任务状态
      * 接口英文名：queryIcpVerifyTask
      * 该接口用于查询人脸核身任务的状态和结果。流程可参考[服务商代备案指引](/doc/oplatform/Third-party_Platforms/2.0/product/record.md)或[服务商代认证及备案介绍]
-     * (/doc/oplatform/Third-party_Platforms/2.0/product/wxverifyicp.md)。 使用过程中如遇到问题，可在[小程序备案](https://developers
-     * .weixin.qq.com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * (/doc/oplatform/Third-party_Platforms/2.0/product/wxverifyicp.md)。 使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @POST("wxa/icp/query_icp_verifytask")
     WeChatQueryIcpVerifyTaskResp queryIcpVerifyTask(
@@ -31,7 +30,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 发起小程序管理员人脸核身
      * 接口英文名：createIcpVerifyTask
-     * 发起备案小程序管理员人脸核身，调用该接口时会向小程序的管理员发送一条备案人脸核身通知，管理员点击该通知即可进行人脸核身。待管理员完成核身之后，平台会推送人脸核身完成事件到服务商服务器，服务商也可以使用查询人脸核身任务状态接口来轮询任务状态和结果。 本接口也可在一步申请小程序认证及备案时（详情请参考[服务商代认证及备案介绍](/doc/oplatform/Third-party_Platforms/2.0/product/wxverifyicp.md)），用于完成小程序管理员授权、人脸核身以及短信核验。 使用过程中如遇到问题，可在[小程序备案](https://developers.weixin
+     * 发起备案小程序管理员人脸核身，调用该接口时会向小程序的管理员发送一条备案人脸核身通知，管理员点击该通知即可进行人脸核身。待管理员完成核身之后，平台会推送人脸核身完成事件到服务商服务器，服务商也可以使用查询人脸核身任务状态接口来轮询任务状态和结果。 本接口也可在一步申请小程序认证及备案时（详情请参考[服务商代认证及备案介绍](/doc/oplatform/Third-party_Platforms/2.0/product/wxverifyicp.md)），用于完成小程序管理员授权、人脸核身以及短信核验。 使用过程中如遇到问题，可在[小程序备案](<a href="https://developers.weixin">https://developers.weixin</a>
      */
     @POST("wxa/icp/create_icp_verifytask")
     WeChatCreateIcpVerifyTaskResp createIcpVerifyTask(
@@ -40,8 +39,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 上传小程序备案媒体材料
      * 接口英文名：uploadIcpMedia
-     * 备案小程序需要提交图片或视频媒体材料，使用该接口完成媒体材料上传。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 备案小程序需要提交图片或视频媒体材料，使用该接口完成媒体材料上传。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @POST("wxa/icp/upload_icp_media")
     WeChatUploadIcpMediaResp uploadIcpMedia(
@@ -50,8 +48,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 撤回小程序备案申请
      * 接口英文名：cancelApplyIcpFiling
-     * 使用该接口撤回正在流程中的备案申请。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口撤回正在流程中的备案申请。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @POST("wxa/icp/cancel_apply_icp_filing")
     WeChatCancelApplyIcpFilingResp cancelApplyIcpFiling();
@@ -60,7 +57,7 @@ public interface WeChatMpIcpFilingService {
      * 申请小程序备案
      * 接口英文名：applyIcpFiling
      * 使用该接口申请小程序备案。该接口使用的媒体材料都是通过"[上传小程序备案媒体材料](api_uploadicpmedia)"接口返回的media_id。使用过程中如遇到问题，可在[小程序备案]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159</a>)专区发帖交流
      */
     @POST("wxa/icp/apply_icp_filing")
     WeChatApplyIcpFilingResp applyIcpFiling(
@@ -69,8 +66,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 注销小程序备案
      * 接口英文名：cancelIcpfiling
-     * 使用该接口注销已经备案好的小程序备案。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口注销已经备案好的小程序备案。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @POST("wxa/icp/cancel_icp_filing")
     WeChatCancelIcpfilingResp cancelIcpfiling(
@@ -79,8 +75,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取小程序备案状态及驳回原因
      * 接口英文名：getIcpEntranceInfo
-     * 使用该接口获取小程序备案状态，如果小程序未备案通过，则返回其驳回原因。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取小程序备案状态，如果小程序未备案通过，则返回其驳回原因。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/get_icp_entrance_info")
     WeChatGetIcpEntranceInfoResp getIcpEntranceInfo();
@@ -88,8 +83,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取小程序已备案详情
      * 接口英文名：getOnlineIcpOrder
-     * 使用该接口获取小程序已备案详情。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取小程序已备案详情。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/get_online_icp_order")
     WeChatGetOnlineIcpOrderResp getOnlineIcpOrder();
@@ -97,8 +91,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取小程序服务内容类型
      * 接口英文名：queryIcpServiceContentTypes
-     * 使用该接口获取小程序服务内容类型定义。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取小程序服务内容类型定义。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/query_icp_service_content_types")
     WeChatQueryIcpServiceContentTypesResp queryIcpServiceContentTypes();
@@ -106,8 +99,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取证件类型
      * 接口英文名：queryIcpCertificateTypes
-     * 使用该接口获取证件类型定义。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取证件类型定义。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/query_icp_certificate_types")
     WeChatQueryIcpCertificateTypesResp queryIcpCertificateTypes();
@@ -115,8 +107,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取区域信息
      * 接口英文名：queryIcpDistrictCode
-     * 使用该接口查询省市区的区域信息。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口查询省市区的区域信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/query_icp_district_code")
     WeChatQueryIcpDistrictCodeResp queryIcpDistrictCode();
@@ -124,8 +115,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取前置审批项类型
      * 接口英文名：queryIcpNrlxTypes
-     * 使用该接口获取小程序备案前置审批项类型定义。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取小程序备案前置审批项类型定义。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/query_icp_nrlx_types")
     WeChatQueryIcpNrlxTypesResp queryIcpNrlxTypes();
@@ -133,8 +123,7 @@ public interface WeChatMpIcpFilingService {
     /**
      * 获取单位性质
      * 接口英文名：queryIcpSubjectTypes
-     * 使用该接口获取单位性质定义。使用过程中如遇到问题，可在[小程序备案](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/3398116438949937159)专区发帖交流
+     * 使用该接口获取单位性质定义。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/3398116438949937159">小程序备案</a>专区发帖交流
      */
     @GET("wxa/icp/query_icp_subject_types")
     WeChatQueryIcpSubjectTypesResp queryIcpSubjectTypes();

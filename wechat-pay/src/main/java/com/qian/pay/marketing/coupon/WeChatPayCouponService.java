@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * 微信支付 - 代金券
- * 官方文档：https://pay.weixin.qq.com/doc/v3/merchant/
+ * 官方文档：<a href="https://pay.weixin.qq.com/doc/v3/merchant/">https://pay.weixin.qq.com/doc/v3/merchant/</a>
  *
  * @author auto-gen
  */
@@ -3288,8 +3288,7 @@ public interface WeChatPayCouponService {
         @JsonProperty("mchid")
         private String mchid;
         /**
-         * 【通知url地址】 支付通知商户url地址。 校验规则： 1、notify_url必须为https 2、地址要是一个可访问的地址 3、不能携带参数。示例： “ https://pay.weixin.qq
-        * .com/wxpay/pay.action”
+         * 【通知url地址】 支付通知商户url地址。 校验规则： 1、notify_url必须为https 2、地址要是一个可访问的地址 3、不能携带参数。示例： “ <a href="https://pay.weixin.qq.com/wxpay/pay.action”">https://pay.weixin.qq.com/wxpay/pay.action”</a>
          */
         @JsonProperty("notify_url")
         private String notifyUrl;

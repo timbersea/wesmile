@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 消息推送接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudCommonMsgPushService {
     /**
      * 上传消息推送配置
      * 接口英文名：setCallBackConfig
-     * 通过本接口可以上传消息推送配置。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以上传消息推送配置。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/setcallbackconfig")
     WeChatSetCallBackConfigResp setCallBackConfig(
@@ -28,8 +27,7 @@ public interface WeChatCloudCommonMsgPushService {
     /**
      * 获取消息推送配置
      * 接口英文名：getCallBackConfig
-     * 通过本接口可以获取消息推送配置。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取消息推送配置。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/getcallbackconfig")
     WeChatGetCallBackConfigResp getCallBackConfig();

@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 模板库管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -29,8 +29,7 @@ public interface WeChatTemplateLibraryService {
     /**
      * 将草稿添加到模板库
      * 接口英文名：addToTemplate
-     * 该接口用于将草稿添加到模板库设置为持久的代码模板。使用过程中如遇到问题，可在开放[平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 该接口用于将草稿添加到模板库设置为持久的代码模板。使用过程中如遇到问题，可在开放<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">平台服务商专区</a>发帖交流。
      */
     @POST("wxa/addtotemplate")
     WeChatAddToTemplateResp addToTemplate(
@@ -39,8 +38,7 @@ public interface WeChatTemplateLibraryService {
     /**
      * 获取模板列表
      * 接口英文名：getTemplateList
-     * 通过该接口可以获取模板库里的模板列表信息。使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 通过该接口可以获取模板库里的模板列表信息。使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      * 注：文档标注该参数位于请求体，受 Retrofit 限制改为 Query 参数传递。
      */
     @GET("wxa/gettemplatelist")
@@ -51,7 +49,7 @@ public interface WeChatTemplateLibraryService {
      * 删除代码模板
      * 接口英文名：deleteTemplate
      * 通过该接口可以删除指定的模板。因为代码模板库的模板数量是有上限的，当达到上限或者有某个模板不再需要时，建议调用本接口删除指定的代码模板。使用过程中如遇到问题，可在[开放平台服务商专区]
-     * (https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * (<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595</a>)发帖交流。
      */
     @POST("wxa/deletetemplate")
     WeChatDeleteTemplateResp deleteTemplate(

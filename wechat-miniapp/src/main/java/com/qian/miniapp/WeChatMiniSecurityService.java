@@ -7,7 +7,7 @@ import retrofit2.http.POST;
 
 /**
  * 小程序内容安全接口
- * 文档地址：https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/sec-check/security.msgSecCheck.html
+ * 文档地址：<a href="https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/sec-check/security.msgSecCheck.html">https://developers.weixin.qq.com/miniprogram/dev/api-backend/open-api/sec-check/security.msgSecCheck.html</a>
  *
  * @author auto-gen
  */

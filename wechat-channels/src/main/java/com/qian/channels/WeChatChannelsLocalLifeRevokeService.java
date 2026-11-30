@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 视频号 - 商家撤销核销接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/channels/api/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/channels/api/index.md">https://developers.weixin.qq.com/doc/channels/api/index.md</a>
  *
  * @author auto-gen
  */

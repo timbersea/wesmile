@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 云函数管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 创建云函数
      * 接口英文名：batchuUloadCloudFunction
-     * 通过本接口可以批量创建云函数，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以批量创建云函数，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchuploadscf")
     WeChatBatchuUloadCloudFunctionResp batchuUloadCloudFunction(
@@ -28,8 +27,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 更新云函数配置
      * 接口英文名：uploadCloudFunctionConfig
-     * 通过本接口可以更新云函数配置，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以更新云函数配置，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/updatescfconfig")
     WeChatUploadCloudFunctionConfigResp uploadCloudFunctionConfig(
@@ -38,8 +36,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 删除云函数
      * 接口英文名：deleteCloudFunction
-     * 通过本接口可以删除云函数，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以删除云函数，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/deletescf")
     WeChatDeleteCloudFunctionResp deleteCloudFunction(
@@ -48,8 +45,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 获取云函数
      * 接口英文名：getCloudFunctionList
-     * 通过本接口可以获取云函数列表，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取云函数列表，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/getscflist")
     WeChatGetCloudFunctionListResp getCloudFunctionList(
@@ -58,8 +54,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 获取触发器
      * 接口英文名：getTriggers
-     * 通过本接口可以获取触发器，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以获取触发器，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/gettriggers")
     WeChatGetTriggersResp getTriggers(
@@ -68,8 +63,7 @@ public interface WeChatCloudBatchFunctionService {
     /**
      * 更新触发器
      * 接口英文名：updateTriggers
-     * 通过本接口可以批量更新触发器，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以批量更新触发器，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/batchupdatetriggers")
     WeChatUpdateTriggersResp updateTriggers(

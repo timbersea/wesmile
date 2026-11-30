@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 服务管理接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudRunServiceService {
     /**
      * 创建服务
      * 接口英文名：createCloudbaseService
-     * 通过本接口可以创建云应用服务，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流
+     * 通过本接口可以创建云应用服务，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流
      */
     @POST("componenttcb/establishcloudbaserunserver")
     WeChatCreateCloudbaseServiceResp createCloudbaseService(
@@ -28,8 +27,7 @@ public interface WeChatCloudRunServiceService {
     /**
      * 创建服务版本
      * 接口英文名：createCloudbaseServiceVersion
-     * 通过本接口可以创建服务版本，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以创建服务版本，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/createcloudbaserunserverversion")
     WeChatCreateCloudbaseServiceVersionResp createCloudbaseServiceVersion(
@@ -38,8 +36,7 @@ public interface WeChatCloudRunServiceService {
     /**
      * 滚动更新服务版本
      * 接口英文名：updateCloudbaseServiceVersion
-     * 通过本接口可以滚动更新服务版本，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以滚动更新服务版本，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/rollupdatecloudbaserunserverversion")
     WeChatUpdateCloudbaseServiceVersionResp updateCloudbaseServiceVersion(
@@ -48,8 +45,7 @@ public interface WeChatCloudRunServiceService {
     /**
      * 删除服务版本
      * 接口英文名：deleteCloudbaseServiceVersion
-     * 通过本接口可以删除服务版本，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以删除服务版本，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/deletecloudbaserunserverversion")
     WeChatDeleteCloudbaseServiceVersionResp deleteCloudbaseServiceVersion(
@@ -58,8 +54,7 @@ public interface WeChatCloudRunServiceService {
     /**
      * 发布服务
      * 接口英文名：releaseCloudbaseServiceVersion
-     * 通过本接口可以全量发布版本，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以全量发布版本，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("componenttcb/releasecloudbaserunversion")
     WeChatReleaseCloudbaseServiceVersionResp releaseCloudbaseServiceVersion(

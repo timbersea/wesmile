@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 微信开放平台 - 微信支付接口
- * 官方文档地址：https://developers.weixin.qq.com/doc/oplatform/openApi/index.md
+ * 官方文档地址：<a href="https://developers.weixin.qq.com/doc/oplatform/openApi/index.md">https://developers.weixin.qq.com/doc/oplatform/openApi/index.md</a>
  *
  * @author auto-gen
  */
@@ -18,8 +18,7 @@ public interface WeChatCloudCommonPayService {
     /**
      * 获取授权绑定的商户号列表
      * 接口英文名：getWechatPayList
-     * 通过本接口可以查询授权绑定的商户号列表，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以查询授权绑定的商户号列表，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/wxpaylist")
     WeChatGetWechatPayListResp getWechatPayList();
@@ -27,8 +26,7 @@ public interface WeChatCloudCommonPayService {
     /**
      * 申请商户号授权
      * 接口英文名：getWechatPayAuth
-     * 通过本接口可以申请商户号授权，使用过程中如遇到问题，可在[开放平台服务商专区](https://developers.weixin.qq
-     * .com/community/minihome/mixflow/1355698687267438595)发帖交流。
+     * 通过本接口可以申请商户号授权，使用过程中如遇到问题，可在<a href="https://developers.weixin.qq.com/community/minihome/mixflow/1355698687267438595">开放平台服务商专区</a>发帖交流。
      */
     @POST("tcb/wxpayopenauth")
     WeChatGetWechatPayAuthResp getWechatPayAuth(
