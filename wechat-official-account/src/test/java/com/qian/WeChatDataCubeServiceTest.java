@@ -11,13 +11,13 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class WeChatDataCubeServiceTest extends TestBase {
 
     static WeChatDataCubeService service;
+    public String beginDate = "2025-01-01";
+    public String endDate = "2025-01-02";
 
     @BeforeAll
     public static void createService() {
         service = weChat.createService(WeChatDataCubeService.class);
     }
-    public String beginDate="2025-01-01";
-    public String endDate="2025-01-02";
 
     @Test
     void getusersummary() {
@@ -52,7 +52,7 @@ class WeChatDataCubeServiceTest extends TestBase {
         req.setBeginDate(beginDate);
         req.setEndDate(endDate);
         //this api is offline, please use the new api
-        Assertions.assertThrowsExactly(WechatApiException.class,()->{
+        Assertions.assertThrowsExactly(WechatApiException.class, () -> {
             WeChatDataCubeService.WeChatGetuserreadhourResp resp = service.getuserreadhour(req);
         });
     }
@@ -62,7 +62,7 @@ class WeChatDataCubeServiceTest extends TestBase {
         WeChatDataCubeService.WeChatGetusersharehourReq req = new WeChatDataCubeService.WeChatGetusersharehourReq();
         req.setBeginDate(beginDate);
         req.setEndDate(endDate);
-        Assertions.assertThrowsExactly(WechatApiException.class,()->{
+        Assertions.assertThrowsExactly(WechatApiException.class, () -> {
             WeChatDataCubeService.WeChatGetusersharehourResp resp = service.getusersharehour(req);
         });
     }
@@ -73,7 +73,9 @@ class WeChatDataCubeServiceTest extends TestBase {
         req.setBeginDate(beginDate);
         req.setEndDate(endDate);
         //this api is offline, please use the new api
-        Assertions.assertThrowsExactly(WechatApiException.class,()->{service.getuserread(req);});
+        Assertions.assertThrowsExactly(WechatApiException.class, () -> {
+            service.getuserread(req);
+        });
     }
 
     @Test
@@ -90,7 +92,9 @@ class WeChatDataCubeServiceTest extends TestBase {
         req.setBeginDate(beginDate);
         req.setEndDate(endDate);
         //this api is offline, please use the new api
-        Assertions.assertThrowsExactly(WechatApiException.class,()->{service.getusershare(req);});
+        Assertions.assertThrowsExactly(WechatApiException.class, () -> {
+            service.getusershare(req);
+        });
     }
 
     @Test

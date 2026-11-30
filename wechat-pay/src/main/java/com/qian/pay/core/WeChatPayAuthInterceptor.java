@@ -1,12 +1,12 @@
 package com.qian.pay.core;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
 import okio.Buffer;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 /**
  * 为每个请求追加 APIv3 签名头 Authorization。
@@ -25,21 +25,6 @@ public class WeChatPayAuthInterceptor implements Interceptor {
     public WeChatPayAuthInterceptor(WeChatPaySigner signer, String userAgent) {
         this.signer = signer;
         this.userAgent = userAgent;
-    }
-
-    @Override
-    public Response intercept(Chain chain) throws IOException {
-        Request request = chain.request();
-        String body = readBody(request);
-        String url = buildSignUrl(request);
-        String authorization = signer.authorization(request.method(), url, body);
-
-        Request signed = request.newBuilder()
-                .header("Authorization", authorization)
-                .header("Accept", "application/json")
-                .header("User-Agent", userAgent)
-                .build();
-        return chain.proceed(signed);
     }
 
     /**
@@ -61,5 +46,20 @@ public class WeChatPayAuthInterceptor implements Interceptor {
         Buffer buffer = new Buffer();
         request.body().writeTo(buffer);
         return buffer.readString(StandardCharsets.UTF_8);
+    }
+
+    @Override
+    public Response intercept(Chain chain) throws IOException {
+        Request request = chain.request();
+        String body = readBody(request);
+        String url = buildSignUrl(request);
+        String authorization = signer.authorization(request.method(), url, body);
+
+        Request signed = request.newBuilder()
+                .header("Authorization", authorization)
+                .header("Accept", "application/json")
+                .header("User-Agent", userAgent)
+                .build();
+        return chain.proceed(signed);
     }
 }

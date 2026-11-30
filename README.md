@@ -15,14 +15,14 @@ Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手�
 | 模块                        | Java 包                      | 覆盖能力                                                                                      | 规模（接口文件 / 方法）       |
 |---------------------------|-----------------------------|-------------------------------------------------------------------------------------------|---------------------|
 | `wechat-core`             | `com.qian.core`             | 客户端、token 管理、错误转换、调试日志，所有模块的底座                                                            | 9 个核心类              |
-| `wechat-official-account` | `com.qian.official.account`  | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                           | 26 / 134            |
+| `wechat-official-account` | `com.qian.official.account` | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                           | 26 / 134            |
 | `wechat-service-accounts` | `com.qian.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等 | 39 / 196            |
 | `wechat-miniapp`          | `com.qian.miniapp`          | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2                                                             | 6 / 15（手写）          |
 | `wechat-open-platform`    | `com.qian.open.platform`    | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等     | 50 / 243（220 个唯一路径） |
 | `wechat-channels`         | `com.qian.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                           | 14 / 49             |
 | `wechat-channels-shop`    | `com.qian.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                  | 46 / 291            |
 | `wechat-conversation-ai`  | `com.qian.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                | 3 / 6（手写）           |
-| `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                               | 无代码                |
+| `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                                | 无代码                 |
 
 测试覆盖：五个生成模块采用「一方法一测试」（共 913 个 `@Test`），手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6
 个）覆盖关键链路，全部直连微信线上接口。
@@ -44,15 +44,15 @@ Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手�
 
 ### 2. 核心组件（`com.qian.core`）
 
-| 类                                               | 职责                                                                                                                                                              |
-|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `WeChat`                                        | SDK 入口。`init(appid, appSecret)` 或 `init(appid, appSecret, apiHost, tokenStorage)`，`createService(Class<T>)` 拿到接口代理。默认域名 `https://api.weixin.qq.com`，可换成自定义 host |
-| `DirectCallAdapterFactory`                      | 同步调用适配器：调用线程内 `call.execute()`，HTTP 非 2xx 抛异常，成功直接返回实体；本身只做编排，日志交给 `WechatCallLogger`                                                                           |
-| `WeChatResponseConverterFactory`                | 响应预检：`errcode != 0` 直接抛 `WechatApiException`，避免把错误当业务数据返回；请求体/字符串转换全部代理给 Jackson                                                                                |
-| `WeChatTokenRetryInterceptor`                   | 统一注入 `access_token`（`/cgi-bin/token` 除外）；换发 token 的地址取初始化时传入的 `apiHost`（默认 `https://api.weixin.qq.com`），遇到 `errcode=40001` 清缓存并重新换发，最多重试 3 次；换发失败抛可读异常而不是拿 null 继续跑                                                            |
-| `WeChatTokenStorage` / `InMemoryWxTokenStorage` | token 存储抽象与默认内存实现（带过期时间）；可自行实现 Redis 版本实现多实例共享                                                                                                                  |
-| `WechatApiException`                            | 统一异常：`errcode`、`errmsg`、`url`、`requestBody`、`responseBody` 全部带出，排查问题不用再翻日志                                                                                      |
-| `WechatCallLogger`                              | 调试日志组装器（单一职责）：DEBUG 时输出**带 query 的最终 URL、请求体、响应体、接口方法名**；文件类 body 只输出「文件名 + 大小 + content-type」这样的可读描述，不打印字节流                                                    |
+| 类                                               | 职责                                                                                                                                                                  |
+|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `WeChat`                                        | SDK 入口。`init(appid, appSecret)` 或 `init(appid, appSecret, apiHost, tokenStorage)`，`createService(Class<T>)` 拿到接口代理。默认域名 `https://api.weixin.qq.com`，可换成自定义 host     |
+| `DirectCallAdapterFactory`                      | 同步调用适配器：调用线程内 `call.execute()`，HTTP 非 2xx 抛异常，成功直接返回实体；本身只做编排，日志交给 `WechatCallLogger`                                                                               |
+| `WeChatResponseConverterFactory`                | 响应预检：`errcode != 0` 直接抛 `WechatApiException`，避免把错误当业务数据返回；请求体/字符串转换全部代理给 Jackson                                                                                    |
+| `WeChatTokenRetryInterceptor`                   | 统一注入 `access_token`（`/cgi-bin/token` 除外）；换发 token 的地址取初始化时传入的 `apiHost`（默认 `https://api.weixin.qq.com`），遇到 `errcode=40001` 清缓存并重新换发，最多重试 3 次；换发失败抛可读异常而不是拿 null 继续跑 |
+| `WeChatTokenStorage` / `InMemoryWxTokenStorage` | token 存储抽象与默认内存实现（带过期时间）；可自行实现 Redis 版本实现多实例共享                                                                                                                      |
+| `WechatApiException`                            | 统一异常：`errcode`、`errmsg`、`url`、`requestBody`、`responseBody` 全部带出，排查问题不用再翻日志                                                                                          |
+| `WechatCallLogger`                              | 调试日志组装器（单一职责）：DEBUG 时输出**带 query 的最终 URL、请求体、响应体、接口方法名**；文件类 body 只输出「文件名 + 大小 + content-type」这样的可读描述，不打印字节流                                                        |
 
 ### 3. 接口代码的生成
 
@@ -100,6 +100,7 @@ mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会�
 | 对话开放平台                     | `WX_CONVERSATION_APPID`、`WX_CONVERSATION_TOKEN`              | `-Dwx.conversation.appid`、`-Dwx.conversation.token` |
 
 编译测试安装,注意因为API众多，正确参数无法完全覆盖，可以添加-DskipTests=true 跳过全部测试,直接install
+
 ```bash
 mvn -fae -pl wechat-open-platform -am test install \
   -Dwx.componentAppid=你的component_appid \
@@ -134,7 +135,8 @@ mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getups
 target/site/surefire-report.html
 ```
 
-总报告包含用例总数、失败/错误/跳过、总耗时、按模块汇总表，以及每个失败用例的 `类名#方法名` 和报错首行（展开就能看到 `errcode`、`rid`、URL）。
+总报告包含用例总数、失败/错误/跳过、总耗时、按模块汇总表，以及每个失败用例的 `类名#方法名` 和报错首行（展开就能看到
+`errcode`、`rid`、URL）。
 
 * `wechat-report` 必须排在 `<modules>` 最后，Maven 才能读到前面所有模块的测试结果；
 * 汇总由 `script/aggregate_surefire.py` 完成，需要本机有 `python`；没有 python 时只告警不中断构建，也可手动执行
@@ -180,11 +182,15 @@ import com.qian.core.WeChat;
 
 // 最简：默认域名 https://api.weixin.qq.com + 内存 token 存储
 WeChat weChat = new WeChat();
-weChat.init(appid, appSecret);
+weChat.
 
-// 自定义域名 / token 存储（多实例共享 token 时换成 Redis 实现）
-WeChat custom = new WeChat();
-custom.init(appid, appSecret, "https://api.weixin.qq.com", new InMemoryWxTokenStorage());
+        init(appid, appSecret);
+
+        // 自定义域名 / token 存储（多实例共享 token 时换成 Redis 实现）
+        WeChat custom = new WeChat();
+custom.
+
+        init(appid, appSecret, "https://api.weixin.qq.com",new InMemoryWxTokenStorage());
 ```
 
 `apiHost` 同时作用于**业务接口请求**和**换发 access_token 的请求**：拦截器用同一个 host 拼 `cgi-bin/token`，
@@ -201,14 +207,28 @@ custom.init(appid, appSecret, "https://api.weixin.qq.com", new InMemoryWxTokenSt
 WeChatDataCubeService api = weChat.createService(WeChatDataCubeService.class);
 
 WeChatDataCubeService.WeChatGetusersummaryReq req = new WeChatDataCubeService.WeChatGetusersummaryReq();
-req.setBeginDate("2024-01-01");
-req.setEndDate("2024-01-07");          // Java 侧 camelCase，序列化自动转 begin_date
+req.
+
+setBeginDate("2024-01-01");
+req.
+
+setEndDate("2024-01-07");          // Java 侧 camelCase，序列化自动转 begin_date
 
 WeChatDataCubeService.WeChatGetusersummaryResp resp = api.getusersummary(req);
-if (resp.getList() != null) {
-    resp.getList().forEach(item ->
-            System.out.println(item.getRefDate() + " -> " + item.getNewUser()));
-}
+if(resp.
+
+getList() !=null){
+        resp.
+
+getList().
+
+forEach(item ->
+        System.out.
+
+println(item.getRefDate() +" -> "+item.
+
+getNewUser()));
+        }
 ```
 
 少数接口是 GET + query 参数（或干脆无参），例如查 API 域名 IP：
@@ -224,7 +244,9 @@ WeChatBaseService.WeChatGetApiDomainIpResp ipResp = base.getApiDomainIp();
 WeChatShopOrderService api = weChat.createService(WeChatShopOrderService.class);
 
 WeChatShopOrderService.WeChatGetorderReq req = new WeChatShopOrderService.WeChatGetorderReq();
-req.setOrderId("3705xxxxxx");
+req.
+
+setOrderId("3705xxxxxx");
 
 WeChatShopOrderService.WeChatGetorderResp resp = api.getorder(req);
 ```
@@ -259,11 +281,21 @@ Retrofit retrofit = new Retrofit.Builder()
 
 WeChatConversationTokenService api = retrofit.create(WeChatConversationTokenService.class);
 Map<String, String> headers = new LinkedHashMap<>();
-headers.put("X-APPID", appid);
-headers.put("timestamp", String.valueOf(System.currentTimeMillis() / 1000));
-headers.put("nonce", "abcdefghijklmn");
-headers.put("sign", sign);                  // md5(Token + timestamp + nonce + md5(body))
-api.getAccessToken(headers, req);
+headers.
+
+put("X-APPID",appid);
+headers.
+
+put("timestamp",String.valueOf(System.currentTimeMillis() /1000));
+        headers.
+
+put("nonce","abcdefghijklmn");
+headers.
+
+put("sign",sign);                  // md5(Token + timestamp + nonce + md5(body))
+api.
+
+getAccessToken(headers, req);
 ```
 
 ### 6. 打开调试日志
@@ -296,22 +328,26 @@ SDK 用 SLF4J 输出，日志器名 `com.qian.core.WechatCallLogger`，默认只
 全部由 `toString()` 带出，直接打日志即可定位：
 
 ```java
-try {
-    api.getorder(req);
-} catch (WechatApiException e) {
-    // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
-    log.warn("微信接口调用失败: {}", e.toString());
-}
+try{
+        api.getorder(req);
+}catch(
+WechatApiException e){
+        // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
+        log.
+
+warn("微信接口调用失败: {}",e.toString());
+        }
 ```
 
-`errcode` 的含义与处理建议见 [六、错误码](#六错误码)，全量对照表见 [`docs/wechat-error-codes.md`](docs/wechat-error-codes.md)。
+`errcode` 的含义与处理建议见 [六、错误码](#六错误码)，全量对照表见 [
+`docs/wechat-error-codes.md`](docs/wechat-error-codes.md)。
 
 ### 8. 新增接口的两种方式
 
 1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`，档案与模块对应：
 
    | 档案 | 模块 | 包 |
-         | --- | --- | --- |
+            | --- | --- | --- |
    | `subscription` | `wechat-official-account` | `com.qian.official.account` |
    | `service` | `wechat-service-accounts` | `com.qian.service.accounts` |
    | `oplatform` | `wechat-open-platform` | `com.qian.open.platform` |
@@ -328,12 +364,15 @@ try {
 微信接口失败统一返回 `errcode` + `errmsg`，SDK 把它们收敛成一个异常，业务代码只需要 catch 一次：
 
 ```java
-try {
-    api.getorder(req);
-} catch (WechatApiException e) {
-    // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
-    log.warn("微信接口调用失败: {}", e.toString());
-}
+try{
+        api.getorder(req);
+}catch(
+WechatApiException e){
+        // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
+        log.
+
+warn("微信接口调用失败: {}",e.toString());
+        }
 ```
 
 其中 `errcode` 是微信侧的整数错误码（成功为 `0`），`errmsg` 是官方英文描述。SDK 在两处做了自动处理：
@@ -343,17 +382,17 @@ try {
 
 常见错误码与处理方向：
 
-| 错误码 | 含义 | 建议处理 |
-| --- | --- | --- |
+| 错误码     | 含义                             | 建议处理                                    |
+|---------|--------------------------------|-----------------------------------------|
 | `40001` | access_token 无效 / AppSecret 错误 | 拦截器已自动重试；仍失败核对 AppSecret 与 appid 是否同一账号 |
-| `42001` | access_token 超时 | 已自动换发；频繁出现说明缓存或多实例共享 token 有问题 |
-| `40013` | 不合法的 appid | 检查 appid 拼写、token 是否由该 appid 换取 |
-| `40164` | IP 不在白名单 | 公众号/开放平台后台加入出口 IP |
-| `48001` | api 功能未授权 | 账号本身没有该接口权限，不是代码问题 |
-| `45009` | 接口日调用量超限 | 降低频次、合并请求，配额按日重置 |
-| `45011` | 分钟级频率限制 | 指数退避后重试 |
-| `61004` | 第三方平台 IP 未注册 | 在开放平台配置白名单 IP |
-| `61007` | api 未授权给第三方平台 | 检查授权方权限集 |
+| `42001` | access_token 超时                | 已自动换发；频繁出现说明缓存或多实例共享 token 有问题          |
+| `40013` | 不合法的 appid                     | 检查 appid 拼写、token 是否由该 appid 换取         |
+| `40164` | IP 不在白名单                       | 公众号/开放平台后台加入出口 IP                       |
+| `48001` | api 功能未授权                      | 账号本身没有该接口权限，不是代码问题                      |
+| `45009` | 接口日调用量超限                       | 降低频次、合并请求，配额按日重置                        |
+| `45011` | 分钟级频率限制                        | 指数退避后重试                                 |
+| `61004` | 第三方平台 IP 未注册                   | 在开放平台配置白名单 IP                           |
+| `61007` | api 未授权给第三方平台                  | 检查授权方权限集                                |
 
 完整错误码表（公共、通用、微信小店、视频号、腾讯小微、商业能力、微信云开发、微信云托管、微信网关共 9 个分类、1556 条）
 整理在 **[`docs/wechat-error-codes.md`](docs/wechat-error-codes.md)**，保留官方英文描述与中文说明，可直接全文检索。

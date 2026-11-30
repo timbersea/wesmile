@@ -18,17 +18,14 @@ public class WeChatPayConfig {
      * 微信支付 APIv3 默认域名
      */
     public static final String DEFAULT_BASE_URL = "https://api.mch.weixin.qq.com";
-
-    private String mchId;
-    private String serialNo;
-    private PrivateKey privateKey;
-    private String apiV3Key;
-
     /**
      * 平台证书：序列号 -> 证书，支持新旧证书并存（轮换期）
      */
     private final Map<String, X509Certificate> platformCertificates = new LinkedHashMap<String, X509Certificate>();
-
+    private String mchId;
+    private String serialNo;
+    private PrivateKey privateKey;
+    private String apiV3Key;
     /**
      * 微信支付公钥 ID，形如 PUB_KEY_ID_0000000000000000000000000000000000
      */
@@ -49,6 +46,12 @@ public class WeChatPayConfig {
 
     public static WeChatPayConfig create() {
         return new WeChatPayConfig();
+    }
+
+    private static void require(String value, String name) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(name + " 不能为空");
+        }
     }
 
     public WeChatPayConfig mchId(String mchId) {
@@ -137,12 +140,6 @@ public class WeChatPayConfig {
         }
         if (verifySignature && platformCertificates.isEmpty() && publicKey == null) {
             throw new IllegalArgumentException("开启应答验签时必须配置平台证书或微信支付公钥");
-        }
-    }
-
-    private static void require(String value, String name) {
-        if (value == null || value.trim().isEmpty()) {
-            throw new IllegalArgumentException(name + " 不能为空");
         }
     }
 

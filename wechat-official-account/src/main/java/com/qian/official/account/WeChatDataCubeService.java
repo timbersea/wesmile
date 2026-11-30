@@ -3425,7 +3425,7 @@ public interface WeChatDataCubeService {
         }
     }
 
-    class WeChatGetinterfacesummaryhourReq{
+    class WeChatGetinterfacesummaryhourReq {
         /**
          * 起始日期(YYYY-MM-DD格式)
          */

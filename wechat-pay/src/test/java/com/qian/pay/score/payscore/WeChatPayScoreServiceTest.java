@@ -17,7 +17,8 @@ class WeChatPayScoreServiceTest extends PayApiContractTestSupport {
 
     @Test
     void cancelScoreOrder() {
-        assertEndpoint(WeChatPayScoreService.class, "cancelScoreOrder", POST.class, "/v3/payscore/serviceorder/{out_order_no}/cancel");
+        assertEndpoint(WeChatPayScoreService.class, "cancelScoreOrder", POST.class, "/v3/payscore/serviceorder" +
+                "/{out_order_no}/cancel");
     }
 
     @Test
@@ -27,16 +28,19 @@ class WeChatPayScoreServiceTest extends PayApiContractTestSupport {
 
     @Test
     void modifyScoreOrderAmount() {
-        assertEndpoint(WeChatPayScoreService.class, "modifyScoreOrderAmount", POST.class, "/v3/payscore/serviceorder/{out_order_no}/modify");
+        assertEndpoint(WeChatPayScoreService.class, "modifyScoreOrderAmount", POST.class, "/v3/payscore/serviceorder" +
+                "/{out_order_no}/modify");
     }
 
     @Test
     void completeScoreOrder() {
-        assertEndpoint(WeChatPayScoreService.class, "completeScoreOrder", POST.class, "/v3/payscore/serviceorder/{out_order_no}/complete");
+        assertEndpoint(WeChatPayScoreService.class, "completeScoreOrder", POST.class, "/v3/payscore/serviceorder" +
+                "/{out_order_no}/complete");
     }
 
     @Test
     void syncScoreOrder() {
-        assertEndpoint(WeChatPayScoreService.class, "syncScoreOrder", POST.class, "/v3/payscore/serviceorder/{out_order_no}/sync");
+        assertEndpoint(WeChatPayScoreService.class, "syncScoreOrder", POST.class, "/v3/payscore/serviceorder" +
+                "/{out_order_no}/sync");
     }
 }

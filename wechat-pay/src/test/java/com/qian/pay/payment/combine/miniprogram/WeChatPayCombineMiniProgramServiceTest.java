@@ -12,16 +12,19 @@ class WeChatPayCombineMiniProgramServiceTest extends PayApiContractTestSupport {
 
     @Test
     void closeCombineOrder() {
-        assertEndpoint(WeChatPayCombineMiniProgramService.class, "closeCombineOrder", POST.class, "/v3/combine-transactions/out-trade-no/{combine_out_trade_no}/close");
+        assertEndpoint(WeChatPayCombineMiniProgramService.class, "closeCombineOrder", POST.class, "/v3/combine" +
+                "-transactions/out-trade-no/{combine_out_trade_no}/close");
     }
 
     @Test
     void queryCombineOrder() {
-        assertEndpoint(WeChatPayCombineMiniProgramService.class, "queryCombineOrder", GET.class, "/v3/combine-transactions/out-trade-no/{combine_out_trade_no}");
+        assertEndpoint(WeChatPayCombineMiniProgramService.class, "queryCombineOrder", GET.class, "/v3/combine" +
+                "-transactions/out-trade-no/{combine_out_trade_no}");
     }
 
     @Test
     void miniProgramCombinePrepay() {
-        assertEndpoint(WeChatPayCombineMiniProgramService.class, "miniProgramCombinePrepay", POST.class, "/v3/combine-transactions/jsapi");
+        assertEndpoint(WeChatPayCombineMiniProgramService.class, "miniProgramCombinePrepay", POST.class, "/v3/combine" +
+                "-transactions/jsapi");
     }
 }

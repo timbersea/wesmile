@@ -17,11 +17,6 @@ class WechatCallLoggerTest {
 
     private final WechatCallLogger logger = WechatCallLogger.INSTANCE;
 
-    interface DummyApi {
-        @GET("cgi-bin/token")
-        Call<ResponseBody> getToken();
-    }
-
     private Call<ResponseBody> dummyCall() {
         Retrofit retrofit = new Retrofit.Builder()
                 .baseUrl("https://api.weixin.qq.com/")
@@ -73,5 +68,10 @@ class WechatCallLoggerTest {
         assertTrue(log.contains("url: 无"), log);
         assertTrue(log.contains("requestBody: 无"), log);
         assertTrue(log.contains("responseBody: 无"), log);
+    }
+
+    interface DummyApi {
+        @GET("cgi-bin/token")
+        Call<ResponseBody> getToken();
     }
 }

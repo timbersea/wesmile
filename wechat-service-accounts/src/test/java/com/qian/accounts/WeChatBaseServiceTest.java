@@ -39,7 +39,7 @@ class WeChatBaseServiceTest extends TestBase {
         req.setAction("all");
         req.setCheckOperator("DEFAULT");
         //这里我回调没配置，必然是exception，可自行配置
-        assertThrowsExactly(WechatApiException.class,()->{
+        assertThrowsExactly(WechatApiException.class, () -> {
             service.callbackCheck(req);
         });
     }

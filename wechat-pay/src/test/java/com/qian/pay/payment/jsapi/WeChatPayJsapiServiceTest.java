@@ -12,7 +12,8 @@ class WeChatPayJsapiServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryOrderByOutTradeNo() {
-        assertEndpoint(WeChatPayJsapiService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayJsapiService.class, "queryOrderByOutTradeNo", GET.class, "/v3/pay/transactions/out" +
+                "-trade-no/{out_trade_no}");
     }
 
     @Test
@@ -22,11 +23,13 @@ class WeChatPayJsapiServiceTest extends PayApiContractTestSupport {
 
     @Test
     void closeOrder() {
-        assertEndpoint(WeChatPayJsapiService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no/{out_trade_no}/close");
+        assertEndpoint(WeChatPayJsapiService.class, "closeOrder", POST.class, "/v3/pay/transactions/out-trade-no" +
+                "/{out_trade_no}/close");
     }
 
     @Test
     void queryOrderByTransactionId() {
-        assertEndpoint(WeChatPayJsapiService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id/{transaction_id}");
+        assertEndpoint(WeChatPayJsapiService.class, "queryOrderByTransactionId", GET.class, "/v3/pay/transactions/id" +
+                "/{transaction_id}");
     }
 }

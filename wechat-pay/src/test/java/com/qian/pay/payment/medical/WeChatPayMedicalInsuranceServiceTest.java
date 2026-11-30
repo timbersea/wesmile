@@ -12,12 +12,14 @@ class WeChatPayMedicalInsuranceServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryMedicalOrderByOutTradeNo() {
-        assertEndpoint(WeChatPayMedicalInsuranceService.class, "queryMedicalOrderByOutTradeNo", GET.class, "/v3/med-ins/orders/out-trade-no/{out_trade_no}");
+        assertEndpoint(WeChatPayMedicalInsuranceService.class, "queryMedicalOrderByOutTradeNo", GET.class, "/v3/med" +
+                "-ins/orders/out-trade-no/{out_trade_no}");
     }
 
     @Test
     void queryMedicalOrderByMixTradeNo() {
-        assertEndpoint(WeChatPayMedicalInsuranceService.class, "queryMedicalOrderByMixTradeNo", GET.class, "/v3/med-ins/orders/mix-trade-no/{mix_trade_no}");
+        assertEndpoint(WeChatPayMedicalInsuranceService.class, "queryMedicalOrderByMixTradeNo", GET.class, "/v3/med" +
+                "-ins/orders/mix-trade-no/{mix_trade_no}");
     }
 
     @Test

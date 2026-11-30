@@ -1,11 +1,12 @@
 package com.qian.pay.payment.medical;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.List;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
+
+import java.util.List;
 
 /**
  * 微信支付 - 医保支付
@@ -39,6 +40,191 @@ public interface WeChatPayMedicalInsuranceService {
          */
         @JsonProperty("mix_trade_no")
         private String mixTradeNo;
+        /**
+         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS:
+         * 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
+         */
+        @JsonProperty("mix_pay_status")
+        private String mixPayStatus;
+        /**
+         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付
+         * SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
+         */
+        @JsonProperty("self_pay_status")
+        private String selfPayStatus;
+        /**
+         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付
+         * MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
+         */
+        @JsonProperty("med_ins_pay_status")
+        private String medInsPayStatus;
+        /**
+         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
+         */
+        @JsonProperty("paid_time")
+        private String paidTime;
+        /**
+         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
+         */
+        @JsonProperty("passthrough_response_content")
+        private String passthroughResponseContent;
+        /**
+         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY:
+         * 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
+         */
+        @JsonProperty("mix_pay_type")
+        private String mixPayType;
+        /**
+         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸）
+         * IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
+         */
+        @JsonProperty("order_type")
+        private String orderType;
+        /**
+         * 【医疗机构的公众号ID】 医疗机构的公众号ID
+         */
+        @JsonProperty("appid")
+        private String appid;
+        /**
+         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
+         */
+        @JsonProperty("openid")
+        private String openid;
+        /**
+         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
+         */
+        @JsonProperty("pay_for_relatives")
+        private Boolean payForRelatives;
+        /**
+         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。
+         * 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
+         */
+        @JsonProperty("out_trade_no")
+        private String outTradeNo;
+        /**
+         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。
+         * 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
+         */
+        @JsonProperty("serial_no")
+        private String serialNo;
+        /**
+         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_order_id")
+        private String payOrderId;
+        /**
+         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_auth_no")
+        private String payAuthNo;
+        /**
+         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("geo_location")
+        private String geoLocation;
+        /**
+         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
+         */
+        @JsonProperty("city_id")
+        private String cityId;
+        /**
+         * 【医疗机构名称】 医疗机构名称
+         */
+        @JsonProperty("med_inst_name")
+        private String medInstName;
+        /**
+         * 【医疗机构编码】 医保局提供的医疗机构编码
+         */
+        @JsonProperty("med_inst_no")
+        private String medInstNo;
+        /**
+         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_order_create_time")
+        private String medInsOrderCreateTime;
+        /**
+         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+
+         * 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
+         */
+        @JsonProperty("total_fee")
+        private Long totalFee;
+        /**
+         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_gov_fee")
+        private Long medInsGovFee;
+        /**
+         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_self_fee")
+        private Long medInsSelfFee;
+        /**
+         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_other_fee")
+        private Long medInsOtherFee;
+        /**
+         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_cash_fee")
+        private Long medInsCashFee;
+        /**
+         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）=
+         * 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
+         */
+        @JsonProperty("wechat_pay_cash_fee")
+        private Long wechatPayCashFee;
+        /**
+         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
+         */
+        @JsonProperty("cash_add_detail")
+        private List<CashAddDetail> cashAddDetail;
+        /**
+         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
+         */
+        @JsonProperty("cash_reduce_detail")
+        private List<CashReduceDetail> cashReduceDetail;
+        /**
+         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
+         */
+        @JsonProperty("callback_url")
+        private String callbackUrl;
+        /**
+         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
+         */
+        @JsonProperty("prepay_id")
+        private String prepayId;
+        /**
+         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
+         */
+        @JsonProperty("passthrough_request_content")
+        private String passthroughRequestContent;
+        /**
+         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
+         */
+        @JsonProperty("extends")
+        private String extendsValue;
+        /**
+         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
+         */
+        @JsonProperty("attach")
+        private String attach;
+        /**
+         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
+         */
+        @JsonProperty("channel_no")
+        private String channelNo;
+        /**
+         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。
+         * 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
+         */
+        @JsonProperty("med_ins_test_env")
+        private Boolean medInsTestEnv;
+        /**
+         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
+         */
+        @JsonProperty("med_ins_fail_reason")
+        private String medInsFailReason;
 
         public String getMixTradeNo() {
             return mixTradeNo;
@@ -48,12 +234,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixTradeNo = mixTradeNo;
         }
 
-        /**
-         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS: 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
-         */
-        @JsonProperty("mix_pay_status")
-        private String mixPayStatus;
-
         public String getMixPayStatus() {
             return mixPayStatus;
         }
@@ -61,12 +241,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMixPayStatus(String mixPayStatus) {
             this.mixPayStatus = mixPayStatus;
         }
-
-        /**
-         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付 SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
-         */
-        @JsonProperty("self_pay_status")
-        private String selfPayStatus;
 
         public String getSelfPayStatus() {
             return selfPayStatus;
@@ -76,12 +250,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.selfPayStatus = selfPayStatus;
         }
 
-        /**
-         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付 MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
-         */
-        @JsonProperty("med_ins_pay_status")
-        private String medInsPayStatus;
-
         public String getMedInsPayStatus() {
             return medInsPayStatus;
         }
@@ -89,12 +257,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsPayStatus(String medInsPayStatus) {
             this.medInsPayStatus = medInsPayStatus;
         }
-
-        /**
-         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
-         */
-        @JsonProperty("paid_time")
-        private String paidTime;
 
         public String getPaidTime() {
             return paidTime;
@@ -104,12 +266,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.paidTime = paidTime;
         }
 
-        /**
-         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
-         */
-        @JsonProperty("passthrough_response_content")
-        private String passthroughResponseContent;
-
         public String getPassthroughResponseContent() {
             return passthroughResponseContent;
         }
@@ -117,12 +273,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPassthroughResponseContent(String passthroughResponseContent) {
             this.passthroughResponseContent = passthroughResponseContent;
         }
-
-        /**
-         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY: 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
-         */
-        @JsonProperty("mix_pay_type")
-        private String mixPayType;
 
         public String getMixPayType() {
             return mixPayType;
@@ -132,12 +282,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixPayType = mixPayType;
         }
 
-        /**
-         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸） IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
-         */
-        @JsonProperty("order_type")
-        private String orderType;
-
         public String getOrderType() {
             return orderType;
         }
@@ -145,12 +289,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOrderType(String orderType) {
             this.orderType = orderType;
         }
-
-        /**
-         * 【医疗机构的公众号ID】 医疗机构的公众号ID
-         */
-        @JsonProperty("appid")
-        private String appid;
 
         public String getAppid() {
             return appid;
@@ -160,12 +298,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.appid = appid;
         }
 
-        /**
-         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
-         */
-        @JsonProperty("openid")
-        private String openid;
-
         public String getOpenid() {
             return openid;
         }
@@ -173,12 +305,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOpenid(String openid) {
             this.openid = openid;
         }
-
-        /**
-         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
-         */
-        @JsonProperty("pay_for_relatives")
-        private Boolean payForRelatives;
 
         public Boolean getPayForRelatives() {
             return payForRelatives;
@@ -188,12 +314,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payForRelatives = payForRelatives;
         }
 
-        /**
-         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
-         */
-        @JsonProperty("out_trade_no")
-        private String outTradeNo;
-
         public String getOutTradeNo() {
             return outTradeNo;
         }
@@ -201,12 +321,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOutTradeNo(String outTradeNo) {
             this.outTradeNo = outTradeNo;
         }
-
-        /**
-         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
-         */
-        @JsonProperty("serial_no")
-        private String serialNo;
 
         public String getSerialNo() {
             return serialNo;
@@ -216,12 +330,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.serialNo = serialNo;
         }
 
-        /**
-         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_order_id")
-        private String payOrderId;
-
         public String getPayOrderId() {
             return payOrderId;
         }
@@ -229,12 +337,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPayOrderId(String payOrderId) {
             this.payOrderId = payOrderId;
         }
-
-        /**
-         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_auth_no")
-        private String payAuthNo;
 
         public String getPayAuthNo() {
             return payAuthNo;
@@ -244,12 +346,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payAuthNo = payAuthNo;
         }
 
-        /**
-         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("geo_location")
-        private String geoLocation;
-
         public String getGeoLocation() {
             return geoLocation;
         }
@@ -257,12 +353,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setGeoLocation(String geoLocation) {
             this.geoLocation = geoLocation;
         }
-
-        /**
-         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
-         */
-        @JsonProperty("city_id")
-        private String cityId;
 
         public String getCityId() {
             return cityId;
@@ -272,12 +362,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cityId = cityId;
         }
 
-        /**
-         * 【医疗机构名称】 医疗机构名称
-         */
-        @JsonProperty("med_inst_name")
-        private String medInstName;
-
         public String getMedInstName() {
             return medInstName;
         }
@@ -285,12 +369,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInstName(String medInstName) {
             this.medInstName = medInstName;
         }
-
-        /**
-         * 【医疗机构编码】 医保局提供的医疗机构编码
-         */
-        @JsonProperty("med_inst_no")
-        private String medInstNo;
 
         public String getMedInstNo() {
             return medInstNo;
@@ -300,12 +378,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInstNo = medInstNo;
         }
 
-        /**
-         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_order_create_time")
-        private String medInsOrderCreateTime;
-
         public String getMedInsOrderCreateTime() {
             return medInsOrderCreateTime;
         }
@@ -313,12 +385,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOrderCreateTime(String medInsOrderCreateTime) {
             this.medInsOrderCreateTime = medInsOrderCreateTime;
         }
-
-        /**
-         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+ 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
-         */
-        @JsonProperty("total_fee")
-        private Long totalFee;
 
         public Long getTotalFee() {
             return totalFee;
@@ -328,12 +394,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.totalFee = totalFee;
         }
 
-        /**
-         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_gov_fee")
-        private Long medInsGovFee;
-
         public Long getMedInsGovFee() {
             return medInsGovFee;
         }
@@ -341,12 +401,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsGovFee(Long medInsGovFee) {
             this.medInsGovFee = medInsGovFee;
         }
-
-        /**
-         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_self_fee")
-        private Long medInsSelfFee;
 
         public Long getMedInsSelfFee() {
             return medInsSelfFee;
@@ -356,12 +410,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsSelfFee = medInsSelfFee;
         }
 
-        /**
-         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_other_fee")
-        private Long medInsOtherFee;
-
         public Long getMedInsOtherFee() {
             return medInsOtherFee;
         }
@@ -369,12 +417,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOtherFee(Long medInsOtherFee) {
             this.medInsOtherFee = medInsOtherFee;
         }
-
-        /**
-         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_cash_fee")
-        private Long medInsCashFee;
 
         public Long getMedInsCashFee() {
             return medInsCashFee;
@@ -384,12 +426,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsCashFee = medInsCashFee;
         }
 
-        /**
-         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）= 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
-         */
-        @JsonProperty("wechat_pay_cash_fee")
-        private Long wechatPayCashFee;
-
         public Long getWechatPayCashFee() {
             return wechatPayCashFee;
         }
@@ -397,12 +433,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setWechatPayCashFee(Long wechatPayCashFee) {
             this.wechatPayCashFee = wechatPayCashFee;
         }
-
-        /**
-         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
-         */
-        @JsonProperty("cash_add_detail")
-        private List<CashAddDetail> cashAddDetail;
 
         public List<CashAddDetail> getCashAddDetail() {
             return cashAddDetail;
@@ -412,12 +442,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cashAddDetail = cashAddDetail;
         }
 
-        /**
-         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
-         */
-        @JsonProperty("cash_reduce_detail")
-        private List<CashReduceDetail> cashReduceDetail;
-
         public List<CashReduceDetail> getCashReduceDetail() {
             return cashReduceDetail;
         }
@@ -425,12 +449,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setCashReduceDetail(List<CashReduceDetail> cashReduceDetail) {
             this.cashReduceDetail = cashReduceDetail;
         }
-
-        /**
-         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
-         */
-        @JsonProperty("callback_url")
-        private String callbackUrl;
 
         public String getCallbackUrl() {
             return callbackUrl;
@@ -440,12 +458,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.callbackUrl = callbackUrl;
         }
 
-        /**
-         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
-         */
-        @JsonProperty("prepay_id")
-        private String prepayId;
-
         public String getPrepayId() {
             return prepayId;
         }
@@ -453,12 +465,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPrepayId(String prepayId) {
             this.prepayId = prepayId;
         }
-
-        /**
-         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
-         */
-        @JsonProperty("passthrough_request_content")
-        private String passthroughRequestContent;
 
         public String getPassthroughRequestContent() {
             return passthroughRequestContent;
@@ -468,12 +474,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.passthroughRequestContent = passthroughRequestContent;
         }
 
-        /**
-         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
-         */
-        @JsonProperty("extends")
-        private String extendsValue;
-
         public String getExtendsValue() {
             return extendsValue;
         }
@@ -481,12 +481,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setExtendsValue(String extendsValue) {
             this.extendsValue = extendsValue;
         }
-
-        /**
-         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
-         */
-        @JsonProperty("attach")
-        private String attach;
 
         public String getAttach() {
             return attach;
@@ -496,12 +490,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.attach = attach;
         }
 
-        /**
-         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
-         */
-        @JsonProperty("channel_no")
-        private String channelNo;
-
         public String getChannelNo() {
             return channelNo;
         }
@@ -510,12 +498,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.channelNo = channelNo;
         }
 
-        /**
-         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
-         */
-        @JsonProperty("med_ins_test_env")
-        private Boolean medInsTestEnv;
-
         public Boolean getMedInsTestEnv() {
             return medInsTestEnv;
         }
@@ -523,12 +505,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsTestEnv(Boolean medInsTestEnv) {
             this.medInsTestEnv = medInsTestEnv;
         }
-
-        /**
-         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
-         */
-        @JsonProperty("med_ins_fail_reason")
-        private String medInsFailReason;
 
         public String getMedInsFailReason() {
             return medInsFailReason;
@@ -545,6 +521,11 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_add_fee")
             private Long cashAddFee;
+            /**
+             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
+             */
+            @JsonProperty("cash_add_type")
+            private String cashAddType;
 
             public Long getCashAddFee() {
                 return cashAddFee;
@@ -553,12 +534,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashAddFee(Long cashAddFee) {
                 this.cashAddFee = cashAddFee;
             }
-
-            /**
-             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
-             */
-            @JsonProperty("cash_add_type")
-            private String cashAddType;
 
             public String getCashAddType() {
                 return cashAddType;
@@ -576,6 +551,12 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_reduce_fee")
             private Long cashReduceFee;
+            /**
+             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠
+             * DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
+             */
+            @JsonProperty("cash_reduce_type")
+            private String cashReduceType;
 
             public Long getCashReduceFee() {
                 return cashReduceFee;
@@ -584,12 +565,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashReduceFee(Long cashReduceFee) {
                 this.cashReduceFee = cashReduceFee;
             }
-
-            /**
-             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠 DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
-             */
-            @JsonProperty("cash_reduce_type")
-            private String cashReduceType;
 
             public String getCashReduceType() {
                 return cashReduceType;
@@ -608,6 +583,191 @@ public interface WeChatPayMedicalInsuranceService {
          */
         @JsonProperty("mix_trade_no")
         private String mixTradeNo;
+        /**
+         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS:
+         * 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
+         */
+        @JsonProperty("mix_pay_status")
+        private String mixPayStatus;
+        /**
+         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付
+         * SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
+         */
+        @JsonProperty("self_pay_status")
+        private String selfPayStatus;
+        /**
+         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付
+         * MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
+         */
+        @JsonProperty("med_ins_pay_status")
+        private String medInsPayStatus;
+        /**
+         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
+         */
+        @JsonProperty("paid_time")
+        private String paidTime;
+        /**
+         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
+         */
+        @JsonProperty("passthrough_response_content")
+        private String passthroughResponseContent;
+        /**
+         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY:
+         * 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
+         */
+        @JsonProperty("mix_pay_type")
+        private String mixPayType;
+        /**
+         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸）
+         * IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
+         */
+        @JsonProperty("order_type")
+        private String orderType;
+        /**
+         * 【医疗机构的公众号ID】 医疗机构的公众号ID
+         */
+        @JsonProperty("appid")
+        private String appid;
+        /**
+         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
+         */
+        @JsonProperty("openid")
+        private String openid;
+        /**
+         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
+         */
+        @JsonProperty("pay_for_relatives")
+        private Boolean payForRelatives;
+        /**
+         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。
+         * 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
+         */
+        @JsonProperty("out_trade_no")
+        private String outTradeNo;
+        /**
+         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。
+         * 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
+         */
+        @JsonProperty("serial_no")
+        private String serialNo;
+        /**
+         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_order_id")
+        private String payOrderId;
+        /**
+         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_auth_no")
+        private String payAuthNo;
+        /**
+         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("geo_location")
+        private String geoLocation;
+        /**
+         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
+         */
+        @JsonProperty("city_id")
+        private String cityId;
+        /**
+         * 【医疗机构名称】 医疗机构名称
+         */
+        @JsonProperty("med_inst_name")
+        private String medInstName;
+        /**
+         * 【医疗机构编码】 医保局提供的医疗机构编码
+         */
+        @JsonProperty("med_inst_no")
+        private String medInstNo;
+        /**
+         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_order_create_time")
+        private String medInsOrderCreateTime;
+        /**
+         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+
+         * 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
+         */
+        @JsonProperty("total_fee")
+        private Long totalFee;
+        /**
+         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_gov_fee")
+        private Long medInsGovFee;
+        /**
+         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_self_fee")
+        private Long medInsSelfFee;
+        /**
+         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_other_fee")
+        private Long medInsOtherFee;
+        /**
+         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_cash_fee")
+        private Long medInsCashFee;
+        /**
+         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）=
+         * 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
+         */
+        @JsonProperty("wechat_pay_cash_fee")
+        private Long wechatPayCashFee;
+        /**
+         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
+         */
+        @JsonProperty("cash_add_detail")
+        private List<CashAddDetail> cashAddDetail;
+        /**
+         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
+         */
+        @JsonProperty("cash_reduce_detail")
+        private List<CashReduceDetail> cashReduceDetail;
+        /**
+         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
+         */
+        @JsonProperty("callback_url")
+        private String callbackUrl;
+        /**
+         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
+         */
+        @JsonProperty("prepay_id")
+        private String prepayId;
+        /**
+         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
+         */
+        @JsonProperty("passthrough_request_content")
+        private String passthroughRequestContent;
+        /**
+         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
+         */
+        @JsonProperty("extends")
+        private String extendsValue;
+        /**
+         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
+         */
+        @JsonProperty("attach")
+        private String attach;
+        /**
+         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
+         */
+        @JsonProperty("channel_no")
+        private String channelNo;
+        /**
+         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。
+         * 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
+         */
+        @JsonProperty("med_ins_test_env")
+        private Boolean medInsTestEnv;
+        /**
+         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
+         */
+        @JsonProperty("med_ins_fail_reason")
+        private String medInsFailReason;
 
         public String getMixTradeNo() {
             return mixTradeNo;
@@ -617,12 +777,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixTradeNo = mixTradeNo;
         }
 
-        /**
-         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS: 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
-         */
-        @JsonProperty("mix_pay_status")
-        private String mixPayStatus;
-
         public String getMixPayStatus() {
             return mixPayStatus;
         }
@@ -630,12 +784,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMixPayStatus(String mixPayStatus) {
             this.mixPayStatus = mixPayStatus;
         }
-
-        /**
-         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付 SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
-         */
-        @JsonProperty("self_pay_status")
-        private String selfPayStatus;
 
         public String getSelfPayStatus() {
             return selfPayStatus;
@@ -645,12 +793,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.selfPayStatus = selfPayStatus;
         }
 
-        /**
-         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付 MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
-         */
-        @JsonProperty("med_ins_pay_status")
-        private String medInsPayStatus;
-
         public String getMedInsPayStatus() {
             return medInsPayStatus;
         }
@@ -658,12 +800,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsPayStatus(String medInsPayStatus) {
             this.medInsPayStatus = medInsPayStatus;
         }
-
-        /**
-         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
-         */
-        @JsonProperty("paid_time")
-        private String paidTime;
 
         public String getPaidTime() {
             return paidTime;
@@ -673,12 +809,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.paidTime = paidTime;
         }
 
-        /**
-         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
-         */
-        @JsonProperty("passthrough_response_content")
-        private String passthroughResponseContent;
-
         public String getPassthroughResponseContent() {
             return passthroughResponseContent;
         }
@@ -686,12 +816,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPassthroughResponseContent(String passthroughResponseContent) {
             this.passthroughResponseContent = passthroughResponseContent;
         }
-
-        /**
-         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY: 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
-         */
-        @JsonProperty("mix_pay_type")
-        private String mixPayType;
 
         public String getMixPayType() {
             return mixPayType;
@@ -701,12 +825,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixPayType = mixPayType;
         }
 
-        /**
-         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸） IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
-         */
-        @JsonProperty("order_type")
-        private String orderType;
-
         public String getOrderType() {
             return orderType;
         }
@@ -714,12 +832,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOrderType(String orderType) {
             this.orderType = orderType;
         }
-
-        /**
-         * 【医疗机构的公众号ID】 医疗机构的公众号ID
-         */
-        @JsonProperty("appid")
-        private String appid;
 
         public String getAppid() {
             return appid;
@@ -729,12 +841,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.appid = appid;
         }
 
-        /**
-         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
-         */
-        @JsonProperty("openid")
-        private String openid;
-
         public String getOpenid() {
             return openid;
         }
@@ -742,12 +848,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOpenid(String openid) {
             this.openid = openid;
         }
-
-        /**
-         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
-         */
-        @JsonProperty("pay_for_relatives")
-        private Boolean payForRelatives;
 
         public Boolean getPayForRelatives() {
             return payForRelatives;
@@ -757,12 +857,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payForRelatives = payForRelatives;
         }
 
-        /**
-         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
-         */
-        @JsonProperty("out_trade_no")
-        private String outTradeNo;
-
         public String getOutTradeNo() {
             return outTradeNo;
         }
@@ -770,12 +864,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOutTradeNo(String outTradeNo) {
             this.outTradeNo = outTradeNo;
         }
-
-        /**
-         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
-         */
-        @JsonProperty("serial_no")
-        private String serialNo;
 
         public String getSerialNo() {
             return serialNo;
@@ -785,12 +873,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.serialNo = serialNo;
         }
 
-        /**
-         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_order_id")
-        private String payOrderId;
-
         public String getPayOrderId() {
             return payOrderId;
         }
@@ -798,12 +880,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPayOrderId(String payOrderId) {
             this.payOrderId = payOrderId;
         }
-
-        /**
-         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_auth_no")
-        private String payAuthNo;
 
         public String getPayAuthNo() {
             return payAuthNo;
@@ -813,12 +889,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payAuthNo = payAuthNo;
         }
 
-        /**
-         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("geo_location")
-        private String geoLocation;
-
         public String getGeoLocation() {
             return geoLocation;
         }
@@ -826,12 +896,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setGeoLocation(String geoLocation) {
             this.geoLocation = geoLocation;
         }
-
-        /**
-         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
-         */
-        @JsonProperty("city_id")
-        private String cityId;
 
         public String getCityId() {
             return cityId;
@@ -841,12 +905,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cityId = cityId;
         }
 
-        /**
-         * 【医疗机构名称】 医疗机构名称
-         */
-        @JsonProperty("med_inst_name")
-        private String medInstName;
-
         public String getMedInstName() {
             return medInstName;
         }
@@ -854,12 +912,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInstName(String medInstName) {
             this.medInstName = medInstName;
         }
-
-        /**
-         * 【医疗机构编码】 医保局提供的医疗机构编码
-         */
-        @JsonProperty("med_inst_no")
-        private String medInstNo;
 
         public String getMedInstNo() {
             return medInstNo;
@@ -869,12 +921,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInstNo = medInstNo;
         }
 
-        /**
-         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_order_create_time")
-        private String medInsOrderCreateTime;
-
         public String getMedInsOrderCreateTime() {
             return medInsOrderCreateTime;
         }
@@ -882,12 +928,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOrderCreateTime(String medInsOrderCreateTime) {
             this.medInsOrderCreateTime = medInsOrderCreateTime;
         }
-
-        /**
-         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+ 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
-         */
-        @JsonProperty("total_fee")
-        private Long totalFee;
 
         public Long getTotalFee() {
             return totalFee;
@@ -897,12 +937,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.totalFee = totalFee;
         }
 
-        /**
-         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_gov_fee")
-        private Long medInsGovFee;
-
         public Long getMedInsGovFee() {
             return medInsGovFee;
         }
@@ -910,12 +944,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsGovFee(Long medInsGovFee) {
             this.medInsGovFee = medInsGovFee;
         }
-
-        /**
-         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_self_fee")
-        private Long medInsSelfFee;
 
         public Long getMedInsSelfFee() {
             return medInsSelfFee;
@@ -925,12 +953,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsSelfFee = medInsSelfFee;
         }
 
-        /**
-         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_other_fee")
-        private Long medInsOtherFee;
-
         public Long getMedInsOtherFee() {
             return medInsOtherFee;
         }
@@ -938,12 +960,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOtherFee(Long medInsOtherFee) {
             this.medInsOtherFee = medInsOtherFee;
         }
-
-        /**
-         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_cash_fee")
-        private Long medInsCashFee;
 
         public Long getMedInsCashFee() {
             return medInsCashFee;
@@ -953,12 +969,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsCashFee = medInsCashFee;
         }
 
-        /**
-         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）= 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
-         */
-        @JsonProperty("wechat_pay_cash_fee")
-        private Long wechatPayCashFee;
-
         public Long getWechatPayCashFee() {
             return wechatPayCashFee;
         }
@@ -966,12 +976,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setWechatPayCashFee(Long wechatPayCashFee) {
             this.wechatPayCashFee = wechatPayCashFee;
         }
-
-        /**
-         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
-         */
-        @JsonProperty("cash_add_detail")
-        private List<CashAddDetail> cashAddDetail;
 
         public List<CashAddDetail> getCashAddDetail() {
             return cashAddDetail;
@@ -981,12 +985,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cashAddDetail = cashAddDetail;
         }
 
-        /**
-         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
-         */
-        @JsonProperty("cash_reduce_detail")
-        private List<CashReduceDetail> cashReduceDetail;
-
         public List<CashReduceDetail> getCashReduceDetail() {
             return cashReduceDetail;
         }
@@ -994,12 +992,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setCashReduceDetail(List<CashReduceDetail> cashReduceDetail) {
             this.cashReduceDetail = cashReduceDetail;
         }
-
-        /**
-         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
-         */
-        @JsonProperty("callback_url")
-        private String callbackUrl;
 
         public String getCallbackUrl() {
             return callbackUrl;
@@ -1009,12 +1001,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.callbackUrl = callbackUrl;
         }
 
-        /**
-         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
-         */
-        @JsonProperty("prepay_id")
-        private String prepayId;
-
         public String getPrepayId() {
             return prepayId;
         }
@@ -1022,12 +1008,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPrepayId(String prepayId) {
             this.prepayId = prepayId;
         }
-
-        /**
-         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
-         */
-        @JsonProperty("passthrough_request_content")
-        private String passthroughRequestContent;
 
         public String getPassthroughRequestContent() {
             return passthroughRequestContent;
@@ -1037,12 +1017,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.passthroughRequestContent = passthroughRequestContent;
         }
 
-        /**
-         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
-         */
-        @JsonProperty("extends")
-        private String extendsValue;
-
         public String getExtendsValue() {
             return extendsValue;
         }
@@ -1050,12 +1024,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setExtendsValue(String extendsValue) {
             this.extendsValue = extendsValue;
         }
-
-        /**
-         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
-         */
-        @JsonProperty("attach")
-        private String attach;
 
         public String getAttach() {
             return attach;
@@ -1065,12 +1033,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.attach = attach;
         }
 
-        /**
-         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
-         */
-        @JsonProperty("channel_no")
-        private String channelNo;
-
         public String getChannelNo() {
             return channelNo;
         }
@@ -1079,12 +1041,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.channelNo = channelNo;
         }
 
-        /**
-         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
-         */
-        @JsonProperty("med_ins_test_env")
-        private Boolean medInsTestEnv;
-
         public Boolean getMedInsTestEnv() {
             return medInsTestEnv;
         }
@@ -1092,12 +1048,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsTestEnv(Boolean medInsTestEnv) {
             this.medInsTestEnv = medInsTestEnv;
         }
-
-        /**
-         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
-         */
-        @JsonProperty("med_ins_fail_reason")
-        private String medInsFailReason;
 
         public String getMedInsFailReason() {
             return medInsFailReason;
@@ -1114,6 +1064,11 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_add_fee")
             private Long cashAddFee;
+            /**
+             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
+             */
+            @JsonProperty("cash_add_type")
+            private String cashAddType;
 
             public Long getCashAddFee() {
                 return cashAddFee;
@@ -1122,12 +1077,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashAddFee(Long cashAddFee) {
                 this.cashAddFee = cashAddFee;
             }
-
-            /**
-             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
-             */
-            @JsonProperty("cash_add_type")
-            private String cashAddType;
 
             public String getCashAddType() {
                 return cashAddType;
@@ -1145,6 +1094,12 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_reduce_fee")
             private Long cashReduceFee;
+            /**
+             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠
+             * DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
+             */
+            @JsonProperty("cash_reduce_type")
+            private String cashReduceType;
 
             public Long getCashReduceFee() {
                 return cashReduceFee;
@@ -1153,12 +1108,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashReduceFee(Long cashReduceFee) {
                 this.cashReduceFee = cashReduceFee;
             }
-
-            /**
-             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠 DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
-             */
-            @JsonProperty("cash_reduce_type")
-            private String cashReduceType;
 
             public String getCashReduceType() {
                 return cashReduceType;
@@ -1173,10 +1122,167 @@ public interface WeChatPayMedicalInsuranceService {
 
     class CreateMedicalOrderReq {
         /**
-         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY: 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
+         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY:
+         * 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
          */
         @JsonProperty("mix_pay_type")
         private String mixPayType;
+        /**
+         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸）
+         * IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
+         */
+        @JsonProperty("order_type")
+        private String orderType;
+        /**
+         * 【医疗机构的公众号ID】 医疗机构的公众号ID
+         */
+        @JsonProperty("appid")
+        private String appid;
+        /**
+         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识。获取方式详见 参数说明。
+         */
+        @JsonProperty("openid")
+        private String openid;
+        /**
+         * 【支付人身份信息】 支付人身份信息
+         */
+        @JsonProperty("payer")
+        private Payer payer;
+        /**
+         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
+         */
+        @JsonProperty("pay_for_relatives")
+        private Boolean payForRelatives;
+        /**
+         * 【亲属身份信息】 pay_for_relatives为true时，该字段必填。
+         */
+        @JsonProperty("relative")
+        private Relative relative;
+        /**
+         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。
+         * 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
+         */
+        @JsonProperty("out_trade_no")
+        private String outTradeNo;
+        /**
+         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。
+         * 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
+         */
+        @JsonProperty("serial_no")
+        private String serialNo;
+        /**
+         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_order_id")
+        private String payOrderId;
+        /**
+         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_auth_no")
+        private String payAuthNo;
+        /**
+         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("geo_location")
+        private String geoLocation;
+        /**
+         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
+         */
+        @JsonProperty("city_id")
+        private String cityId;
+        /**
+         * 【医疗机构名称】 医疗机构名称
+         */
+        @JsonProperty("med_inst_name")
+        private String medInstName;
+        /**
+         * 【医疗机构编码】 医保局提供的医疗机构编码
+         */
+        @JsonProperty("med_inst_no")
+        private String medInstNo;
+        /**
+         * 【医保下单时间】 医院向医保中台下单的时间，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_order_create_time")
+        private String medInsOrderCreateTime;
+        /**
+         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee） + 医保个账支付金额（med_ins_self_fee） +
+         * 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_ca…
+         */
+        @JsonProperty("total_fee")
+        private Long totalFee;
+        /**
+         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_gov_fee")
+        private Long medInsGovFee;
+        /**
+         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_self_fee")
+        private Long medInsSelfFee;
+        /**
+         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_other_fee")
+        private Long medInsOtherFee;
+        /**
+         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_cash_fee")
+        private Long medInsCashFee;
+        /**
+         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）=
+         * 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
+         */
+        @JsonProperty("wechat_pay_cash_fee")
+        private Long wechatPayCashFee;
+        /**
+         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
+         */
+        @JsonProperty("cash_add_detail")
+        private List<CashAddDetail> cashAddDetail;
+        /**
+         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
+         */
+        @JsonProperty("cash_reduce_detail")
+        private List<CashReduceDetail> cashReduceDetail;
+        /**
+         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
+         */
+        @JsonProperty("callback_url")
+        private String callbackUrl;
+        /**
+         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。
+         */
+        @JsonProperty("prepay_id")
+        private String prepayId;
+        /**
+         * 【医疗机构透传给医保的数据】 沿用地方医保局定义。
+         */
+        @JsonProperty("passthrough_request_content")
+        private String passthroughRequestContent;
+        /**
+         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
+         */
+        @JsonProperty("extends")
+        private String extendsValue;
+        /**
+         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
+         */
+        @JsonProperty("attach")
+        private String attach;
+        /**
+         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
+         */
+        @JsonProperty("channel_no")
+        private String channelNo;
+        /**
+         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。
+         * 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
+         */
+        @JsonProperty("med_ins_test_env")
+        private Boolean medInsTestEnv;
 
         public String getMixPayType() {
             return mixPayType;
@@ -1186,12 +1292,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixPayType = mixPayType;
         }
 
-        /**
-         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸） IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
-         */
-        @JsonProperty("order_type")
-        private String orderType;
-
         public String getOrderType() {
             return orderType;
         }
@@ -1199,12 +1299,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOrderType(String orderType) {
             this.orderType = orderType;
         }
-
-        /**
-         * 【医疗机构的公众号ID】 医疗机构的公众号ID
-         */
-        @JsonProperty("appid")
-        private String appid;
 
         public String getAppid() {
             return appid;
@@ -1214,12 +1308,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.appid = appid;
         }
 
-        /**
-         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识。获取方式详见 参数说明。
-         */
-        @JsonProperty("openid")
-        private String openid;
-
         public String getOpenid() {
             return openid;
         }
@@ -1227,12 +1315,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOpenid(String openid) {
             this.openid = openid;
         }
-
-        /**
-         * 【支付人身份信息】 支付人身份信息
-         */
-        @JsonProperty("payer")
-        private Payer payer;
 
         public Payer getPayer() {
             return payer;
@@ -1242,12 +1324,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payer = payer;
         }
 
-        /**
-         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
-         */
-        @JsonProperty("pay_for_relatives")
-        private Boolean payForRelatives;
-
         public Boolean getPayForRelatives() {
             return payForRelatives;
         }
@@ -1255,12 +1331,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPayForRelatives(Boolean payForRelatives) {
             this.payForRelatives = payForRelatives;
         }
-
-        /**
-         * 【亲属身份信息】 pay_for_relatives为true时，该字段必填。
-         */
-        @JsonProperty("relative")
-        private Relative relative;
 
         public Relative getRelative() {
             return relative;
@@ -1270,12 +1340,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.relative = relative;
         }
 
-        /**
-         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
-         */
-        @JsonProperty("out_trade_no")
-        private String outTradeNo;
-
         public String getOutTradeNo() {
             return outTradeNo;
         }
@@ -1283,12 +1347,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOutTradeNo(String outTradeNo) {
             this.outTradeNo = outTradeNo;
         }
-
-        /**
-         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
-         */
-        @JsonProperty("serial_no")
-        private String serialNo;
 
         public String getSerialNo() {
             return serialNo;
@@ -1298,12 +1356,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.serialNo = serialNo;
         }
 
-        /**
-         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_order_id")
-        private String payOrderId;
-
         public String getPayOrderId() {
             return payOrderId;
         }
@@ -1311,12 +1363,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPayOrderId(String payOrderId) {
             this.payOrderId = payOrderId;
         }
-
-        /**
-         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_auth_no")
-        private String payAuthNo;
 
         public String getPayAuthNo() {
             return payAuthNo;
@@ -1326,12 +1372,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payAuthNo = payAuthNo;
         }
 
-        /**
-         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("geo_location")
-        private String geoLocation;
-
         public String getGeoLocation() {
             return geoLocation;
         }
@@ -1339,12 +1379,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setGeoLocation(String geoLocation) {
             this.geoLocation = geoLocation;
         }
-
-        /**
-         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
-         */
-        @JsonProperty("city_id")
-        private String cityId;
 
         public String getCityId() {
             return cityId;
@@ -1354,12 +1388,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cityId = cityId;
         }
 
-        /**
-         * 【医疗机构名称】 医疗机构名称
-         */
-        @JsonProperty("med_inst_name")
-        private String medInstName;
-
         public String getMedInstName() {
             return medInstName;
         }
@@ -1367,12 +1395,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInstName(String medInstName) {
             this.medInstName = medInstName;
         }
-
-        /**
-         * 【医疗机构编码】 医保局提供的医疗机构编码
-         */
-        @JsonProperty("med_inst_no")
-        private String medInstNo;
 
         public String getMedInstNo() {
             return medInstNo;
@@ -1382,12 +1404,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInstNo = medInstNo;
         }
 
-        /**
-         * 【医保下单时间】 医院向医保中台下单的时间，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_order_create_time")
-        private String medInsOrderCreateTime;
-
         public String getMedInsOrderCreateTime() {
             return medInsOrderCreateTime;
         }
@@ -1395,12 +1411,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOrderCreateTime(String medInsOrderCreateTime) {
             this.medInsOrderCreateTime = medInsOrderCreateTime;
         }
-
-        /**
-         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee） + 医保个账支付金额（med_ins_self_fee） + 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_ca…
-         */
-        @JsonProperty("total_fee")
-        private Long totalFee;
 
         public Long getTotalFee() {
             return totalFee;
@@ -1410,12 +1420,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.totalFee = totalFee;
         }
 
-        /**
-         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_gov_fee")
-        private Long medInsGovFee;
-
         public Long getMedInsGovFee() {
             return medInsGovFee;
         }
@@ -1423,12 +1427,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsGovFee(Long medInsGovFee) {
             this.medInsGovFee = medInsGovFee;
         }
-
-        /**
-         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_self_fee")
-        private Long medInsSelfFee;
 
         public Long getMedInsSelfFee() {
             return medInsSelfFee;
@@ -1438,12 +1436,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsSelfFee = medInsSelfFee;
         }
 
-        /**
-         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_other_fee")
-        private Long medInsOtherFee;
-
         public Long getMedInsOtherFee() {
             return medInsOtherFee;
         }
@@ -1451,12 +1443,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOtherFee(Long medInsOtherFee) {
             this.medInsOtherFee = medInsOtherFee;
         }
-
-        /**
-         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_cash_fee")
-        private Long medInsCashFee;
 
         public Long getMedInsCashFee() {
             return medInsCashFee;
@@ -1466,12 +1452,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsCashFee = medInsCashFee;
         }
 
-        /**
-         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）= 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
-         */
-        @JsonProperty("wechat_pay_cash_fee")
-        private Long wechatPayCashFee;
-
         public Long getWechatPayCashFee() {
             return wechatPayCashFee;
         }
@@ -1479,12 +1459,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setWechatPayCashFee(Long wechatPayCashFee) {
             this.wechatPayCashFee = wechatPayCashFee;
         }
-
-        /**
-         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
-         */
-        @JsonProperty("cash_add_detail")
-        private List<CashAddDetail> cashAddDetail;
 
         public List<CashAddDetail> getCashAddDetail() {
             return cashAddDetail;
@@ -1494,12 +1468,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cashAddDetail = cashAddDetail;
         }
 
-        /**
-         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
-         */
-        @JsonProperty("cash_reduce_detail")
-        private List<CashReduceDetail> cashReduceDetail;
-
         public List<CashReduceDetail> getCashReduceDetail() {
             return cashReduceDetail;
         }
@@ -1507,12 +1475,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setCashReduceDetail(List<CashReduceDetail> cashReduceDetail) {
             this.cashReduceDetail = cashReduceDetail;
         }
-
-        /**
-         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
-         */
-        @JsonProperty("callback_url")
-        private String callbackUrl;
 
         public String getCallbackUrl() {
             return callbackUrl;
@@ -1522,12 +1484,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.callbackUrl = callbackUrl;
         }
 
-        /**
-         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。
-         */
-        @JsonProperty("prepay_id")
-        private String prepayId;
-
         public String getPrepayId() {
             return prepayId;
         }
@@ -1535,12 +1491,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPrepayId(String prepayId) {
             this.prepayId = prepayId;
         }
-
-        /**
-         * 【医疗机构透传给医保的数据】 沿用地方医保局定义。
-         */
-        @JsonProperty("passthrough_request_content")
-        private String passthroughRequestContent;
 
         public String getPassthroughRequestContent() {
             return passthroughRequestContent;
@@ -1550,12 +1500,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.passthroughRequestContent = passthroughRequestContent;
         }
 
-        /**
-         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
-         */
-        @JsonProperty("extends")
-        private String extendsValue;
-
         public String getExtendsValue() {
             return extendsValue;
         }
@@ -1563,12 +1507,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setExtendsValue(String extendsValue) {
             this.extendsValue = extendsValue;
         }
-
-        /**
-         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
-         */
-        @JsonProperty("attach")
-        private String attach;
 
         public String getAttach() {
             return attach;
@@ -1578,12 +1516,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.attach = attach;
         }
 
-        /**
-         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
-         */
-        @JsonProperty("channel_no")
-        private String channelNo;
-
         public String getChannelNo() {
             return channelNo;
         }
@@ -1591,12 +1523,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setChannelNo(String channelNo) {
             this.channelNo = channelNo;
         }
-
-        /**
-         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
-         */
-        @JsonProperty("med_ins_test_env")
-        private Boolean medInsTestEnv;
 
         public Boolean getMedInsTestEnv() {
             return medInsTestEnv;
@@ -1613,6 +1539,18 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("name")
             private String name;
+            /**
+             * 【个人身份ID摘要】 证件号码MD5摘要，摘要为数字和小写字母组合，并使用微信支付公钥加密。证件号码中如有字母，需要转成大写后再计算MD5；居民身份证为15位时需先转换为18位。 例如居民身份证：
+             * 44030019000101123x 按照规则计算后为 09eb26e839ff3a2e3980352ae45ef09e…
+             */
+            @JsonProperty("id_digest")
+            private String idDigest;
+            /**
+             * 【证件类型】 证件类型。支持居民身份证、澳门居民往来内地通行证、台湾居民来往大陆通行证、香港居民往来内地通行证、外国人永久居留证、外国人护照、户口本、港澳居民居住证、台湾居民居住证。 可选取值
+             * UNKNOWN_USER_CARD_TYPE: 未知证件类型 ID_CARD: 居民身份证 MAINLAND_TRAVEL_P…
+             */
+            @JsonProperty("card_type")
+            private String cardType;
 
             public String getName() {
                 return name;
@@ -1622,12 +1560,6 @@ public interface WeChatPayMedicalInsuranceService {
                 this.name = name;
             }
 
-            /**
-             * 【个人身份ID摘要】 证件号码MD5摘要，摘要为数字和小写字母组合，并使用微信支付公钥加密。证件号码中如有字母，需要转成大写后再计算MD5；居民身份证为15位时需先转换为18位。 例如居民身份证： 44030019000101123x 按照规则计算后为 09eb26e839ff3a2e3980352ae45ef09e…
-             */
-            @JsonProperty("id_digest")
-            private String idDigest;
-
             public String getIdDigest() {
                 return idDigest;
             }
@@ -1635,12 +1567,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setIdDigest(String idDigest) {
                 this.idDigest = idDigest;
             }
-
-            /**
-             * 【证件类型】 证件类型。支持居民身份证、澳门居民往来内地通行证、台湾居民来往大陆通行证、香港居民往来内地通行证、外国人永久居留证、外国人护照、户口本、港澳居民居住证、台湾居民居住证。 可选取值 UNKNOWN_USER_CARD_TYPE: 未知证件类型 ID_CARD: 居民身份证 MAINLAND_TRAVEL_P…
-             */
-            @JsonProperty("card_type")
-            private String cardType;
 
             public String getCardType() {
                 return cardType;
@@ -1658,6 +1584,18 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("name")
             private String name;
+            /**
+             * 【个人身份ID摘要】 证件号码MD5摘要，摘要为数字和小写字母组合，并使用微信支付公钥加密。证件号码中如有字母，需要转成大写后再计算MD5；居民身份证为15位时需先转换为18位。 例如居民身份证：
+             * 44030019000101123x 按照规则计算后为 09eb26e839ff3a2e3980352ae45ef09e…
+             */
+            @JsonProperty("id_digest")
+            private String idDigest;
+            /**
+             * 【证件类型】 证件类型。支持居民身份证、澳门居民往来内地通行证、台湾居民来往大陆通行证、香港居民往来内地通行证、外国人永久居留证、外国人护照、户口本、港澳居民居住证、台湾居民居住证。 可选取值
+             * UNKNOWN_USER_CARD_TYPE: 未知证件类型 ID_CARD: 居民身份证 MAINLAND_TRAVEL_P…
+             */
+            @JsonProperty("card_type")
+            private String cardType;
 
             public String getName() {
                 return name;
@@ -1667,12 +1605,6 @@ public interface WeChatPayMedicalInsuranceService {
                 this.name = name;
             }
 
-            /**
-             * 【个人身份ID摘要】 证件号码MD5摘要，摘要为数字和小写字母组合，并使用微信支付公钥加密。证件号码中如有字母，需要转成大写后再计算MD5；居民身份证为15位时需先转换为18位。 例如居民身份证： 44030019000101123x 按照规则计算后为 09eb26e839ff3a2e3980352ae45ef09e…
-             */
-            @JsonProperty("id_digest")
-            private String idDigest;
-
             public String getIdDigest() {
                 return idDigest;
             }
@@ -1680,12 +1612,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setIdDigest(String idDigest) {
                 this.idDigest = idDigest;
             }
-
-            /**
-             * 【证件类型】 证件类型。支持居民身份证、澳门居民往来内地通行证、台湾居民来往大陆通行证、香港居民往来内地通行证、外国人永久居留证、外国人护照、户口本、港澳居民居住证、台湾居民居住证。 可选取值 UNKNOWN_USER_CARD_TYPE: 未知证件类型 ID_CARD: 居民身份证 MAINLAND_TRAVEL_P…
-             */
-            @JsonProperty("card_type")
-            private String cardType;
 
             public String getCardType() {
                 return cardType;
@@ -1703,6 +1629,11 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_add_fee")
             private Long cashAddFee;
+            /**
+             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
+             */
+            @JsonProperty("cash_add_type")
+            private String cashAddType;
 
             public Long getCashAddFee() {
                 return cashAddFee;
@@ -1711,12 +1642,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashAddFee(Long cashAddFee) {
                 this.cashAddFee = cashAddFee;
             }
-
-            /**
-             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
-             */
-            @JsonProperty("cash_add_type")
-            private String cashAddType;
 
             public String getCashAddType() {
                 return cashAddType;
@@ -1734,6 +1659,12 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_reduce_fee")
             private Long cashReduceFee;
+            /**
+             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠
+             * DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
+             */
+            @JsonProperty("cash_reduce_type")
+            private String cashReduceType;
 
             public Long getCashReduceFee() {
                 return cashReduceFee;
@@ -1742,12 +1673,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashReduceFee(Long cashReduceFee) {
                 this.cashReduceFee = cashReduceFee;
             }
-
-            /**
-             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠 DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
-             */
-            @JsonProperty("cash_reduce_type")
-            private String cashReduceType;
 
             public String getCashReduceType() {
                 return cashReduceType;
@@ -1766,6 +1691,191 @@ public interface WeChatPayMedicalInsuranceService {
          */
         @JsonProperty("mix_trade_no")
         private String mixTradeNo;
+        /**
+         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS:
+         * 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
+         */
+        @JsonProperty("mix_pay_status")
+        private String mixPayStatus;
+        /**
+         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付
+         * SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
+         */
+        @JsonProperty("self_pay_status")
+        private String selfPayStatus;
+        /**
+         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付
+         * MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
+         */
+        @JsonProperty("med_ins_pay_status")
+        private String medInsPayStatus;
+        /**
+         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
+         */
+        @JsonProperty("paid_time")
+        private String paidTime;
+        /**
+         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
+         */
+        @JsonProperty("passthrough_response_content")
+        private String passthroughResponseContent;
+        /**
+         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY:
+         * 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
+         */
+        @JsonProperty("mix_pay_type")
+        private String mixPayType;
+        /**
+         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸）
+         * IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
+         */
+        @JsonProperty("order_type")
+        private String orderType;
+        /**
+         * 【医疗机构的公众号ID】 医疗机构的公众号ID
+         */
+        @JsonProperty("appid")
+        private String appid;
+        /**
+         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
+         */
+        @JsonProperty("openid")
+        private String openid;
+        /**
+         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
+         */
+        @JsonProperty("pay_for_relatives")
+        private Boolean payForRelatives;
+        /**
+         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。
+         * 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
+         */
+        @JsonProperty("out_trade_no")
+        private String outTradeNo;
+        /**
+         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。
+         * 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
+         */
+        @JsonProperty("serial_no")
+        private String serialNo;
+        /**
+         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_order_id")
+        private String payOrderId;
+        /**
+         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("pay_auth_no")
+        private String payAuthNo;
+        /**
+         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("geo_location")
+        private String geoLocation;
+        /**
+         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
+         */
+        @JsonProperty("city_id")
+        private String cityId;
+        /**
+         * 【医疗机构名称】 医疗机构名称
+         */
+        @JsonProperty("med_inst_name")
+        private String medInstName;
+        /**
+         * 【医疗机构编码】 医保局提供的医疗机构编码
+         */
+        @JsonProperty("med_inst_no")
+        private String medInstNo;
+        /**
+         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_order_create_time")
+        private String medInsOrderCreateTime;
+        /**
+         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+
+         * 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
+         */
+        @JsonProperty("total_fee")
+        private Long totalFee;
+        /**
+         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_gov_fee")
+        private Long medInsGovFee;
+        /**
+         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_self_fee")
+        private Long medInsSelfFee;
+        /**
+         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_other_fee")
+        private Long medInsOtherFee;
+        /**
+         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
+         */
+        @JsonProperty("med_ins_cash_fee")
+        private Long medInsCashFee;
+        /**
+         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）=
+         * 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
+         */
+        @JsonProperty("wechat_pay_cash_fee")
+        private Long wechatPayCashFee;
+        /**
+         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
+         */
+        @JsonProperty("cash_add_detail")
+        private List<CashAddDetail> cashAddDetail;
+        /**
+         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
+         */
+        @JsonProperty("cash_reduce_detail")
+        private List<CashReduceDetail> cashReduceDetail;
+        /**
+         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
+         */
+        @JsonProperty("callback_url")
+        private String callbackUrl;
+        /**
+         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
+         */
+        @JsonProperty("prepay_id")
+        private String prepayId;
+        /**
+         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
+         */
+        @JsonProperty("passthrough_request_content")
+        private String passthroughRequestContent;
+        /**
+         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
+         */
+        @JsonProperty("extends")
+        private String extendsValue;
+        /**
+         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
+         */
+        @JsonProperty("attach")
+        private String attach;
+        /**
+         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
+         */
+        @JsonProperty("channel_no")
+        private String channelNo;
+        /**
+         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。
+         * 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
+         */
+        @JsonProperty("med_ins_test_env")
+        private Boolean medInsTestEnv;
+        /**
+         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
+         */
+        @JsonProperty("med_ins_fail_reason")
+        private String medInsFailReason;
 
         public String getMixTradeNo() {
             return mixTradeNo;
@@ -1775,12 +1885,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixTradeNo = mixTradeNo;
         }
 
-        /**
-         * 【医保自费混合订单支付状态】 医保自费混合订单支付状态 可选取值 UNKNOWN_MIX_PAY_STATUS: 未知类型，需报错 MIX_PAY_CREATED: 等待支付 MIX_PAY_SUCCESS: 支付成功 MIX_PAY_REFUND: 自费和医保均已退款 MIX_PAY_FAIL: 支付失败
-         */
-        @JsonProperty("mix_pay_status")
-        private String mixPayStatus;
-
         public String getMixPayStatus() {
             return mixPayStatus;
         }
@@ -1788,12 +1892,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMixPayStatus(String mixPayStatus) {
             this.mixPayStatus = mixPayStatus;
         }
-
-        /**
-         * 【混合订单中自费部分的支付状态】 混合订单中自费部分的支付状态 可选取值 UNKNOWN_SELF_PAY_STATUS: 未知类型，需报错 SELF_PAY_CREATED: 等待支付 SELF_PAY_SUCCESS: 支付成功 SELF_PAY_REFUND: 已退款 SELF_PAY_FAIL: 支付失败 NO…
-         */
-        @JsonProperty("self_pay_status")
-        private String selfPayStatus;
 
         public String getSelfPayStatus() {
             return selfPayStatus;
@@ -1803,12 +1901,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.selfPayStatus = selfPayStatus;
         }
 
-        /**
-         * 【混合订单中医保部分的支付状态】 混合订单中医保部分的支付状态 可选取值 UNKNOWN_MED_INS_PAY_STATUS: 未知类型，需报错 MED_INS_PAY_CREATED: 等待支付 MED_INS_PAY_SUCCESS: 支付成功 MED_INS_PAY_REFUND: 已退款 MED_INS_PA…
-         */
-        @JsonProperty("med_ins_pay_status")
-        private String medInsPayStatus;
-
         public String getMedInsPayStatus() {
             return medInsPayStatus;
         }
@@ -1816,12 +1908,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsPayStatus(String medInsPayStatus) {
             this.medInsPayStatus = medInsPayStatus;
         }
-
-        /**
-         * 【订单支付时间】 遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE
-         */
-        @JsonProperty("paid_time")
-        private String paidTime;
 
         public String getPaidTime() {
             return paidTime;
@@ -1831,12 +1917,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.paidTime = paidTime;
         }
 
-        /**
-         * 【支付完成后医保局返回内容】 支付完成后医保局返回内容（透传给医疗机构）
-         */
-        @JsonProperty("passthrough_response_content")
-        private String passthroughResponseContent;
-
         public String getPassthroughResponseContent() {
             return passthroughResponseContent;
         }
@@ -1844,12 +1924,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPassthroughResponseContent(String passthroughResponseContent) {
             this.passthroughResponseContent = passthroughResponseContent;
         }
-
-        /**
-         * 【混合支付类型】 混合支付类型 可选取值 UNKNOWN_MIX_PAY_TYPE: 未知的混合支付类型，会被拦截。 CASH_ONLY: 只向微信支付下单，没有向医保局下单。包括没有向医保局上传费用明细、预结算。 - med_ins_gov_fee、 med_ins_self_fee、 med_ins_other_f…
-         */
-        @JsonProperty("mix_pay_type")
-        private String mixPayType;
 
         public String getMixPayType() {
             return mixPayType;
@@ -1859,12 +1933,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.mixPayType = mixPayType;
         }
 
-        /**
-         * 【订单类型】 订单类型 可选取值 UNKNOWN_ORDER_TYPE: 未知类型，会被拦截 REG_PAY: 挂号支付 DIAG_PAY: 诊间支付 COVID_EXAM_PAY: 新冠检测费用（核酸） IN_HOSP_PAY: 住院费支付 PHARMACY_PAY: 药店支付 INSURANCE_PAY: 保险费支…
-         */
-        @JsonProperty("order_type")
-        private String orderType;
-
         public String getOrderType() {
             return orderType;
         }
@@ -1872,12 +1940,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOrderType(String orderType) {
             this.orderType = orderType;
         }
-
-        /**
-         * 【医疗机构的公众号ID】 医疗机构的公众号ID
-         */
-        @JsonProperty("appid")
-        private String appid;
 
         public String getAppid() {
             return appid;
@@ -1887,12 +1949,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.appid = appid;
         }
 
-        /**
-         * 【用户在appid下的唯一标识】 用户在appid下的唯一标识
-         */
-        @JsonProperty("openid")
-        private String openid;
-
         public String getOpenid() {
             return openid;
         }
@@ -1900,12 +1956,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOpenid(String openid) {
             this.openid = openid;
         }
-
-        /**
-         * 【是否代亲属支付】 不传默认替本人支付 代亲属支付：true 本人支付：false
-         */
-        @JsonProperty("pay_for_relatives")
-        private Boolean payForRelatives;
 
         public Boolean getPayForRelatives() {
             return payForRelatives;
@@ -1915,12 +1965,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payForRelatives = payForRelatives;
         }
 
-        /**
-         * 【商户订单号】 纯自费支付和医保自费混合支付场景均涉及向微信支付下单，商户需要调两次接口： 商户向微信支付下单获取微信支付凭证，请求中会带上out_trade_no。 下单成功后，商户调用混合下单的接口（即该接口），请求中也会带上out_trade_no。 需要注意： 1和2请求中的out_trade_no应该一致，不…
-         */
-        @JsonProperty("out_trade_no")
-        private String outTradeNo;
-
         public String getOutTradeNo() {
             return outTradeNo;
         }
@@ -1928,12 +1972,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setOutTradeNo(String outTradeNo) {
             this.outTradeNo = outTradeNo;
         }
-
-        /**
-         * 【医疗机构订单号】 例如医院HIS系统订单号。传与【6201】费用明细上传中medOrgOrd字段一样的值，局端会校验，不一致将会支付失败。 多个out_trade_no可以对应同一个serial_no。比如用户第一次下单漏算了快递费，导致实际需要用户微信支付的金额（wechat_pay_cash_fee）填错了。此时…
-         */
-        @JsonProperty("serial_no")
-        private String serialNo;
 
         public String getSerialNo() {
             return serialNo;
@@ -1943,12 +1981,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.serialNo = serialNo;
         }
 
-        /**
-         * 【医保局返回的支付单ID】 含医保下单时，医保局返回的支付单ID。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_order_id")
-        private String payOrderId;
-
         public String getPayOrderId() {
             return payOrderId;
         }
@@ -1956,12 +1988,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPayOrderId(String payOrderId) {
             this.payOrderId = payOrderId;
         }
-
-        /**
-         * 【医保局返回的支付授权码】 含医保下单时，医保局返回的支付授权码。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("pay_auth_no")
-        private String payAuthNo;
 
         public String getPayAuthNo() {
             return payAuthNo;
@@ -1971,12 +1997,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.payAuthNo = payAuthNo;
         }
 
-        /**
-         * 【用户定位信息】 含医保下单时必填，用户定位信息，经纬度。格式：经度,纬度。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("geo_location")
-        private String geoLocation;
-
         public String getGeoLocation() {
             return geoLocation;
         }
@@ -1984,12 +2004,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setGeoLocation(String geoLocation) {
             this.geoLocation = geoLocation;
         }
-
-        /**
-         * 【城市ID】 一般为申请接入城市的编码，由腾讯侧对接时提供，部分地区与标准地区编码有差异。 详细城市ID可查看 微信医保移动支付接口文档，附录-统一下单接口城市ID。
-         */
-        @JsonProperty("city_id")
-        private String cityId;
 
         public String getCityId() {
             return cityId;
@@ -1999,12 +2013,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cityId = cityId;
         }
 
-        /**
-         * 【医疗机构名称】 医疗机构名称
-         */
-        @JsonProperty("med_inst_name")
-        private String medInstName;
-
         public String getMedInstName() {
             return medInstName;
         }
@@ -2012,12 +2020,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInstName(String medInstName) {
             this.medInstName = medInstName;
         }
-
-        /**
-         * 【医疗机构编码】 医保局提供的医疗机构编码
-         */
-        @JsonProperty("med_inst_no")
-        private String medInstNo;
 
         public String getMedInstNo() {
             return medInstNo;
@@ -2027,12 +2029,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInstNo = medInstNo;
         }
 
-        /**
-         * 【医保下单时间】 医保下单必填，遵循rfc3339标准格式，格式为yyyy-MM-DDTHH:mm:ss+TIMEZONE。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_order_create_time")
-        private String medInsOrderCreateTime;
-
         public String getMedInsOrderCreateTime() {
             return medInsOrderCreateTime;
         }
@@ -2040,12 +2036,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOrderCreateTime(String medInsOrderCreateTime) {
             this.medInsOrderCreateTime = medInsOrderCreateTime;
         }
-
-        /**
-         * 【使用该接口下单的总金额】 单位分，使用该接口下单的总金额。 订单总金额（total_fee） = 医保统筹支付金额（med_ins_gov_fee）+ 医保个账支付金额（med_ins_self_fee）+ 医保其他支付金额（med_ins_other_fee） + 需要微信支付的金额（wechat_pay_cash…
-         */
-        @JsonProperty("total_fee")
-        private Long totalFee;
 
         public Long getTotalFee() {
             return totalFee;
@@ -2055,12 +2045,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.totalFee = totalFee;
         }
 
-        /**
-         * 【医保局结算后，医保统筹支付金额】 单位分，医保局结算后，医保统筹支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_gov_fee")
-        private Long medInsGovFee;
-
         public Long getMedInsGovFee() {
             return medInsGovFee;
         }
@@ -2068,12 +2052,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsGovFee(Long medInsGovFee) {
             this.medInsGovFee = medInsGovFee;
         }
-
-        /**
-         * 【医保局结算后，医保个账支付金额】 单位分，医保局结算后，医保个账支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_self_fee")
-        private Long medInsSelfFee;
 
         public Long getMedInsSelfFee() {
             return medInsSelfFee;
@@ -2083,12 +2061,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsSelfFee = medInsSelfFee;
         }
 
-        /**
-         * 【医保局结算后，医保其他支付金额】 单位分，医保局结算后，医保统筹、个账之外的其他津贴支付金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_other_fee")
-        private Long medInsOtherFee;
-
         public Long getMedInsOtherFee() {
             return medInsOtherFee;
         }
@@ -2096,12 +2068,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsOtherFee(Long medInsOtherFee) {
             this.medInsOtherFee = medInsOtherFee;
         }
-
-        /**
-         * 【医保局结算后，需要自费的金额】 单位分，医保局结算后，需要自费的金额，结算后金额为0也需要填写。 纯医保支付或医保自费混合支付时该字段必填，纯自费支付时禁止填写。
-         */
-        @JsonProperty("med_ins_cash_fee")
-        private Long medInsCashFee;
 
         public Long getMedInsCashFee() {
             return medInsCashFee;
@@ -2111,12 +2077,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.medInsCashFee = medInsCashFee;
         }
 
-        /**
-         * 【实际需要用户微信支付的金额】 单位分，实际需要用户微信支付的金额。 纯自费支付或医保自费混合支付时必填，纯医保支付时禁止填写。 实际需要用户微信支付的金额（wechat_pay_cash_fee）= 医保结算后需要自费的金额（med_ins_cash_fee）+ 现金补充金额（cash_add_detail） - 现…
-         */
-        @JsonProperty("wechat_pay_cash_fee")
-        private Long wechatPayCashFee;
-
         public Long getWechatPayCashFee() {
             return wechatPayCashFee;
         }
@@ -2124,12 +2084,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setWechatPayCashFee(Long wechatPayCashFee) {
             this.wechatPayCashFee = wechatPayCashFee;
         }
-
-        /**
-         * 【现金补充列表】 有运费等医保订单外加收的费用时必填。在接口说明示例中，该值为快递费20元。
-         */
-        @JsonProperty("cash_add_detail")
-        private List<CashAddDetail> cashAddDetail;
 
         public List<CashAddDetail> getCashAddDetail() {
             return cashAddDetail;
@@ -2139,12 +2093,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.cashAddDetail = cashAddDetail;
         }
 
-        /**
-         * 【现金减免列表】 有预交金等医保订单外减免的费用时必填。在接口说明示例中，该值为预存款100元。
-         */
-        @JsonProperty("cash_reduce_detail")
-        private List<CashReduceDetail> cashReduceDetail;
-
         public List<CashReduceDetail> getCashReduceDetail() {
             return cashReduceDetail;
         }
@@ -2152,12 +2100,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setCashReduceDetail(List<CashReduceDetail> cashReduceDetail) {
             this.cashReduceDetail = cashReduceDetail;
         }
-
-        /**
-         * 【回调通知URL】 通知URL必须为直接可访问的URL，不允许携带查询串，要求必须为HTTPS地址。
-         */
-        @JsonProperty("callback_url")
-        private String callbackUrl;
 
         public String getCallbackUrl() {
             return callbackUrl;
@@ -2167,12 +2109,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.callbackUrl = callbackUrl;
         }
 
-        /**
-         * 【自费预下单ID】 微信支付预支付交易会话标识。用于后续接口调用中使用，该值有效期为2小时
-         */
-        @JsonProperty("prepay_id")
-        private String prepayId;
-
         public String getPrepayId() {
             return prepayId;
         }
@@ -2180,12 +2116,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setPrepayId(String prepayId) {
             this.prepayId = prepayId;
         }
-
-        /**
-         * 【医疗机构透传给医保的数据】 沿用地方医保局定义，不包含 pay_auth_no、 pay_ord_id、 setl_latlnt
-         */
-        @JsonProperty("passthrough_request_content")
-        private String passthroughRequestContent;
 
         public String getPassthroughRequestContent() {
             return passthroughRequestContent;
@@ -2195,12 +2125,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.passthroughRequestContent = passthroughRequestContent;
         }
 
-        /**
-         * 【扩展字段】 医疗机构与微信医保约定的扩展字段
-         */
-        @JsonProperty("extends")
-        private String extendsValue;
-
         public String getExtendsValue() {
             return extendsValue;
         }
@@ -2208,12 +2132,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setExtendsValue(String extendsValue) {
             this.extendsValue = extendsValue;
         }
-
-        /**
-         * 【附加数据】 查询与通知中返回，医疗机构可用于自定义业务逻辑
-         */
-        @JsonProperty("attach")
-        private String attach;
 
         public String getAttach() {
             return attach;
@@ -2223,12 +2141,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.attach = attach;
         }
 
-        /**
-         * 【渠道号】 由腾讯工程师分配的渠道号，给医疗机构使用，标记医保支付渠道信息。
-         */
-        @JsonProperty("channel_no")
-        private String channelNo;
-
         public String getChannelNo() {
             return channelNo;
         }
@@ -2237,12 +2149,6 @@ public interface WeChatPayMedicalInsuranceService {
             this.channelNo = channelNo;
         }
 
-        /**
-         * 【是否到医保局测试环境下单】 true：到医保局测试环境下医保单 false或不填：到医保局正式环境下医保单 该字段主要为了方便接入。医疗机构在联调阶段： 医疗机构可能在微信支付正式环境下自费单。 医疗机构只能在医保局测试环境下医保单。 如果此字段为true，即使医疗机构在微信支付正式环境下自费单，仍然到医保局的测试环…
-         */
-        @JsonProperty("med_ins_test_env")
-        private Boolean medInsTestEnv;
-
         public Boolean getMedInsTestEnv() {
             return medInsTestEnv;
         }
@@ -2250,12 +2156,6 @@ public interface WeChatPayMedicalInsuranceService {
         public void setMedInsTestEnv(Boolean medInsTestEnv) {
             this.medInsTestEnv = medInsTestEnv;
         }
-
-        /**
-         * 【医保支付失败原因】 仅在医保支付状态为MED_INS_PAY_FAIL时返回，描述医保支付失败的原因。
-         */
-        @JsonProperty("med_ins_fail_reason")
-        private String medInsFailReason;
 
         public String getMedInsFailReason() {
             return medInsFailReason;
@@ -2272,6 +2172,11 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_add_fee")
             private Long cashAddFee;
+            /**
+             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
+             */
+            @JsonProperty("cash_add_type")
+            private String cashAddType;
 
             public Long getCashAddFee() {
                 return cashAddFee;
@@ -2280,12 +2185,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashAddFee(Long cashAddFee) {
                 this.cashAddFee = cashAddFee;
             }
-
-            /**
-             * 【现金补充类型】 现金补充类型 可选取值 DEFAULT_ADD_TYPE: 默认显示“机构加收费用” FREIGHT: 运费 OTHER_MEDICAL_EXPENSES: 其他医疗费用
-             */
-            @JsonProperty("cash_add_type")
-            private String cashAddType;
 
             public String getCashAddType() {
                 return cashAddType;
@@ -2303,6 +2202,12 @@ public interface WeChatPayMedicalInsuranceService {
              */
             @JsonProperty("cash_reduce_fee")
             private Long cashReduceFee;
+            /**
+             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠
+             * DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
+             */
+            @JsonProperty("cash_reduce_type")
+            private String cashReduceType;
 
             public Long getCashReduceFee() {
                 return cashReduceFee;
@@ -2311,12 +2216,6 @@ public interface WeChatPayMedicalInsuranceService {
             public void setCashReduceFee(Long cashReduceFee) {
                 this.cashReduceFee = cashReduceFee;
             }
-
-            /**
-             * 【现金减免类型】 现金减免类型 可选取值 DEFAULT_REDUCE_TYPE: 默认为“机构优惠金额” HOSPITAL_REDUCE: 医院减免 PHARMACY_DISCOUNT: 药店优惠 DISCOUNT: 优惠金 PRE_PAYMENT: 预缴金 DEPOSIT_DEDUCTION: 押金抵扣
-             */
-            @JsonProperty("cash_reduce_type")
-            private String cashReduceType;
 
             public String getCashReduceType() {
                 return cashReduceType;

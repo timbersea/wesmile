@@ -12,12 +12,14 @@ class WeChatPayCombineH5ServiceTest extends PayApiContractTestSupport {
 
     @Test
     void closeCombineOrder() {
-        assertEndpoint(WeChatPayCombineH5Service.class, "closeCombineOrder", POST.class, "/v3/combine-transactions/out-trade-no/{combine_out_trade_no}/close");
+        assertEndpoint(WeChatPayCombineH5Service.class, "closeCombineOrder", POST.class, "/v3/combine-transactions" +
+                "/out-trade-no/{combine_out_trade_no}/close");
     }
 
     @Test
     void queryCombineOrder() {
-        assertEndpoint(WeChatPayCombineH5Service.class, "queryCombineOrder", GET.class, "/v3/combine-transactions/out-trade-no/{combine_out_trade_no}");
+        assertEndpoint(WeChatPayCombineH5Service.class, "queryCombineOrder", GET.class, "/v3/combine-transactions/out" +
+                "-trade-no/{combine_out_trade_no}");
     }
 
     @Test

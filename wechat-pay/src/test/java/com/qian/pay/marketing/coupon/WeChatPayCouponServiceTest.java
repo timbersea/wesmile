@@ -12,32 +12,38 @@ class WeChatPayCouponServiceTest extends PayApiContractTestSupport {
 
     @Test
     void activateCouponStock() {
-        assertEndpoint(WeChatPayCouponService.class, "activateCouponStock", POST.class, "/v3/marketing/favor/stocks/{stock_id}/start");
+        assertEndpoint(WeChatPayCouponService.class, "activateCouponStock", POST.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}/start");
     }
 
     @Test
     void pauseCouponStock() {
-        assertEndpoint(WeChatPayCouponService.class, "pauseCouponStock", POST.class, "/v3/marketing/favor/stocks/{stock_id}/pause");
+        assertEndpoint(WeChatPayCouponService.class, "pauseCouponStock", POST.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}/pause");
     }
 
     @Test
     void restartCouponStock() {
-        assertEndpoint(WeChatPayCouponService.class, "restartCouponStock", POST.class, "/v3/marketing/favor/stocks/{stock_id}/restart");
+        assertEndpoint(WeChatPayCouponService.class, "restartCouponStock", POST.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}/restart");
     }
 
     @Test
     void createCouponStock() {
-        assertEndpoint(WeChatPayCouponService.class, "createCouponStock", POST.class, "/v3/marketing/favor/coupon-stocks");
+        assertEndpoint(WeChatPayCouponService.class, "createCouponStock", POST.class, "/v3/marketing/favor/coupon" +
+                "-stocks");
     }
 
     @Test
     void queryCouponStock() {
-        assertEndpoint(WeChatPayCouponService.class, "queryCouponStock", GET.class, "/v3/marketing/favor/stocks/{stock_id}");
+        assertEndpoint(WeChatPayCouponService.class, "queryCouponStock", GET.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}");
     }
 
     @Test
     void queryCouponStockMerchants() {
-        assertEndpoint(WeChatPayCouponService.class, "queryCouponStockMerchants", GET.class, "/v3/marketing/favor/stocks/{stock_id}/merchants");
+        assertEndpoint(WeChatPayCouponService.class, "queryCouponStockMerchants", GET.class, "/v3/marketing/favor" +
+                "/stocks/{stock_id}/merchants");
     }
 
     @Test
@@ -47,7 +53,8 @@ class WeChatPayCouponServiceTest extends PayApiContractTestSupport {
 
     @Test
     void issueCoupon() {
-        assertEndpoint(WeChatPayCouponService.class, "issueCoupon", POST.class, "/v3/marketing/favor/users/{openid}/coupons");
+        assertEndpoint(WeChatPayCouponService.class, "issueCoupon", POST.class, "/v3/marketing/favor/users/{openid" +
+                "}/coupons");
     }
 
     @Test
@@ -57,32 +64,38 @@ class WeChatPayCouponServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryUserCoupons() {
-        assertEndpoint(WeChatPayCouponService.class, "queryUserCoupons", GET.class, "/v3/marketing/favor/users/{openid}/coupons");
+        assertEndpoint(WeChatPayCouponService.class, "queryUserCoupons", GET.class, "/v3/marketing/favor/users" +
+                "/{openid}/coupons");
     }
 
     @Test
     void queryCouponStockItems() {
-        assertEndpoint(WeChatPayCouponService.class, "queryCouponStockItems", GET.class, "/v3/marketing/favor/stocks/{stock_id}/items");
+        assertEndpoint(WeChatPayCouponService.class, "queryCouponStockItems", GET.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}/items");
     }
 
     @Test
     void downloadCouponUseFlow() {
-        assertEndpoint(WeChatPayCouponService.class, "downloadCouponUseFlow", GET.class, "/v3/marketing/favor/stocks/{stock_id}/use-flow");
+        assertEndpoint(WeChatPayCouponService.class, "downloadCouponUseFlow", GET.class, "/v3/marketing/favor/stocks" +
+                "/{stock_id}/use-flow");
     }
 
     @Test
     void queryCouponDetail() {
-        assertEndpoint(WeChatPayCouponService.class, "queryCouponDetail", GET.class, "/v3/marketing/favor/users/{openid}/coupons/{coupon_id}");
+        assertEndpoint(WeChatPayCouponService.class, "queryCouponDetail", GET.class, "/v3/marketing/favor/users" +
+                "/{openid}/coupons/{coupon_id}");
     }
 
     @Test
     void downloadCouponRefundFlow() {
-        assertEndpoint(WeChatPayCouponService.class, "downloadCouponRefundFlow", GET.class, "/v3/marketing/favor/stocks/{stock_id}/refund-flow");
+        assertEndpoint(WeChatPayCouponService.class, "downloadCouponRefundFlow", GET.class, "/v3/marketing/favor" +
+                "/stocks/{stock_id}/refund-flow");
     }
 
     @Test
     void uploadMarketingImage() {
-        assertEndpoint(WeChatPayCouponService.class, "uploadMarketingImage", POST.class, "/v3/marketing/favor/media/image-upload");
+        assertEndpoint(WeChatPayCouponService.class, "uploadMarketingImage", POST.class, "/v3/marketing/favor/media" +
+                "/image-upload");
     }
 
     @Test

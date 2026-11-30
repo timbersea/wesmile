@@ -36,7 +36,8 @@ class WeChatApiQuotaServiceTest extends TestBase {
     void getRidInfo() {
         //这个是动态变化的，需要填写自己appid下对应的rid，我测试的时候是通过的
         WeChatApiQuotaService.WeChatGetRidInfoReq req = new WeChatApiQuotaService.WeChatGetRidInfoReq();
-        //1、由于查询rid信息属于开发者私密行为，因此仅支持同账号的查询。举个例子，rid=1111，是小程序账号A调用某接口出现的报错，那么则需要使用小程序账号A的access_token调用当前接口查询rid=1111的详情信息，如果使用小程序账号B的身份查询，则出现报错，错误码为xxx。公众号、第三方平台账号等账号的接口同理。
+        //1、由于查询rid信息属于开发者私密行为，因此仅支持同账号的查询。举个例子，rid=1111，是小程序账号A调用某接口出现的报错，那么则需要使用小程序账号A的access_token调用当前接口查询rid=1111
+        // 的详情信息，如果使用小程序账号B的身份查询，则出现报错，错误码为xxx。公众号、第三方平台账号等账号的接口同理。
         //
         //2、如果是第三方服务商代公众号/服务号/小程序/小游戏/微信小店/带货助手/视频号助手查询调用 api返回的rid，则使用同一账号的authorizer_access_token调用即可。
         //

@@ -12,32 +12,38 @@ class WeChatPayProfitSharingServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryProfitSharingReturn() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingReturn", GET.class, "/v3/profitsharing/return-orders/{out_return_no}");
+        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingReturn", GET.class, "/v3/profitsharing" +
+                "/return-orders/{out_return_no}");
     }
 
     @Test
     void queryProfitSharingAmounts() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingAmounts", GET.class, "/v3/profitsharing/transactions/{transaction_id}/amounts");
+        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingAmounts", GET.class, "/v3" +
+                "/profitsharing/transactions/{transaction_id}/amounts");
     }
 
     @Test
     void addProfitSharingReceiver() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "addProfitSharingReceiver", POST.class, "/v3/profitsharing/receivers/add");
+        assertEndpoint(WeChatPayProfitSharingService.class, "addProfitSharingReceiver", POST.class, "/v3" +
+                "/profitsharing/receivers/add");
     }
 
     @Test
     void requestProfitSharingReturn() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "requestProfitSharingReturn", POST.class, "/v3/profitsharing/return-orders");
+        assertEndpoint(WeChatPayProfitSharingService.class, "requestProfitSharingReturn", POST.class, "/v3" +
+                "/profitsharing/return-orders");
     }
 
     @Test
     void unfreezeProfitSharing() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "unfreezeProfitSharing", POST.class, "/v3/profitsharing/orders/unfreeze");
+        assertEndpoint(WeChatPayProfitSharingService.class, "unfreezeProfitSharing", POST.class, "/v3/profitsharing" +
+                "/orders/unfreeze");
     }
 
     @Test
     void deleteProfitSharingReceiver() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "deleteProfitSharingReceiver", POST.class, "/v3/profitsharing/receivers/delete");
+        assertEndpoint(WeChatPayProfitSharingService.class, "deleteProfitSharingReceiver", POST.class, "/v3" +
+                "/profitsharing/receivers/delete");
     }
 
     @Test
@@ -47,16 +53,19 @@ class WeChatPayProfitSharingServiceTest extends PayApiContractTestSupport {
 
     @Test
     void queryProfitSharingResult() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingResult", GET.class, "/v3/profitsharing/orders/{out_order_no}");
+        assertEndpoint(WeChatPayProfitSharingService.class, "queryProfitSharingResult", GET.class, "/v3/profitsharing" +
+                "/orders/{out_order_no}");
     }
 
     @Test
     void applyProfitSharingBill() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "applyProfitSharingBill", GET.class, "/v3/profitsharing/bills");
+        assertEndpoint(WeChatPayProfitSharingService.class, "applyProfitSharingBill", GET.class, "/v3/profitsharing" +
+                "/bills");
     }
 
     @Test
     void requestProfitSharing() {
-        assertEndpoint(WeChatPayProfitSharingService.class, "requestProfitSharing", POST.class, "/v3/profitsharing/orders");
+        assertEndpoint(WeChatPayProfitSharingService.class, "requestProfitSharing", POST.class, "/v3/profitsharing" +
+                "/orders");
     }
 }
