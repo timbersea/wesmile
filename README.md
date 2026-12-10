@@ -228,12 +228,12 @@ mvn clean install -DskipTests
 <dependency>
   <groupId>com.qian</groupId>
   <artifactId>wechat-core</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>2.0.0</version>
 </dependency>
 <dependency>
 <groupId>com.qian</groupId>
 <artifactId>wechat-official-account</artifactId>
-<version>1.0-SNAPSHOT</version>
+<version>2.0.0</version>
 </dependency>
 ```
 
@@ -650,7 +650,7 @@ wechat-xxx/src/test/java/...   # TestBase（读环境变量）+ 一方法一测�
 参数没加引号，PowerShell 把 `-Dwx.appid=xxx` 拆成了两段；③单独 `mvn -pl <module> test` 没带 `-am`，解析到本地仓库里过期的
 `wechat-core`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
 
-**Q：`Could not find artifact com.qian:wesmile:pom:1.0-SNAPSHOT`？**
+**Q：`Could not find artifact com.qian:wesmile:pom:2.0.0`？**
 
 在 IDE 里单独跑某个模块（`mvn -f wechat-xxx/pom.xml test`）时，`wechat-core` 要从本地仓库解析，而它的父 POM 是根工程的
 `com.qian:wesmile:pom`。根工程从没执行过 `install`，或者改过根 pom 之后没重装，就会出现这个报错。修复：
