@@ -1,0 +1,71 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.qian</groupId>
+    <artifactId>wesmile</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>wechat-spring</artifactId>
+  <packaging>jar</packaging>
+
+  <name>wechat-spring</name>
+  <description>把各 SDK 模块的接口声明注册成 Spring bean（对标 mybatis-spring），不依赖 Spring Boot</description>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.qian</groupId>
+      <artifactId>wechat-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!--
+      支付模块是可选的：只接公众号/小程序的工程不必被迫引入 wechat-pay。
+      用到 @WeChatPayScan 时由使用方自行声明 wechat-pay 依赖。
+    -->
+    <dependency>
+      <groupId>com.qian</groupId>
+      <artifactId>wechat-pay</artifactId>
+      <version>${project.version}</version>
+      <optional>true</optional>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+    </dependency>
+
+    <!-- 仅测试需要：用真实接口验证扫描结果，不会传递给使用方 -->
+    <dependency>
+      <groupId>com.qian</groupId>
+      <artifactId>wechat-official-account</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.qian</groupId>
+      <artifactId>wechat-service-accounts</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-classic</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

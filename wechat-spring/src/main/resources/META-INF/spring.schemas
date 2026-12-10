@@ -1,0 +1,2 @@
+http\://www.qian.com/schema/wechat/wechat.xsd=com/qian/spring/wechat/service/config/wechat.xsd
+http\://www.qian.com/schema/wechat-pay/wechat-pay.xsd=com/qian/spring/wechat/pay/config/wechat-pay.xsd

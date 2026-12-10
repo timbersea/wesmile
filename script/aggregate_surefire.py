@@ -84,13 +84,25 @@ def read_suite(xml_path):
 
 
 def collect():
-    """返回 [(module, [suite...]), ...]，只保留有测试结果的模块。"""
+    """返回 [(module, [suite...]), ...]，只保留有测试结果的模块。
+
+    模块既可能是根目录下的顶层模块，也可能是聚合工程里的子模块
+    （如 wechat-spring-boot-starters/wechat-spring-boot-autoconfigure），
+    因此这里递归查找所有 target/surefire-reports。
+    """
     order = module_order()
     found = {}
-    for entry in sorted(os.listdir(ROOT)):
-        reports = os.path.join(ROOT, entry, "target", "surefire-reports")
+    for dirpath, dirnames, _ in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", ".idea", "node_modules", "src")]
+        if os.path.basename(dirpath) != "target":
+            continue
+        # target 下不需要再往下找，处理完就剪枝
+        dirnames[:] = []
+        reports = os.path.join(dirpath, "surefire-reports")
         if not os.path.isdir(reports):
             continue
+        module_dir = os.path.dirname(dirpath)
+        module = os.path.relpath(module_dir, ROOT).replace(os.sep, "/")
         suites = []
         for name in sorted(os.listdir(reports)):
             if name.startswith("TEST-") and name.endswith(".xml"):
@@ -98,11 +110,21 @@ def collect():
                 if suite:
                     suites.append(suite)
         if suites:
-            found[entry] = suites
+            found[module] = suites
 
-    result = [(m, found.pop(m)) for m in order if m in found]
+    result = []
+    used = set()
+    for top in order:
+        if top in found:
+            result.append((top, found[top]))
+            used.add(top)
+        # 聚合工程的子模块紧跟在父模块后面
+        for key in sorted(found):
+            if key.startswith(top + "/"):
+                result.append((key, found[key]))
+                used.add(key)
     # 不在 <module> 里但有余量结果的目录，附在最后
-    result.extend(sorted(found.items()))
+    result.extend(sorted((k, v) for k, v in found.items() if k not in used))
     return result
 
 
@@ -124,7 +146,7 @@ def build_html(modules):
         for key in total:
             total[key] += m[key]
 
-        # 报告本身在 <root>/target/site/ 下，回到仓库根要退两级
+        # 报告本身在 <root>/target/site/ 下，回到仓库根固定退两级（嵌套模块同理）
         link = "../../%s/target/site/surefire-report.html" % module
         status = "通过" if m["failures"] == 0 and m["errors"] == 0 else "有失败"
         css = "ok" if status == "通过" else "bad"

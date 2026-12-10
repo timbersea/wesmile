@@ -1,0 +1,9 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.qian.spring.boot.autoconfigure.officialaccount.WeChatOfficialAccountAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.serviceaccounts.WeChatServiceAccountsAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.miniapp.WeChatMiniProgramAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.openplatform.WeChatOpenPlatformAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.channels.WeChatChannelsAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.channelsshop.WeChatChannelsShopAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.conversationai.WeChatConversationAiAutoConfiguration,\
+com.qian.spring.boot.autoconfigure.pay.WeChatPayAutoConfiguration

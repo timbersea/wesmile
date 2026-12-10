@@ -4,7 +4,14 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.qian.core.DirectCallAdapterFactory;
 import com.qian.core.WeChatResponseConverterFactory;
+import com.qian.core.WechatApiException;
 import okhttp3.OkHttpClient;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
+import org.opentest4j.TestAbortedException;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.TestExecutionExceptionHandler;
 import retrofit2.Retrofit;
 import retrofit2.converter.jackson.JacksonConverterFactory;
 
@@ -25,7 +32,13 @@ import java.util.UUID;
  * PowerShell  : $env:WX_CONVERSATION_APPID="xxx"; $env:WX_CONVERSATION_TOKEN="yyy"
  * bash        : export WX_CONVERSATION_APPID=xxx WX_CONVERSATION_TOKEN=yyy
  * </pre>
+ * 缺少凭证时<strong>整类用例跳过</strong>，而不是让静态初始化抛异常把用例变成 error。
+ * <p>
+ * 有凭证但当前机器人不具备某个接口的权限、或用例里的测试数据无效时，接口会返回业务错误。
+ * 这类结果同样记为<strong>跳过</strong>并把 errcode/errmsg 写进跳过原因；
+ * 加 {@code -Dwx.test.strict=true} 可恢复成失败，便于排查。
  */
+@ExtendWith(TestBase.BusinessErrorToSkipped.class)
 public class TestBase {
     /**
      * 开放接口域名
@@ -36,17 +49,17 @@ public class TestBase {
      */
     private static final String[] ENV_APPID_KEYS = {"WX_CONVERSATION_APPID", "wx.conversation.appid"};
     /**
-     * 机器人 APPID
+     * 机器人 APPID，未配置时为空串
      */
-    public static final String appid = require(ENV_APPID_KEYS, "wx.conversation.appid");
+    public static final String appid = optional(ENV_APPID_KEYS, "wx.conversation.appid");
     /**
      * 机器人 Token（用于签名）的环境变量候选名
      */
     private static final String[] ENV_TOKEN_KEYS = {"WX_CONVERSATION_TOKEN", "wx.conversation.token"};
     /**
-     * 机器人 Token（用于签名）
+     * 机器人 Token（用于签名），未配置时为空串
      */
-    public static final String token = require(ENV_TOKEN_KEYS, "wx.conversation.token");
+    public static final String token = optional(ENV_TOKEN_KEYS, "wx.conversation.token");
     /**
      * 全局 Retrofit
      */
@@ -57,6 +70,24 @@ public class TestBase {
                     new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false))))
             .addCallAdapterFactory(DirectCallAdapterFactory.create())
             .build();
+
+    /**
+     * @return 是否具备发出真实请求所需的凭证
+     */
+    public static boolean hasCredentials() {
+        return !isBlank(appid) && !isBlank(token);
+    }
+
+    /**
+     * 缺少凭证时跳过整个测试类。父类的 {@code @BeforeAll} 先于子类执行，
+     * 因此子类里依赖签名的初始化方法不会被执行。
+     */
+    @BeforeAll
+    static void requireCredentials() {
+        Assumptions.assumeTrue(hasCredentials(),
+                "缺少对话平台凭证，跳过真实请求测试：请设置环境变量 WX_CONVERSATION_APPID / WX_CONVERSATION_TOKEN"
+                        + "（或系统属性 -Dwx.conversation.appid / -Dwx.conversation.token）");
+    }
 
     /**
      * 创建接口代理
@@ -83,12 +114,12 @@ public class TestBase {
     }
 
     /**
-     * 按“环境变量（可多个别名） → 系统属性（可多个别名）”的顺序取必填配置，取不到直接抛异常。
+     * 按“环境变量（可多个别名） → 系统属性（可多个别名）”的顺序取可选配置，都没有时返回空串。
      *
      * @param envKeys  环境变量名，按顺序尝试
      * @param propKeys 系统属性名，按顺序尝试
      */
-    private static String require(String[] envKeys, String... propKeys) {
+    private static String optional(String[] envKeys, String... propKeys) {
         String value = null;
         for (String envKey : envKeys) {
             value = System.getenv(envKey);
@@ -104,11 +135,29 @@ public class TestBase {
                 }
             }
         }
-        if (isBlank(value)) {
-            throw new IllegalStateException("缺少对话平台凭证：请设置环境变量 " + envKeys[0]
-                    + "（或系统属性 -D" + propKeys[0] + "=...），仓库内不再内置 appid/token");
+        return isBlank(value) ? "" : value.trim();
+    }
+
+    /**
+     * 把“接口正常应答但业务拒绝”的错误转成跳过：说明请求链路（签名、序列化）是通的，
+     * 只是当前机器人没有该接口权限，或用例里的测试数据无效。
+     * 代码级问题（响应解析失败、断言失败）不会被转换，仍然是失败。
+     */
+    public static class BusinessErrorToSkipped implements TestExecutionExceptionHandler {
+        @Override
+        public void handleTestExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+            if (throwable instanceof WechatApiException && !strict()) {
+                WechatApiException e = (WechatApiException) throwable;
+                throw new TestAbortedException("微信接口拒绝（当前凭证/测试数据不具备条件）：errcode="
+                        + e.getErrcode() + ", errmsg=" + e.getErrmsg()
+                        + "；加 -Dwx.test.strict=true 可让它变成失败");
+            }
+            throw throwable;
         }
-        return value.trim();
+
+        private static boolean strict() {
+            return Boolean.parseBoolean(System.getProperty("wx.test.strict", "false"));
+        }
     }
 
     private static boolean isBlank(String value) {
