@@ -16,6 +16,10 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <bouncycastle.version>1.85</bouncycastle.version>
+    <!-- Spring 5.3 是最后一个支持 Java 8 的版本线；Spring 6 / Boot 3 要求 Java 17 -->
+    <spring.version>5.3.29</spring.version>
+    <!-- Boot 2.7 是最后一个支持 Java 8 的版本线 -->
+    <spring-boot.version>2.7.14</spring-boot.version>
   </properties>
 
   <modules>
@@ -27,9 +31,11 @@
     <module>wechat-channels-shop</module>
     <module>wechat-channels</module>
     <module>wechat-conversation-ai</module>
+    <module>wechat-pay</module>
+    <module>wechat-spring</module>
+    <module>wechat-spring-boot-starters</module>
     <!-- 必须放在最后：汇总前面所有模块的单元测试结果 -->
     <module>wechat-report</module>
-    <module>wechat-pay</module>
   </modules>
 
     <dependencyManagement>
@@ -76,6 +82,47 @@
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter-api</artifactId>
                 <version>5.12.2</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-engine</artifactId>
+                <version>5.12.2</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- Spring 集成：wechat-spring 用 spring-context，starter 用 boot-autoconfigure -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-test</artifactId>
+                <version>${spring.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-autoconfigure</artifactId>
+                <version>${spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-test</artifactId>
+                <version>${spring-boot.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- spring-boot-test 的 ApplicationContextRunner 依赖 assertj 的 AssertProvider -->
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>3.22.0</version>
                 <scope>test</scope>
             </dependency>
             <!-- Jackson 转换器：不要排除 jackson-databind，否则仅靠传递依赖的模块会缺类 -->

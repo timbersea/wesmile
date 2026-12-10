@@ -23,10 +23,14 @@ Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手�
 | `wechat-channels-shop`    | `com.qian.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                                             | 46 / 291            |
 | `wechat-conversation-ai`  | `com.qian.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                                           | 3 / 6（手写）           |
 | `wechat-pay`              | `com.qian.pay`              | 微信支付 APIv3：JSAPI/APP/H5/Native/小程序、合单支付、AI 支付（x402）、医保、分账、商家转账、支付分与停车、代金券/委托营销/支付有礼/智慧商圈/支付即服务、投诉、平台证书，自带签名验签与回调解密内核 | 25 / 128（+10 个内核类）  |
+| `wechat-spring`           | `com.qian.spring.wechat`    | 把各模块接口托管成 Spring bean（对标 mybatis-spring），纯 spring-context 即可，不依赖 Spring Boot                                   | 约 20 个类（含 XML 命名空间） |
+| `wechat-spring-boot-starters` | `com.qian.spring.boot.autoconfigure` | Spring Boot Starter 聚合工程：一个功能模块一个 starter，引入即自动装配客户端与接口代理                                              | 1 个 autoconfigure + 8 个 starter |
 | `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                                                           | 无代码                 |
 
-测试覆盖：生成模块采用「一方法一测试」，`wechat-pay` 额外生成一套真实请求测试（未配置商户证书时自动 skip），手写的
-`wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6 个）覆盖关键链路，配置凭证后全部直连微信线上接口。
+测试覆盖：生成模块采用「一方法一测试」，全部直连微信线上接口；`wechat-pay` 额外生成一套真实请求测试（未配置商户证书时自动
+skip）；手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6 个）覆盖关键链路。
+**缺凭证、或接口以业务错误拒绝（没权限 / 测试数据无效）时用例记为跳过而非失败**，所以默认 `mvn test` 永远是绿的，
+细节见「三.3 测试凭证」。
 
 ---
 
@@ -96,6 +100,9 @@ WeChatPayClient#create(WeChatPayConfig)
 Java 8 目标字节码（本机用 JDK 17 编译验证）、Retrofit 2.9.0、OkHttp 4.9.0、Jackson 2.19.2（版本由 `jackson-bom` 统一）、
 SLF4J 2.0.17 + Logback 1.3.12、JUnit Jupiter 5.12.2、Surefire 3.2.5、JaCoCo 0.8.11。
 
+Spring 集成部分固定在 **Spring 5.3.29 / Spring Boot 2.7.14**：这是两条还支持 Java 8 的版本线，Spring 6 与 Boot 3 要求 JDK 17，
+引入它们的 BOM 会把上面的 Jackson / SLF4J / JUnit 版本冲掉，所以根 POM 是逐条声明版本而不是 import BOM。
+
 ---
 
 ## 三、编译与测试
@@ -115,8 +122,8 @@ mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会�
 
 ### 3. 测试凭证
 
-仓库内**不保存任何 appid/secret**，`TestBase` 按「环境变量 → 系统属性」的顺序取，取不到直接抛 `IllegalStateException`
-，避免用空凭证发无效请求。
+仓库内**不保存任何 appid/secret**，`TestBase` 按「环境变量 → 系统属性」的顺序取。取不到时不再抛异常，而是用 JUnit
+`Assumptions` **整类跳过**——「本机没配测试账号」不该表现为一堆红色 error，这样 `mvn test` 在任何机器上都是绿的。
 
 | 用途                         | 环境变量                                                                                                                                           | 系统属性（等价写法）                                                               |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
@@ -127,6 +134,24 @@ mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会�
 
 支付的两个密钥字段既可传文件路径，也可直接传 PEM 内容；`WECHAT_PAY_BASE_URL` 可选（默认 `https://api.mch.weixin.qq.com`）。
 `wechat-pay` 的 `*LiveTest` 在凭证缺失时按 `@Disabled` 等价处理（JUnit `Assumptions` 跳过），不会让本地构建变红。
+
+配了凭证也不代表一定能跑通：多数接口要求 appid 开通对应权限（否则 `48001 api unauthorized`），
+而用例里的 openid、订单号、素材 ID 等都是占位值（否则 `40003 invalid openid`）。这些都属于「当前环境不具备条件」，
+不是 SDK 自身的问题，所以 `TestBase` 统一把 `WechatApiException`（微信正常应答但业务拒绝）转成**跳过**，
+跳过原因里带上 `errcode / errmsg`，总报告里能直接看出是哪个错误码挡住了：
+
+| 结果             | 含义                                                       |
+|----------------|----------------------------------------------------------|
+| 通过             | 接口真实调用成功，参数与返回体都能正确映射                                    |
+| 跳过（缺凭证）        | 环境变量 / `-D` 都没配                                          |
+| 跳过（接口拒绝）       | 请求链路是通的，但 appid 没权限或测试数据无效，原因里带 `errcode/errmsg`          |
+| 错误             | 代码级问题：响应解析失败、断言失败、连接异常等                                  |
+
+排查 SDK 自身问题时，加 `-Dwx.test.strict=true` 关掉转换，业务错误会恢复成 error：
+
+```bash
+mvn -pl wechat-channels -am test -Dwx.test.strict=true -Dtest=WeChatChannelsLiveServiceTest
+```
 
 编译测试安装,注意因为API众多，正确参数无法完全覆盖，可以添加-DskipTests=true 跳过全部测试,直接install
 
@@ -191,7 +216,7 @@ target/site/surefire-report.html
 ## 四、安装
 
 ```bash
-git clone git@github.com:timbersea/wesmile.git
+git clone https://github.com/timbersea/wesmile.git
 cd wesmile
 mvn clean install -DskipTests
 ```
@@ -446,6 +471,84 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 2. **手写**（接口少时）：照现有 `*Service` 的写法，一个分组一个接口文件，方法上用 `@GET/@POST("相对路径")`，请求体用内部
    `XxxReq`，响应体继承内部 `WeChatBaseResp`（`errcode`/`errmsg`），字段加 `@JsonProperty` 即可。
 
+### 10. Spring / Spring Boot 集成
+
+`wechat-spring` 是照 mybatis-spring 的思路写的：**接口声明不动，容器里多出一批代理 bean**。
+扫描到的每个接口都会被注册成 `WeChatServiceFactoryBean`，`getObject()` 返回 `weChat.createService(接口)` 的 Retrofit 代理，
+所以业务代码注入接口即可，既不用自己 `new WeChat`，也不用关心 Retrofit。
+
+**① 纯 Spring（不引 Boot）**
+
+```java
+@Configuration
+@WeChatScan(basePackages = "com.qian.official.account", beanNamePrefix = "oa")
+public class WeChatConfig {
+    @Bean
+    public WeChatFactoryBean weChat() {
+        WeChatFactoryBean factoryBean = new WeChatFactoryBean();
+        factoryBean.setAppId("your-appid");
+        factoryBean.setAppSecret("your-secret");
+        return factoryBean;
+    }
+}
+```
+
+XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
+
+```xml
+<bean id="weChat" class="com.qian.spring.wechat.WeChatFactoryBean">
+  <property name="appId" value="${wechat.app-id}"/>
+  <property name="appSecret" value="${wechat.app-secret}"/>
+</bean>
+<wechat:scan base-package="com.qian.official.account" we-chat-ref="weChat" bean-name-prefix="oa"/>
+```
+
+也可以完全不用注解，注册一个 `WeChatScannerConfigurer`（`basePackage` / `weChatRef` / `beanNamePrefix` / `excludePackages` /
+`lazyInitialization` / `nameGenerator` 都是普通 property）。
+
+命名要点：默认 bean 名是「首字母小写简单类名」，而 `WeChatAiService`、`WeChatUserService` 这类名字在多个模块里重复，
+同时扫描两个模块必须加 `beanNamePrefix`（得到 `oaWeChatUserService`、`saWeChatUserService`），
+或用 `nameGenerator = FullyQualifiedWeChatBeanNameGenerator.class` 直接以全限定名作 bean 名。
+不加前缀又撞名时，容器启动阶段就会报 `conflicts with existing, non-compatible bean definition`，不会拖到运行时。
+
+**② Spring Boot Starter**
+
+`wechat-spring-boot-starters` 下每个功能模块一个 starter，只引 `<artifactId>wechat-official-account-spring-boot-starter</artifactId>`
+即可，配置写在 `application.yml`：
+
+```yaml
+wechat:
+  official-account:
+    app-id: your-appid
+    app-secret: your-secret
+  pay:
+    mch-id: "1900000001"
+    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
+    api-v3-key: "0123456789abcdef0123456789abcdef"
+    private-key-path: /etc/wechat/apiclient_key.pem
+    public-key-id: PUB_KEY_ID_0123456789
+    public-key-path: /etc/wechat/pub_key.pem
+```
+
+| starter | 配置前缀 | 客户端 bean | 接口 bean 前缀 |
+| --- | --- | --- | --- |
+| `wechat-official-account-spring-boot-starter` | `wechat.official-account` | `weChatOfficialAccount` | `oa` |
+| `wechat-service-accounts-spring-boot-starter` | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` |
+| `wechat-miniapp-spring-boot-starter` | `wechat.miniapp` | `weChatMiniProgram` | `mp` |
+| `wechat-open-platform-spring-boot-starter` | `wechat.open-platform` | `weChatOpenPlatform` | `open` |
+| `wechat-channels-spring-boot-starter` | `wechat.channels` | `weChatChannels` | `ch`（排除 `com.qian.channels.shop`） |
+| `wechat-channels-shop-spring-boot-starter` | `wechat.channels-shop` | `weChatChannelsShop` | `shop` |
+| `wechat-conversation-ai-spring-boot-starter` | `wechat.conversation-ai` | `weChatConversationAi` | `ai` |
+| `wechat-pay-spring-boot-starter` | `wechat.pay` | `weChatPayClient` | `pay` |
+
+生效条件：类路径上有对应 SDK 并且配了 `<前缀>.app-id`（支付是 `wechat.pay.mch-id`），否则整块自动配置退让，
+不会因为少配一个模块就启动失败。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、`<前缀>.client-ref` 指定自己定义的客户端 bean、
+`<前缀>.api-host` 换接口域名。
+
+视频号与小店是父子包，所以 `channels` starter 扫描时显式排除了 `com.qian.channels.shop`，两个 starter 可以同时引入。
+
+非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "com.qian.channels.shop")`。
+
 ---
 
 ## 六、错误码
@@ -523,6 +626,10 @@ wesmile
 ├── wechat-channels-shop          # 微信小店
 ├── wechat-conversation-ai        # 对话开放平台（智能对话）
 ├── wechat-pay                    # 微信支付 APIv3（独立依赖，不依赖 wechat-core）
+├── wechat-spring                 # Spring 集成：@WeChatScan / FactoryBean / XML 命名空间
+├── wechat-spring-boot-starters   # Starter 聚合
+│   ├── wechat-spring-boot-autoconfigure            # 8 个功能模块的自动配置
+│   └── wechat-*-spring-boot-starter                # 一个模块一个 starter
 └── wechat-report                 # 测试结果聚合模块（pom）
 ```
 
@@ -558,6 +665,12 @@ mvn -B -pl wechat-core -am install -DskipTests   # 再装一次最新的 wechat-
 **Q：`Invalid appid` / `获取 access_token 失败`？**
 
 凭证本身错误、IP 不在白名单、或该账号没有对应权限集。`WechatApiException` 里会带 `errcode/errmsg` 与真实请求 URL。
+
+**Q：报告里几乎全是「跳过」，是不是测试没跑？**
+
+跑了，是接口被微信拒绝后按约定跳过的。点开用例能看到 `errcode=48001 api unauthorized`（appid 没有该接口权限）或
+`errcode=40003 invalid openid`（用例里的 openid 是占位值）。这类跳过只说明当前账号/数据不具备条件；想区分 SDK 自身问题，
+用 `-Dwx.test.strict=true` 让它们显形为 error，或用 `-Dtest=某个接口Test` 只跑你有权限的那几个接口。
 
 **Q：为什么 GET 接口的请求体变成了 query 参数？**
 

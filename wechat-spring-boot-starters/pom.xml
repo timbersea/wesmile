@@ -1,0 +1,27 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.qian</groupId>
+    <artifactId>wesmile</artifactId>
+    <version>1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>wechat-spring-boot-starters</artifactId>
+  <packaging>pom</packaging>
+
+  <name>wechat-spring-boot-starters</name>
+  <description>Spring Boot Starter 聚合工程：一个功能模块一个 starter</description>
+
+  <modules>
+    <module>wechat-spring-boot-autoconfigure</module>
+    <module>wechat-official-account-spring-boot-starter</module>
+    <module>wechat-service-accounts-spring-boot-starter</module>
+    <module>wechat-miniapp-spring-boot-starter</module>
+    <module>wechat-open-platform-spring-boot-starter</module>
+    <module>wechat-channels-spring-boot-starter</module>
+    <module>wechat-channels-shop-spring-boot-starter</module>
+    <module>wechat-conversation-ai-spring-boot-starter</module>
+    <module>wechat-pay-spring-boot-starter</module>
+  </modules>
+</project>

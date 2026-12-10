@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:wechat="http://www.qian.com/schema/wechat"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.qian.com/schema/wechat http://www.qian.com/schema/wechat/wechat.xsd">
+
+  <bean id="weChat" class="com.qian.spring.wechat.WeChatFactoryBean">
+    <property name="appId" value="wx-test-appid"/>
+    <property name="appSecret" value="wx-test-secret"/>
+  </bean>
+
+  <wechat:scan base-package="com.qian.official.account" we-chat-ref="weChat" bean-name-prefix="xml"/>
+
+</beans>

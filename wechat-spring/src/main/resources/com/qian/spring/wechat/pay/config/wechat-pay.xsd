@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns="http://www.qian.com/schema/wechat-pay"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            targetNamespace="http://www.qian.com/schema/wechat-pay"
+            elementFormDefault="qualified"
+            attributeFormDefault="unqualified">
+
+  <xsd:annotation>
+    <xsd:documentation><![CDATA[
+      微信支付 v3 的 Spring XML 扩展：把支付接口扫描成 Retrofit 代理 bean。
+    ]]></xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:element name="scan">
+    <xsd:annotation>
+      <xsd:documentation><![CDATA[
+        扫描指定包下的顶层接口，为每个接口注册一个代理 bean。
+      ]]></xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexType>
+      <xsd:attribute name="base-package" type="xsd:string" use="required">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[要扫描的包，可用逗号、分号分隔多个。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="client-ref" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[使用的 WeChatPayClient bean 名称，留空则按类型自动查找。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="name-generator" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[BeanNameGenerator 实现类全名。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="bean-name-prefix" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[bean 名称前缀，用于避免同名接口冲突。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="resource-pattern" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[class 文件匹配表达式，默认匹配全部 class 文件。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="lazy-initialization" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[是否延迟初始化代理。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+      <xsd:attribute name="exclude-packages" type="xsd:string">
+        <xsd:annotation>
+          <xsd:documentation><![CDATA[要排除的包，可用逗号分隔多个。]]></xsd:documentation>
+        </xsd:annotation>
+      </xsd:attribute>
+    </xsd:complexType>
+  </xsd:element>
+
+</xsd:schema>
