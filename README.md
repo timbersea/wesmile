@@ -514,7 +514,7 @@ XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
 **② Spring Boot Starter**
 
 `wechat-spring-boot-starters` 下每个功能模块一个 starter，只引 `<artifactId>wechat-official-account-spring-boot-starter</artifactId>`
-即可，配置写在 `application.yml`：
+即可，配置写在 `application.yml`。下面是最小示例（公众号 + 支付两个 starter），8 个模块全引的完整配置见本节 ③：
 
 ```yaml
 wechat:
@@ -548,6 +548,145 @@ wechat:
 视频号与小店是父子包，所以 `channels` starter 扫描时显式排除了 `com.qian.channels.shop`，两个 starter 可以同时引入。
 
 非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "com.qian.channels.shop")`。
+
+**③ 全量配置示例（8 个 starter 全引）**
+
+依赖：
+
+```xml
+<!-- 需要哪个模块就引哪个 starter，starter 会带进对应的 SDK 模块 -->
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-official-account-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-service-accounts-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-miniapp-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-open-platform-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-channels-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-channels-shop-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-conversation-ai-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>com.qian</groupId>
+  <artifactId>wechat-pay-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
+
+`application.yml`（8 个模块的全部可配项，注释里标了默认值，看着用不到的整段删掉即可）：
+
+```yaml
+wechat:
+  # 公众号
+  official-account:
+    app-id: wx0000000000000001
+    app-secret: 00000000000000000000000000000001
+    api-host: https://api.weixin.qq.com          # 可选，默认就是这个
+    enable-log: true                             # 可选，默认 true，逐条打印请求/响应
+    base-packages: com.qian.official.account     # 可选，默认就是这个包
+    client-ref: weChatOfficialAccount            # 可选，改用自定义的 WeChat bean 时填 bean 名
+
+  # 服务号（和公众号不是同一套凭证，别混用）
+  service-accounts:
+    app-id: wx0000000000000002
+    app-secret: 00000000000000000000000000000002
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: com.qian.service.accounts
+    client-ref: weChatServiceAccounts
+
+  # 小程序
+  miniapp:
+    app-id: wx0000000000000003
+    app-secret: 00000000000000000000000000000003
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: com.qian.miniapp
+    client-ref: weChatMiniProgram
+
+  # 开放平台（第三方平台）：app-id/app-secret 填的是 component_appid / component_appsecret
+  open-platform:
+    app-id: wx0000000000000004
+    app-secret: 00000000000000000000000000000004
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: com.qian.open.platform
+    client-ref: weChatOpenPlatform
+
+  # 视频号（自动排除 com.qian.channels.shop，和小店 starter 可共存）
+  channels:
+    app-id: wx0000000000000005
+    app-secret: 00000000000000000000000000000005
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: com.qian.channels
+    client-ref: weChatChannels
+
+  # 微信小店
+  channels-shop:
+    app-id: wx0000000000000006
+    app-secret: 00000000000000000000000000000006
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: com.qian.channels.shop
+    client-ref: weChatChannelsShop
+
+  # 对话开放平台：域名与其他模块不同，鉴权走 header 签名（接口方法上显式传 HeaderMap）
+  conversation-ai:
+    app-id: your-bot-appid
+    app-secret: your-bot-token
+    api-host: https://openaiapi.weixin.qq.com/
+    enable-log: true
+    base-packages: com.qian.conversation.ai
+    client-ref: weChatConversationAi
+
+  # 微信支付 APIv3：没有 app-id，靠 mch-id 触发
+  pay:
+    mch-id: "1900000001"
+    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
+    api-v3-key: "0123456789abcdef0123456789abcdef"   # 必须 32 位
+    private-key-path: /etc/wechat/apiclient_key.pem  # 与 private-key（PEM 内容）二选一
+    public-key-id: PUB_KEY_ID_0123456789             # 微信支付公钥模式
+    public-key-path: /etc/wechat/pub_key.pem         # 与 public-key（PEM 内容）二选一
+    platform-certificates:                           # 平台证书，本地有多个就都列上
+      - /etc/wechat/wechatpay_1700000000.pem
+    base-url: https://api.mch.weixin.qq.com          # 可选，默认就是这个
+    verify-signature: true                           # 可选，是否校验应答签名
+    strict-verify: true                              # 可选，校验失败是抛异常还是只告警
+    base-packages: com.qian.pay                      # 可选，默认就是这个包
+    client-ref: weChatPayClient                      # 可选，改用自定义的支付客户端 bean
+```
+
+几点注意：
+
+* **条件装配看的是 `app-id` / `mch-id`**：某一段只写了 `api-host` 之类而没有 id，该模块整块自动配置直接退让，不会报错，也不会生成接口 bean。
+* `app-id` / `app-secret` / 各种密钥都可以写成 PEM 内容（`private-key: |` 多行）代替文件路径，容器化时更推荐挂载文件 + `*-path`。
+* 8 个模块的接口 bean 名一律带前缀（`oa` / `sa` / `mp` / `open` / `ch` / `shop` / `ai` / `pay`），所以 `WeChatUserService` 这种重名接口可以同时注入 `oaWeChatUserService` 和 `saWeChatUserService`；客户端 bean 分别是 `weChatOfficialAccount`、`weChatServiceAccounts`……按需 `@Qualifier` 取。
+* 对话开放平台是 header 签名鉴权（`X-APPID` / `X-OPENAI-TOKEN` / `sign`），接口方法上要显式传 `HeaderMap`；如果不想让它走 `access_token` 拦截器，参考「五.5 换域名 / 非 access_token 鉴权的接口」自行组装 Retrofit。
 
 ---
 
