@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.qian</groupId>
+    <groupId>io.github.timbersea</groupId>
     <artifactId>wechat-spring-boot-starters</artifactId>
     <version>2.0.0</version>
   </parent>
@@ -15,12 +15,12 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-spring</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-core</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -31,49 +31,49 @@
 
     <!-- 各功能模块，全部 optional：使用方引哪个 starter 才真正带入哪个 SDK -->
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-official-account</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-service-accounts</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-miniapp</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-open-platform</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-channels</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-channels-shop</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-conversation-ai</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-pay</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>

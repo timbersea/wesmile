@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.qian</groupId>
+    <groupId>io.github.timbersea</groupId>
     <artifactId>wesmile</artifactId>
     <version>2.0.0</version>
   </parent>
@@ -24,4 +24,23 @@
     <module>wechat-conversation-ai-spring-boot-starter</module>
     <module>wechat-pay-spring-boot-starter</module>
   </modules>
+
+  <build>
+    <plugins>
+      <!--
+        8 个 starter 本身没有业务代码（只有 package-info.java + 一个 properties 文件），
+        发布时 javadoc 会以“找不到可以文档化的公共或受保护的类”报错退出。
+        failOnError=false 把它降级成告警，插件照样打出一个（内容很少的）javadoc jar，
+        满足 Maven Central “每个 jar 坐标都要配 -javadoc.jar” 的硬性要求。
+        这个配置只影响 starter 子模块，SDK 模块的 javadoc 出错仍会正常失败。
+      -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+          <failOnError>false</failOnError>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

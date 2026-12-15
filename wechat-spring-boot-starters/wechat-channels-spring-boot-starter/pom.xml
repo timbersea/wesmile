@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.qian</groupId>
+    <groupId>io.github.timbersea</groupId>
     <artifactId>wechat-spring-boot-starters</artifactId>
     <version>2.0.0</version>
   </parent>
@@ -15,12 +15,12 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-channels</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-spring-boot-autoconfigure</artifactId>
       <version>${project.version}</version>
     </dependency>

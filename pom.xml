@@ -4,10 +4,43 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wesmile</artifactId>
   <version>2.0.0</version>
   <packaging>pom</packaging>
+
+  <!--
+    以下元信息是发布到 Maven Central 的硬性要求（licenses / developers / scm / url），
+    子模块继承根工程，无需各自重复声明。
+    groupId 用 io.github.timbersea：Central 通过 GitHub 账号验证命名空间，
+    与 Java 包名 com.qian.* 不要求一致。
+  -->
+  <name>WeSmile</name>
+  <description>微信全平台服务端 SDK：公众号、服务号、小程序、开放平台、视频号、微信小店、对话开放平台、微信支付 APIv3，并提供 Spring 与 Spring Boot Starter 集成</description>
+  <url>https://github.com/timbersea/wesmile</url>
+
+  <licenses>
+    <license>
+      <name>Apache License, Version 2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>timbersea</id>
+      <name>timbersea</name>
+      <url>https://github.com/timbersea</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:git@github.com:timbersea/wesmile.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/timbersea/wesmile.git</developerConnection>
+    <url>https://github.com/timbersea/wesmile</url>
+    <tag>HEAD</tag>
+  </scm>
 
   <properties>
     <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
@@ -344,6 +377,75 @@
                 <phase>none</phase>
               </execution>
             </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <!--
+      发布 profile：只在使用 -Prelease 时生效，日常 mvn clean install 完全不碰这些插件，
+      离线构建也不会因为缺 javadoc / gpg 插件而失败。
+
+      用法：
+        mvn -B -Prelease clean deploy -DskipTests
+      注意 -DskipTests 必带：本仓库绝大多数用例会真实请求微信线上接口（含发布、退款等写操作）。
+    -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <!-- Central 要求每个坐标都有 -javadoc.jar；doclint 关掉，否则现有注释里的 HTML 会直接判失败 -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.6.3</version>
+            <configuration>
+              <doclint>none</doclint>
+              <quiet>true</quiet>
+              <!-- 只设 encoding：再设 charset 会被 javadoc 17 判为与 docencoding 冲突 -->
+              <encoding>UTF-8</encoding>
+            </configuration>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+
+          <!-- Central 要求主 jar / -sources.jar / -javadoc.jar 三者都有 .asc 签名 -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.7</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+
+          <!--
+            Central Portal 官方上传插件：接管 deploy，把整批产物打成 bundle 上传到一个 deployment。
+            autoPublish=false：上传完只是草稿，需要到 central.sonatype.com 网页上手动点 Publish，
+            这样在正式发布（不可撤回）之前还有一次核对机会。
+            publishingServerId 对应 ~/.m2/settings.xml 里 <server><id>central</id> 的 Central Portal User Token。
+          -->
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.7.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <autoPublish>false</autoPublish>
+            </configuration>
           </plugin>
         </plugins>
       </build>

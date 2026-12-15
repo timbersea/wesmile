@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.qian</groupId>
+    <groupId>io.github.timbersea</groupId>
     <artifactId>wesmile</artifactId>
     <version>2.0.0</version>
   </parent>
@@ -19,7 +19,7 @@
 
   <dependencies>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-core</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -28,7 +28,7 @@
       用到 @WeChatPayScan 时由使用方自行声明 wechat-pay 依赖。
     -->
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-pay</artifactId>
       <version>${project.version}</version>
       <optional>true</optional>
@@ -40,13 +40,13 @@
 
     <!-- 仅测试需要：用真实接口验证扫描结果，不会传递给使用方 -->
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-official-account</artifactId>
       <version>${project.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.qian</groupId>
+      <groupId>io.github.timbersea</groupId>
       <artifactId>wechat-service-accounts</artifactId>
       <version>${project.version}</version>
       <scope>test</scope>

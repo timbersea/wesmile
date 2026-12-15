@@ -214,6 +214,54 @@ target/site/surefire-report.html
   `python script/aggregate_surefire.py` 重新生成；
 * 报告只读 `target/surefire-reports`，不会重跑测试，`-DskipTests` 之后生成的是空报告。
 
+### 7. 发布到 Maven Central
+
+坐标 `groupId` 是 `io.github.timbersea`（Maven Central 用 GitHub 账号验证命名空间），Java 包名仍然是 `com.qian.*`，
+两者不要求一致，改坐标不影响任何 import。
+
+发布用到的插件（javadoc / gpg / central-publishing）都收在根 pom 的 `release` profile 里，
+普通构建 `mvn clean install` 完全不会碰，离线也能跑。
+
+**一次性准备**
+
+1. central.sonatype.com 用 GitHub 账号登录 → Add Namespace → 填 `io.github.timbersea` → 按提示完成 GitHub 验证；
+2. Account → Generate User Token 生成令牌，写进 `~/.m2/settings.xml`（`id` 必须是 `central`）：
+
+```xml
+<settings>
+  <servers>
+    <server>
+      <id>central</id>
+      <username>令牌用户名</username>
+      <password>令牌密码</password>
+    </server>
+  </servers>
+</settings>
+```
+
+3. 确认 GPG 私钥可用，并把公钥传到公钥服务器：
+
+```bash
+gpg --list-secret-keys --keyid-format=long              # 拿到 key id
+gpg --keyserver keys.openpgp.org --send-keys <KEYID>
+```
+
+**发布**
+
+```bash
+mvn -B -Prelease clean deploy -DskipTests
+```
+
+* 每个坐标会产出 jar + `-sources.jar` + `-javadoc.jar` 三个文件，各带一个 `.asc` 签名；
+  8 个 starter 本身没有代码，各带一个 `package-info.java` 让 javadoc 包能正常产出
+  （Central 要求每个 jar 坐标都配 `-javadoc.jar`，没有源码也不例外）；
+* `-DskipTests` 必带：绝大多数用例会真实请求微信线上接口，其中含发布、退款等写操作；
+* `autoPublish=false`：deploy 只是把整批产物传成 Central Portal 上的草稿，去网页核对无误再点 Publish，
+  点完不可撤回、版本号不能重用；
+* `wechat-report` 是纯报告模块，已设 `maven.deploy.skip`，不参与发布；
+* Windows 上 gpg 不在 PATH 时用 `-Dgpg.executable="<gpg.exe 完整路径>"` 指定（推荐装 Gpg4win，
+  Git 自带的 gpg 在 PowerShell 里跑容易卡在 keyboxd / 锁文件上）。
+
 ---
 
 ## 四、安装
@@ -229,12 +277,12 @@ mvn clean install -DskipTests
 ```xml
 
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-core</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-<groupId>com.qian</groupId>
+<groupId>io.github.timbersea</groupId>
 <artifactId>wechat-official-account</artifactId>
 <version>2.0.0</version>
 </dependency>
@@ -242,6 +290,8 @@ mvn clean install -DskipTests
 
 模块间依赖很简单：公众号体系的平台模块都只依赖 `wechat-core`，彼此之间没有耦合，可以只引需要的那几个；`wechat-pay`
 自成一体，业务项目按需单独引它即可（不引 `wechat-core` 也能跑）。
+
+坐标 `groupId` 统一是 `io.github.timbersea`，Java 包名是 `com.qian.*`，两者本来就可以不一样。
 
 ---
 
@@ -559,42 +609,42 @@ wechat:
 ```xml
 <!-- 需要哪个模块就引哪个 starter，starter 会带进对应的 SDK 模块 -->
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-official-account-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-service-accounts-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-miniapp-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-open-platform-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-channels-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-channels-shop-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-conversation-ai-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
-  <groupId>com.qian</groupId>
+  <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-pay-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
@@ -792,10 +842,10 @@ wechat-xxx/src/test/java/...   # TestBase（读环境变量）+ 一方法一测�
 参数没加引号，PowerShell 把 `-Dwx.appid=xxx` 拆成了两段；③单独 `mvn -pl <module> test` 没带 `-am`，解析到本地仓库里过期的
 `wechat-core`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
 
-**Q：`Could not find artifact com.qian:wesmile:pom:2.0.0`？**
+**Q：`Could not find artifact io.github.timbersea:wesmile:pom:2.0.0`？**
 
 在 IDE 里单独跑某个模块（`mvn -f wechat-xxx/pom.xml test`）时，`wechat-core` 要从本地仓库解析，而它的父 POM 是根工程的
-`com.qian:wesmile:pom`。根工程从没执行过 `install`，或者改过根 pom 之后没重装，就会出现这个报错。修复：
+`io.github.timbersea:wesmile:pom`。根工程从没执行过 `install`，或者改过根 pom 之后没重装，就会出现这个报错。修复：
 
 ```bash
 mvn -B -N install -DskipTests          # 先把根 POM 装进本地仓库

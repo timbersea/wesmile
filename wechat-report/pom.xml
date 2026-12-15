@@ -2,13 +2,18 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.qian</groupId>
+    <groupId>io.github.timbersea</groupId>
     <artifactId>wesmile</artifactId>
     <version>2.0.0</version>
   </parent>
 
   <artifactId>wechat-report</artifactId>
   <packaging>pom</packaging>
+
+  <!-- 纯聚合模块，没有源码也不产出 jar，不发布到公共仓库 -->
+  <properties>
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
 
   <name>wechat-report</name>
   <description>汇总各子模块的单元测试结果，生成一张总的 HTML 报告</description>
