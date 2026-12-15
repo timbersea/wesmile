@@ -244,9 +244,34 @@ target/site/surefire-report.html
 ```bash
 gpg --list-secret-keys --keyid-format=long              # 拿到 key id
 gpg --keyserver keys.openpgp.org --send-keys <KEYID>
+gpg --keyserver keyserver.ubuntu.com --send-keys <KEYID>
 ```
 
-**发布**
+Windows 上推荐装 GnuPG 官方安装包（`winget install GnuPG.GnuPG`），Git 自带的 gpg 不是完整发行版，
+在 PowerShell 里常卡在 keyboxd / 锁文件上。
+
+**先发一版 SNAPSHOT 验证链路**
+
+```bash
+mvn -B -Prelease deploy -DskipTests
+```
+
+版本号以 `-SNAPSHOT` 结尾时，产物会传到 Central 的快照仓库
+`https://central.sonatype.com/repository/maven-snapshots/`，可以用来验证令牌、签名、包结构是否都对，
+不影响正式仓库。要在别的工程里试引：
+
+```xml
+<repositories>
+  <repository>
+    <id>central-snapshots</id>
+    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+    <snapshots><enabled>true</enabled></snapshots>
+    <releases><enabled>false</enabled></releases>
+  </repository>
+</repositories>
+```
+
+**正式发布**
 
 ```bash
 mvn -B -Prelease clean deploy -DskipTests
@@ -258,9 +283,11 @@ mvn -B -Prelease clean deploy -DskipTests
 * `-DskipTests` 必带：绝大多数用例会真实请求微信线上接口，其中含发布、退款等写操作；
 * `autoPublish=false`：deploy 只是把整批产物传成 Central Portal 上的草稿，去网页核对无误再点 Publish，
   点完不可撤回、版本号不能重用；
+* 整批上传是在反应堆最后一个模块才真正执行（`target/central-deferred/` 暂存），所以中途失败可以用
+  `-rf :wechat-report` 只重跑上传，不必重新编译；
 * `wechat-report` 是纯报告模块，已设 `maven.deploy.skip`，不参与发布；
-* Windows 上 gpg 不在 PATH 时用 `-Dgpg.executable="<gpg.exe 完整路径>"` 指定（推荐装 Gpg4win，
-  Git 自带的 gpg 在 PowerShell 里跑容易卡在 keyboxd / 锁文件上）。
+* Windows 上 gpg 不在 PATH 时用 `-Dgpg.executable="<gpg.exe 完整路径>"` 指定，
+  例如 `-Dgpg.executable="C:\Program Files\GnuPG\bin\gpg.exe"`。
 
 ---
 
