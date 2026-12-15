@@ -1,9 +1,9 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
-com.qian.spring.boot.autoconfigure.officialaccount.WeChatOfficialAccountAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.serviceaccounts.WeChatServiceAccountsAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.miniapp.WeChatMiniProgramAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.openplatform.WeChatOpenPlatformAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.channels.WeChatChannelsAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.channelsshop.WeChatChannelsShopAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.conversationai.WeChatConversationAiAutoConfiguration,\
-com.qian.spring.boot.autoconfigure.pay.WeChatPayAutoConfiguration
+io.github.timbersea.spring.boot.autoconfigure.officialaccount.WeChatOfficialAccountAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.serviceaccounts.WeChatServiceAccountsAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.miniapp.WeChatMiniProgramAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.openplatform.WeChatOpenPlatformAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.channels.WeChatChannelsAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.channelsshop.WeChatChannelsShopAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.conversationai.WeChatConversationAiAutoConfiguration,\
+io.github.timbersea.spring.boot.autoconfigure.pay.WeChatPayAutoConfiguration

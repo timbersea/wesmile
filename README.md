@@ -14,17 +14,17 @@ Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手�
 
 | 模块                        | Java 包                      | 覆盖能力                                                                                                                 | 规模（接口文件 / 方法）       |
 |---------------------------|-----------------------------|----------------------------------------------------------------------------------------------------------------------|---------------------|
-| `wechat-core`             | `com.qian.core`             | 客户端、token 管理、错误转换、调试日志，所有模块的底座                                                                                       | 9 个核心类              |
-| `wechat-official-account` | `com.qian.official.account` | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                                                      | 26 / 134            |
-| `wechat-service-accounts` | `com.qian.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等                            | 39 / 196            |
-| `wechat-miniapp`          | `com.qian.miniapp`          | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2                                                                                        | 6 / 15（手写）          |
-| `wechat-open-platform`    | `com.qian.open.platform`    | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等                                | 50 / 243（220 个唯一路径） |
-| `wechat-channels`         | `com.qian.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                                                      | 14 / 49             |
-| `wechat-channels-shop`    | `com.qian.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                                             | 46 / 291            |
-| `wechat-conversation-ai`  | `com.qian.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                                           | 3 / 6（手写）           |
-| `wechat-pay`              | `com.qian.pay`              | 微信支付 APIv3：JSAPI/APP/H5/Native/小程序、合单支付、AI 支付（x402）、医保、分账、商家转账、支付分与停车、代金券/委托营销/支付有礼/智慧商圈/支付即服务、投诉、平台证书，自带签名验签与回调解密内核 | 25 / 128（+10 个内核类）  |
-| `wechat-spring`           | `com.qian.spring.wechat`    | 把各模块接口托管成 Spring bean（对标 mybatis-spring），纯 spring-context 即可，不依赖 Spring Boot                                   | 约 20 个类（含 XML 命名空间） |
-| `wechat-spring-boot-starters` | `com.qian.spring.boot.autoconfigure` | Spring Boot Starter 聚合工程：一个功能模块一个 starter，引入即自动装配客户端与接口代理                                              | 1 个 autoconfigure + 8 个 starter |
+| `wechat-core`             | `io.github.timbersea.core`             | 客户端、token 管理、错误转换、调试日志，所有模块的底座                                                                                       | 9 个核心类              |
+| `wechat-official-account` | `io.github.timbersea.official.account` | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                                                      | 26 / 134            |
+| `wechat-service-accounts` | `io.github.timbersea.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等                            | 39 / 196            |
+| `wechat-miniapp`          | `io.github.timbersea.miniapp`          | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2                                                                                        | 6 / 15（手写）          |
+| `wechat-open-platform`    | `io.github.timbersea.open.platform`    | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等                                | 50 / 243（220 个唯一路径） |
+| `wechat-channels`         | `io.github.timbersea.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                                                      | 14 / 49             |
+| `wechat-channels-shop`    | `io.github.timbersea.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                                             | 46 / 291            |
+| `wechat-conversation-ai`  | `io.github.timbersea.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                                           | 3 / 6（手写）           |
+| `wechat-pay`              | `io.github.timbersea.pay`              | 微信支付 APIv3：JSAPI/APP/H5/Native/小程序、合单支付、AI 支付（x402）、医保、分账、商家转账、支付分与停车、代金券/委托营销/支付有礼/智慧商圈/支付即服务、投诉、平台证书，自带签名验签与回调解密内核 | 25 / 128（+10 个内核类）  |
+| `wechat-spring`           | `io.github.timbersea.spring.wechat`    | 把各模块接口托管成 Spring bean（对标 mybatis-spring），纯 spring-context 即可，不依赖 Spring Boot                                   | 约 20 个类（含 XML 命名空间） |
+| `wechat-spring-boot-starters` | `io.github.timbersea.spring.boot.autoconfigure` | Spring Boot Starter 聚合工程：一个功能模块一个 starter，引入即自动装配客户端与接口代理                                              | 1 个 autoconfigure + 8 个 starter |
 | `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                                                           | 无代码                 |
 
 测试覆盖：生成模块采用「一方法一测试」，全部直连微信线上接口；`wechat-pay` 额外生成一套真实请求测试（未配置商户证书时自动
@@ -47,7 +47,7 @@ skip）；手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6 
             └─ WechatCallLogger                    // DEBUG 级别输出请求/响应调试日志
 ```
 
-### 2. 核心组件（`com.qian.core`）
+### 2. 核心组件（`io.github.timbersea.core`）
 
 | 类                                               | 职责                                                                                                                                                                  |
 |-------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -216,8 +216,8 @@ target/site/surefire-report.html
 
 ### 7. 发布到 Maven Central
 
-坐标 `groupId` 是 `io.github.timbersea`（Maven Central 用 GitHub 账号验证命名空间），Java 包名仍然是 `com.qian.*`，
-两者不要求一致，改坐标不影响任何 import。
+坐标 `groupId` 和 Java 包名统一都是 `io.github.timbersea`（Maven Central 用 GitHub 账号验证命名空间），
+坐标与包名保持一致，省得引用时对不上。
 
 发布用到的插件（javadoc / gpg / central-publishing）都收在根 pom 的 `release` profile 里，
 普通构建 `mvn clean install` 完全不会碰，离线也能跑。
@@ -291,7 +291,7 @@ mvn clean install -DskipTests
 模块间依赖很简单：公众号体系的平台模块都只依赖 `wechat-core`，彼此之间没有耦合，可以只引需要的那几个；`wechat-pay`
 自成一体，业务项目按需单独引它即可（不引 `wechat-core` 也能跑）。
 
-坐标 `groupId` 统一是 `io.github.timbersea`，Java 包名是 `com.qian.*`，两者本来就可以不一样。
+坐标 `groupId` 与 Java 包名都统一是 `io.github.timbersea`。
 
 ---
 
@@ -300,8 +300,8 @@ mvn clean install -DskipTests
 ### 1. 初始化
 
 ```java
-import com.qian.core.WeChat;
-import com.qian.core.InMemoryWxTokenStorage;
+import io.github.timbersea.core.WeChat;
+import io.github.timbersea.core.InMemoryWxTokenStorage;
 
 // 最简：默认域名 https://api.weixin.qq.com + 内存 token 存储
 WeChat weChat = new WeChat();
@@ -423,11 +423,11 @@ getAccessToken(headers, req);
 
 ### 6. 打开调试日志
 
-SDK 用 SLF4J 输出，日志器名 `com.qian.core.WechatCallLogger`，默认只在 DEBUG 生效。加一段 logback 配置即可看到完整请求/响应：
+SDK 用 SLF4J 输出，日志器名 `io.github.timbersea.core.WechatCallLogger`，默认只在 DEBUG 生效。加一段 logback 配置即可看到完整请求/响应：
 
 ```xml
 
-<logger name="com.qian.core.WechatCallLogger" level="DEBUG"/>
+<logger name="io.github.timbersea.core.WechatCallLogger" level="DEBUG"/>
 ```
 
 输出内容（节选，实际格式以 `WechatCallLogger` 为准）：
@@ -513,11 +513,11 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 
    | 档案 | 模块 | 包 |
       | --- | --- | --- |
-   | `subscription` | `wechat-official-account` | `com.qian.official.account` |
-   | `service` | `wechat-service-accounts` | `com.qian.service.accounts` |
-   | `oplatform` | `wechat-open-platform` | `com.qian.open.platform` |
-   | `shop` | `wechat-channels-shop` | `com.qian.channels.shop` |
-   | `channels` | `wechat-channels` | `com.qian.channels` |
+   | `subscription` | `wechat-official-account` | `io.github.timbersea.official.account` |
+   | `service` | `wechat-service-accounts` | `io.github.timbersea.service.accounts` |
+   | `oplatform` | `wechat-open-platform` | `io.github.timbersea.open.platform` |
+   | `shop` | `wechat-channels-shop` | `io.github.timbersea.channels.shop` |
+   | `channels` | `wechat-channels` | `io.github.timbersea.channels` |
 
    微信支付单独一套：`python script/wechat_pay_codegen.py [--offline]`，改接口清单时同步维护 `script/pay_api_catalog.csv`。
 
@@ -534,7 +534,7 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 
 ```java
 @Configuration
-@WeChatScan(basePackages = "com.qian.official.account", beanNamePrefix = "oa")
+@WeChatScan(basePackages = "io.github.timbersea.official.account", beanNamePrefix = "oa")
 public class WeChatConfig {
     @Bean
     public WeChatFactoryBean weChat() {
@@ -549,11 +549,11 @@ public class WeChatConfig {
 XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
 
 ```xml
-<bean id="weChat" class="com.qian.spring.wechat.WeChatFactoryBean">
+<bean id="weChat" class="io.github.timbersea.spring.wechat.WeChatFactoryBean">
   <property name="appId" value="${wechat.app-id}"/>
   <property name="appSecret" value="${wechat.app-secret}"/>
 </bean>
-<wechat:scan base-package="com.qian.official.account" we-chat-ref="weChat" bean-name-prefix="oa"/>
+<wechat:scan base-package="io.github.timbersea.official.account" we-chat-ref="weChat" bean-name-prefix="oa"/>
 ```
 
 也可以完全不用注解，注册一个 `WeChatScannerConfigurer`（`basePackage` / `weChatRef` / `beanNamePrefix` / `excludePackages` /
@@ -589,7 +589,7 @@ wechat:
 | `wechat-service-accounts-spring-boot-starter` | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` |
 | `wechat-miniapp-spring-boot-starter` | `wechat.miniapp` | `weChatMiniProgram` | `mp` |
 | `wechat-open-platform-spring-boot-starter` | `wechat.open-platform` | `weChatOpenPlatform` | `open` |
-| `wechat-channels-spring-boot-starter` | `wechat.channels` | `weChatChannels` | `ch`（排除 `com.qian.channels.shop`） |
+| `wechat-channels-spring-boot-starter` | `wechat.channels` | `weChatChannels` | `ch`（排除 `io.github.timbersea.channels.shop`） |
 | `wechat-channels-shop-spring-boot-starter` | `wechat.channels-shop` | `weChatChannelsShop` | `shop` |
 | `wechat-conversation-ai-spring-boot-starter` | `wechat.conversation-ai` | `weChatConversationAi` | `ai` |
 | `wechat-pay-spring-boot-starter` | `wechat.pay` | `weChatPayClient` | `pay` |
@@ -598,9 +598,9 @@ wechat:
 不会因为少配一个模块就启动失败。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、`<前缀>.client-ref` 指定自己定义的客户端 bean、
 `<前缀>.api-host` 换接口域名。
 
-视频号与小店是父子包，所以 `channels` starter 扫描时显式排除了 `com.qian.channels.shop`，两个 starter 可以同时引入。
+视频号与小店是父子包，所以 `channels` starter 扫描时显式排除了 `io.github.timbersea.channels.shop`，两个 starter 可以同时引入。
 
-非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "com.qian.channels.shop")`。
+非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "io.github.timbersea.channels.shop")`。
 
 **③ 全量配置示例（8 个 starter 全引）**
 
@@ -660,7 +660,7 @@ wechat:
     app-secret: 00000000000000000000000000000001
     api-host: https://api.weixin.qq.com          # 可选，默认就是这个
     enable-log: true                             # 可选，默认 true，逐条打印请求/响应
-    base-packages: com.qian.official.account     # 可选，默认就是这个包
+    base-packages: io.github.timbersea.official.account     # 可选，默认就是这个包
     client-ref: weChatOfficialAccount            # 可选，改用自定义的 WeChat bean 时填 bean 名
 
   # 服务号（和公众号不是同一套凭证，别混用）
@@ -669,7 +669,7 @@ wechat:
     app-secret: 00000000000000000000000000000002
     api-host: https://api.weixin.qq.com
     enable-log: true
-    base-packages: com.qian.service.accounts
+    base-packages: io.github.timbersea.service.accounts
     client-ref: weChatServiceAccounts
 
   # 小程序
@@ -678,7 +678,7 @@ wechat:
     app-secret: 00000000000000000000000000000003
     api-host: https://api.weixin.qq.com
     enable-log: true
-    base-packages: com.qian.miniapp
+    base-packages: io.github.timbersea.miniapp
     client-ref: weChatMiniProgram
 
   # 开放平台（第三方平台）：app-id/app-secret 填的是 component_appid / component_appsecret
@@ -687,16 +687,16 @@ wechat:
     app-secret: 00000000000000000000000000000004
     api-host: https://api.weixin.qq.com
     enable-log: true
-    base-packages: com.qian.open.platform
+    base-packages: io.github.timbersea.open.platform
     client-ref: weChatOpenPlatform
 
-  # 视频号（自动排除 com.qian.channels.shop，和小店 starter 可共存）
+  # 视频号（自动排除 io.github.timbersea.channels.shop，和小店 starter 可共存）
   channels:
     app-id: wx0000000000000005
     app-secret: 00000000000000000000000000000005
     api-host: https://api.weixin.qq.com
     enable-log: true
-    base-packages: com.qian.channels
+    base-packages: io.github.timbersea.channels
     client-ref: weChatChannels
 
   # 微信小店
@@ -705,7 +705,7 @@ wechat:
     app-secret: 00000000000000000000000000000006
     api-host: https://api.weixin.qq.com
     enable-log: true
-    base-packages: com.qian.channels.shop
+    base-packages: io.github.timbersea.channels.shop
     client-ref: weChatChannelsShop
 
   # 对话开放平台：域名与其他模块不同，鉴权走 header 签名（接口方法上显式传 HeaderMap）
@@ -714,7 +714,7 @@ wechat:
     app-secret: your-bot-token
     api-host: https://openaiapi.weixin.qq.com/
     enable-log: true
-    base-packages: com.qian.conversation.ai
+    base-packages: io.github.timbersea.conversation.ai
     client-ref: weChatConversationAi
 
   # 微信支付 APIv3：没有 app-id，靠 mch-id 触发
@@ -730,7 +730,7 @@ wechat:
     base-url: https://api.mch.weixin.qq.com          # 可选，默认就是这个
     verify-signature: true                           # 可选，是否校验应答签名
     strict-verify: true                              # 可选，校验失败是抛异常还是只告警
-    base-packages: com.qian.pay                      # 可选，默认就是这个包
+    base-packages: io.github.timbersea.pay                      # 可选，默认就是这个包
     client-ref: weChatPayClient                      # 可选，改用自定义的支付客户端 bean
 ```
 

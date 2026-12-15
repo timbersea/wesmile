@@ -149,12 +149,12 @@ JAVA_KEYWORDS = {
 
 # 已由公共接口提供的方法（HTTP + path）
 INHERITED = {
-    "com.qian.pay.payment.common.WeChatPayRefundApi": {
+    "io.github.timbersea.pay.payment.common.WeChatPayRefundApi": {
         ("POST", "/v3/refund/domestic/refunds"),
         ("GET", "/v3/refund/domestic/refunds/{out_refund_no}"),
         ("POST", "/v3/refund/domestic/refunds/{refund_id}/apply-abnormal-refund"),
     },
-    "com.qian.pay.payment.common.WeChatPayBillApi": {
+    "io.github.timbersea.pay.payment.common.WeChatPayBillApi": {
         ("GET", "/v3/bill/tradebill"),
         ("GET", "/v3/bill/fundflowbill"),
         ("GET", "{download_url}"),
@@ -689,7 +689,7 @@ def write_live_test(pkg, iface, api_title, rows):
     parts = []
     parts.append("package %s;" % pkg)
     parts.append("")
-    parts.append("import com.qian.pay.PayTestBase;")
+    parts.append("import io.github.timbersea.pay.PayTestBase;")
     parts.append("import org.junit.jupiter.api.BeforeAll;")
     parts.append("import org.junit.jupiter.api.Test;")
     parts.append("")
@@ -746,7 +746,7 @@ def write_test(pkg, iface, api_title, specs):
     parts = []
     parts.append("package %s;" % pkg)
     parts.append("")
-    parts.append("import com.qian.pay.PayApiContractTestSupport;")
+    parts.append("import io.github.timbersea.pay.PayApiContractTestSupport;")
     parts.append("import org.junit.jupiter.api.Test;")
     for v in verbs:
         parts.append("import retrofit2.http.%s;" % v)

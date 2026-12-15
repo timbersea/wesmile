@@ -24,7 +24,7 @@ download_url（动态地址），路径列以 {download_url} 表示。
 ## 二、包结构
 
 ```
-com.qian.pay
+io.github.timbersea.pay
 ├── core                             # 客户端、签名、验签、解密（待确认后实现）
 ├── payment
 │   ├── jsapi                        WeChatPayJsapiService
@@ -62,7 +62,7 @@ com.qian.pay
 
 ### 支付产品
 
-#### 1. `com.qian.pay.payment.jsapi` → `WeChatPayJsapiService`（JSAPI 支付）
+#### 1. `io.github.timbersea.pay.payment.jsapi` → `WeChatPayJsapiService`（JSAPI 支付）
 
 文档条目 13 个，服务端接口 10 个。
 
@@ -81,7 +81,7 @@ com.qian.pay
 
 不生成方法：JSAPI调起支付、支付成功回调通知、退款结果回调通知
 
-#### 2. `com.qian.pay.payment.app` → `WeChatPayAppService`（APP 支付）
+#### 2. `io.github.timbersea.pay.payment.app` → `WeChatPayAppService`（APP 支付）
 
 文档条目 13 个，服务端接口 10 个。
 
@@ -100,7 +100,7 @@ com.qian.pay
 
 不生成方法：APP调起支付、支付成功回调通知、退款结果通知
 
-#### 3. `com.qian.pay.payment.h5` → `WeChatPayH5Service`（H5 支付）
+#### 3. `io.github.timbersea.pay.payment.h5` → `WeChatPayH5Service`（H5 支付）
 
 文档条目 13 个，服务端接口 10 个。
 
@@ -119,7 +119,7 @@ com.qian.pay
 
 不生成方法：H5调起支付、支付成功回调通知、退款结果回调通知
 
-#### 4. `com.qian.pay.payment.nativepay` → `WeChatPayNativeService`（Native 支付）
+#### 4. `io.github.timbersea.pay.payment.nativepay` → `WeChatPayNativeService`（Native 支付）
 
 文档条目 13 个，服务端接口 10 个。
 
@@ -138,7 +138,7 @@ com.qian.pay
 
 不生成方法：Native调起支付、支付成功回调通知、退款结果回调通知
 
-#### 5. `com.qian.pay.payment.miniprogram` → `WeChatPayMiniProgramService`（小程序支付）
+#### 5. `io.github.timbersea.pay.payment.miniprogram` → `WeChatPayMiniProgramService`（小程序支付）
 
 文档条目 13 个，服务端接口 10 个。
 
@@ -157,7 +157,7 @@ com.qian.pay
 
 不生成方法：小程序调起支付、支付成功回调通知、退款结果回调通知
 
-#### 6. `com.qian.pay.payment.combine.jsapi` → `WeChatPayCombineJsapiService`（JSAPI 合单支付）
+#### 6. `io.github.timbersea.pay.payment.combine.jsapi` → `WeChatPayCombineJsapiService`（JSAPI 合单支付）
 
 文档条目 12 个，服务端接口 9 个。
 
@@ -175,7 +175,7 @@ com.qian.pay
 
 不生成方法：JSAPI调起支付、合单订单支付成功回调通知、退款结果回调通知
 
-#### 7. `com.qian.pay.payment.combine.app` → `WeChatPayCombineAppService`（APP 合单支付）
+#### 7. `io.github.timbersea.pay.payment.combine.app` → `WeChatPayCombineAppService`（APP 合单支付）
 
 文档条目 12 个，服务端接口 9 个。
 
@@ -193,7 +193,7 @@ com.qian.pay
 
 不生成方法：App调起支付、合单订单支付成功回调通知、退款结果回调通知
 
-#### 8. `com.qian.pay.payment.combine.h5` → `WeChatPayCombineH5Service`（H5 合单支付）
+#### 8. `io.github.timbersea.pay.payment.combine.h5` → `WeChatPayCombineH5Service`（H5 合单支付）
 
 文档条目 12 个，服务端接口 9 个。
 
@@ -211,7 +211,7 @@ com.qian.pay
 
 不生成方法：H5调起支付、合单订单支付成功回调通知、退款结果回调通知
 
-#### 9. `com.qian.pay.payment.combine.nativepay` → `WeChatPayCombineNativeService`（Native 合单支付）
+#### 9. `io.github.timbersea.pay.payment.combine.nativepay` → `WeChatPayCombineNativeService`（Native 合单支付）
 
 文档条目 12 个，服务端接口 9 个。
 
@@ -229,7 +229,7 @@ com.qian.pay
 
 不生成方法：Native调起支付、合单订单支付成功回调通知、退款结果回调通知
 
-#### 10. `com.qian.pay.payment.combine.miniprogram` → `WeChatPayCombineMiniProgramService`（小程序合单支付）
+#### 10. `io.github.timbersea.pay.payment.combine.miniprogram` → `WeChatPayCombineMiniProgramService`（小程序合单支付）
 
 文档条目 12 个，服务端接口 9 个。
 
@@ -247,7 +247,7 @@ com.qian.pay
 
 不生成方法：小程序调起支付、合单订单支付成功回调通知、退款结果回调通知
 
-#### 11. `com.qian.pay.payment.ai` → `WeChatPayAiPayService`（AI 支付（x402））
+#### 11. `io.github.timbersea.pay.payment.ai` → `WeChatPayAiPayService`（AI 支付（x402））
 
 文档条目 1 个，服务端接口 1 个。
 
@@ -255,7 +255,7 @@ com.qian.pay
 |---|---------|------|-------------------|--------------------------------------------------------------------|
 | 1 | x402预下单 | POST | `/aipay/preorder` | [4035576740](https://pay.weixin.qq.com/doc/v3/merchant/4035576740) |
 
-#### 12. `com.qian.pay.payment.medical` → `WeChatPayMedicalInsuranceService`（医保支付）
+#### 12. `io.github.timbersea.pay.payment.medical` → `WeChatPayMedicalInsuranceService`（医保支付）
 
 文档条目 7 个，服务端接口 3 个。
 
@@ -267,7 +267,7 @@ com.qian.pay
 
 不生成方法：小程序调起医保自费混合支付、JSAPI调起医保自费混合支付、医保混合收款成功通知、医保退款通知
 
-#### 13. `com.qian.pay.payment.refund` → `WeChatPayRefundService`（订单退款）
+#### 13. `io.github.timbersea.pay.payment.refund` → `WeChatPayRefundService`（订单退款）
 
 文档条目 4 个，服务端接口 3 个。
 
@@ -279,7 +279,7 @@ com.qian.pay
 
 不生成方法：退款结果通知
 
-#### 14. `com.qian.pay.payment.bill` → `WeChatPayBillService`（账单）
+#### 14. `io.github.timbersea.pay.payment.bill` → `WeChatPayBillService`（账单）
 
 文档条目 3 个，服务端接口 3 个。
 
@@ -289,7 +289,7 @@ com.qian.pay
 | 2 | 申请资金账单 | GET | `/v3/bill/fundflowbill` | [4013071235](https://pay.weixin.qq.com/doc/v3/merchant/4013071235) |
 | 3 | 下载账单   | GET | `{download_url}`        | [4013071238](https://pay.weixin.qq.com/doc/v3/merchant/4013071238) |
 
-#### 15. `com.qian.pay.payment.profitsharing` → `WeChatPayProfitSharingService`（分账）
+#### 15. `io.github.timbersea.pay.payment.profitsharing` → `WeChatPayProfitSharingService`（分账）
 
 文档条目 11 个，服务端接口 10 个。
 
@@ -310,7 +310,7 @@ com.qian.pay
 
 ### 转账产品
 
-#### 16. `com.qian.pay.transfer` → `WeChatPayTransferService`（商家转账）
+#### 16. `io.github.timbersea.pay.transfer` → `WeChatPayTransferService`（商家转账）
 
 文档条目 26 个，服务端接口 14 个（同路径去重后）。
 
@@ -335,7 +335,7 @@ com.qian.pay
 
 ### 支付分产品
 
-#### 17. `com.qian.pay.score.payscore` → `WeChatPayScoreService`（微信支付分）
+#### 17. `io.github.timbersea.pay.score.payscore` → `WeChatPayScoreService`（微信支付分）
 
 文档条目 23 个，服务端接口 8 个。
 
@@ -352,7 +352,7 @@ com.qian.pay
 
 不生成方法：Android、iOS、鸿蒙、wx.openBusinessView、wx.navigateToMiniProgram（停止新增）、JSAPI调起支付分确认订单页、确认订单回调通知、支付成功回调通知、退款结果通知、Android、iOS、鸿蒙、wx.openBusinessView、wx.navigateToMiniProgram（停止新增）、JSAPI调起支付分订单详情页
 
-#### 18. `com.qian.pay.score.parking` → `WeChatPayScoreParkingService`（支付分停车服务）
+#### 18. `io.github.timbersea.pay.score.parking` → `WeChatPayScoreParkingService`（支付分停车服务）
 
 文档条目 13 个，服务端接口 6 个。
 
@@ -369,7 +369,7 @@ com.qian.pay
 
 ### 营销产品
 
-#### 19. `com.qian.pay.marketing.coupon` → `WeChatPayCouponService`（代金券）
+#### 19. `io.github.timbersea.pay.marketing.coupon` → `WeChatPayCouponService`（代金券）
 
 文档条目 17 个，服务端接口 16 个。
 
@@ -394,7 +394,7 @@ com.qian.pay
 
 不生成方法：核销事件回调通知
 
-#### 20. `com.qian.pay.marketing.partner` → `WeChatPayPartnerService`（委托营销）
+#### 20. `io.github.timbersea.pay.marketing.partner` → `WeChatPayPartnerService`（委托营销）
 
 文档条目 2 个，服务端接口 2 个。
 
@@ -403,7 +403,7 @@ com.qian.pay
 | 1 | 建立合作关系   | POST | `/v3/marketing/partnerships/build` | [4012380498](https://pay.weixin.qq.com/doc/v3/merchant/4012380498) |
 | 2 | 查询合作关系列表 | GET  | `/v3/marketing/partnerships`       | [4012380536](https://pay.weixin.qq.com/doc/v3/merchant/4012380536) |
 
-#### 21. `com.qian.pay.marketing.gift` → `WeChatPayGiftActivityService`（支付有礼）
+#### 21. `io.github.timbersea.pay.marketing.gift` → `WeChatPayGiftActivityService`（支付有礼）
 
 文档条目 9 个，服务端接口 9 个。
 
@@ -419,7 +419,7 @@ com.qian.pay
 | 8 | 删除活动发券商户号  | POST | `/v3/marketing/paygiftactivity/activities/{activity_id}/merchants/delete` | [4012466787](https://pay.weixin.qq.com/doc/v3/merchant/4012466787) |
 | 9 | 图片上传（营销专用） | POST | `/v3/marketing/favor/media/image-upload`                                  | [4012557248](https://pay.weixin.qq.com/doc/v3/merchant/4012557248) |
 
-#### 22. `com.qian.pay.marketing.smartcircle` → `WeChatPaySmartCircleService`（智慧商圈）
+#### 22. `io.github.timbersea.pay.marketing.smartcircle` → `WeChatPaySmartCircleService`（智慧商圈）
 
 文档条目 7 个，服务端接口 4 个。
 
@@ -432,7 +432,7 @@ com.qian.pay
 
 不生成方法：商圈会员积分服务授权结果通知、商圈会员场内支付结果通知、商圈会员场内退款结果通知
 
-#### 23. `com.qian.pay.marketing.staff` → `WeChatPayServiceStaffService`（支付即服务）
+#### 23. `io.github.timbersea.pay.marketing.staff` → `WeChatPayServiceStaffService`（支付即服务）
 
 文档条目 4 个，服务端接口 4 个。
 
@@ -445,7 +445,7 @@ com.qian.pay
 
 ### 交易支持产品
 
-#### 24. `com.qian.pay.trade.complaint` → `WeChatPayComplaintService`（消费者投诉 2.0）
+#### 24. `io.github.timbersea.pay.trade.complaint` → `WeChatPayComplaintService`（消费者投诉 2.0）
 
 文档条目 14 个，服务端接口 13 个。
 
@@ -469,7 +469,7 @@ com.qian.pay
 
 ### 安全工具
 
-#### 25. `com.qian.pay.security` → `WeChatPayCertificateService`（平台证书）
+#### 25. `io.github.timbersea.pay.security` → `WeChatPayCertificateService`（平台证书）
 
 文档条目 1 个，服务端接口 1 个。
 
@@ -487,7 +487,7 @@ com.qian.pay
 
 ## 五、待确认
 
-1. 退款（3 个）、账单（3 个）在 10 个支付产品接口里完全重复，是否抽到 `com.qian.pay.payment.common`，由各支付接口继承？—— *
+1. 退款（3 个）、账单（3 个）在 10 个支付产品接口里完全重复，是否抽到 `io.github.timbersea.pay.payment.common`，由各支付接口继承？—— *
    *已确认：抽出并继承。**
 2. 是否本轮一并实现 APIv3 鉴权内核（商户私钥 RSA 签名、平台证书 / 微信支付公钥验签、回调 AES-GCM 解密）？—— **已确认：本轮实现。
    **
@@ -501,9 +501,9 @@ com.qian.pay
 
 - 接口文件 25 个，方法 128 个（继承去重后），嵌套 Req/Resp 模型若干。
 - 契约测试 25 个文件、128 个用例（离线校验方法名/HTTP 方法/路径）；真实请求测试 25 个文件、128 个用例（读环境变量里的商户证书，未配置凭证自动
-  skip）；`com.qian.pay.core` 17 个内核用例。`mvn -pl wechat-pay test` 共 273 个用例，无凭证时 128 个跳过。
+  skip）；`io.github.timbersea.pay.core` 17 个内核用例。`mvn -pl wechat-pay test` 共 273 个用例，无凭证时 128 个跳过。
 
-### 内核（`com.qian.pay.core`）
+### 内核（`io.github.timbersea.pay.core`）
 
 `wechat-pay` 不依赖 `wechat-core`，只依赖 retrofit、converter-jackson、okhttp、jackson-databind，可单独打包使用。
 

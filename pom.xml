@@ -13,7 +13,7 @@
     以下元信息是发布到 Maven Central 的硬性要求（licenses / developers / scm / url），
     子模块继承根工程，无需各自重复声明。
     groupId 用 io.github.timbersea：Central 通过 GitHub 账号验证命名空间，
-    与 Java 包名 com.qian.* 不要求一致。
+    与 Java 包名 io.github.timbersea.* 不要求一致。
   -->
   <name>WeSmile</name>
   <description>微信全平台服务端 SDK：公众号、服务号、小程序、开放平台、视频号、微信小店、对话开放平台、微信支付 APIv3，并提供 Spring 与 Spring Boot Starter 集成</description>

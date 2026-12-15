@@ -1,2 +1,2 @@
-http\://www.qian.com/schema/wechat=com.qian.spring.wechat.service.config.WeChatNamespaceHandler
-http\://www.qian.com/schema/wechat-pay=com.qian.spring.wechat.pay.config.WeChatPayNamespaceHandler
+http\://www.qian.com/schema/wechat=io.github.timbersea.spring.wechat.service.config.WeChatNamespaceHandler
+http\://www.qian.com/schema/wechat-pay=io.github.timbersea.spring.wechat.pay.config.WeChatPayNamespaceHandler
