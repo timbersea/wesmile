@@ -187,6 +187,9 @@ mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getups
 
 根目录的 `.mvn/jvm.config`（空文件）用于让 `mvn` 在子目录执行时也能把 `maven.multiModuleProjectDirectory` 定位到仓库根。
 
+这一项只复制 `logback-test.xml` 这一个文件（`<testResources>` 里配了 `<includes>`），且只落在 `target/test-classes`，
+**不会进入最终 jar**——发布出去的 `wechat-core-2.0.0.jar` 里没有 logback 配置，使用方不受影响。
+
 ### 6. 测试报告
 
 每个业务模块各自生成一份 surefire 报告：

@@ -144,10 +144,15 @@
       测试日志配置统一放在仓库根目录 config/ 下，各模块不再自带 src/test/resources/logback.xml。
       maven.multiModuleProjectDirectory 由 mvn 启动脚本设置为仓库根目录（找不到 .mvn 时取当前目录），
       因此在仓库根执行 mvn 即可让所有模块把 config/logback-test.xml 复制到 target/test-classes。
+      只挑这一个文件：config 目录里将来放别的文件（含误跑 mvn 生成的 config/target）不会进测试类路径。
+      注意 testResources 只影响 target/test-classes，不会进入最终 jar。
     -->
     <testResources>
       <testResource>
         <directory>${maven.multiModuleProjectDirectory}/config</directory>
+        <includes>
+          <include>logback-test.xml</include>
+        </includes>
       </testResource>
       <testResource>
         <directory>${project.basedir}/src/test/resources</directory>
