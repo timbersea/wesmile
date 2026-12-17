@@ -87,7 +87,7 @@ def collect():
     """返回 [(module, [suite...]), ...]，只保留有测试结果的模块。
 
     模块既可能是根目录下的顶层模块，也可能是聚合工程里的子模块
-    （如 wechat-spring-boot-starters/wechat-spring-boot-autoconfigure），
+    （如历史结构里 wechat-spring-boot-starters/...），
     因此这里递归查找所有 target/surefire-reports。
     """
     order = module_order()

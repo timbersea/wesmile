@@ -505,7 +505,7 @@ io.github.timbersea.pay
 
 ### 内核（`io.github.timbersea.pay.core`）
 
-`wechat-pay` 不依赖 `wechat-core`，只依赖 retrofit、converter-jackson、okhttp、jackson-databind，可单独打包使用。
+`wechat-pay` 不依赖 `wechat-sdk`（原 `wechat-core`），只依赖 retrofit、converter-jackson、okhttp、jackson-databind，可单独打包使用。
 
 | 类                                           | 职责                                                      |
 |---------------------------------------------|---------------------------------------------------------|

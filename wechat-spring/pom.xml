@@ -18,10 +18,18 @@
   </properties>
 
   <dependencies>
+    <!--
+      SDK 与支付都声明为 optional：wechat-spring 只是「接口代理托管」的胶水层，不替使用方决定引哪半。
+      - 两个 starter 各自显式带进自己需要的 SDK（wechat-sdk-spring-boot-starter → wechat-sdk，
+        wechat-pay-spring-boot-starter → wechat-pay），互不传递带进另一半；
+      - 非 starter 的纯 Spring 工程按需自己声明 wechat-sdk（及可选的 wechat-pay）。
+      本模块自身的编译与测试不受 optional 影响（optional 依赖在本模块 classpath 上照常可用）。
+    -->
     <dependency>
       <groupId>io.github.timbersea</groupId>
-      <artifactId>wechat-core</artifactId>
+      <artifactId>wechat-sdk</artifactId>
       <version>${project.version}</version>
+      <optional>true</optional>
     </dependency>
     <!--
       支付模块是可选的：只接公众号/小程序的工程不必被迫引入 wechat-pay。
@@ -36,20 +44,6 @@
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-context</artifactId>
-    </dependency>
-
-    <!-- 仅测试需要：用真实接口验证扫描结果，不会传递给使用方 -->
-    <dependency>
-      <groupId>io.github.timbersea</groupId>
-      <artifactId>wechat-official-account</artifactId>
-      <version>${project.version}</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>io.github.timbersea</groupId>
-      <artifactId>wechat-service-accounts</artifactId>
-      <version>${project.version}</version>
-      <scope>test</scope>
     </dependency>
 
     <dependency>

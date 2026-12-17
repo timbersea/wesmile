@@ -35,8 +35,14 @@
     </developer>
   </developers>
 
+  <!--
+    Central 发布要求声明 SCM 信息，子模块自动继承，无需各自重复。
+    connection 用匿名可读的 https 只读地址（面向公众/工具），
+    developerConnection 用 ssh（需授权的开发者推送用）。
+    tag：快照发布保持 HEAD；打正式版本号（如 v2.0.0）时改成对应 git tag。
+  -->
   <scm>
-    <connection>scm:git:git@github.com:timbersea/wesmile.git</connection>
+    <connection>scm:git:https://github.com/timbersea/wesmile.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/timbersea/wesmile.git</developerConnection>
     <url>https://github.com/timbersea/wesmile</url>
     <tag>HEAD</tag>
@@ -56,17 +62,16 @@
   </properties>
 
   <modules>
-    <module>wechat-service-accounts</module>
-    <module>wechat-core</module>
-    <module>wechat-miniapp</module>
-    <module>wechat-official-account</module>
-    <module>wechat-open-platform</module>
-    <module>wechat-channels-shop</module>
-    <module>wechat-channels</module>
-    <module>wechat-conversation-ai</module>
+    <!-- 公共核心 + 公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台，按包名区分 -->
+    <module>wechat-sdk</module>
+    <!-- 微信支付 APIv3：认证与加密体系独立，单独一个坐标 -->
     <module>wechat-pay</module>
+    <!-- 非 starter 模式的 Spring 集成（对标 mybatis-spring） -->
     <module>wechat-spring</module>
-    <module>wechat-spring-boot-starters</module>
+    <!-- Spring Boot Starter（SDK）：带进 wechat-sdk + wechat-spring 与 7 个非支付模块的自动配置 -->
+    <module>wechat-sdk-spring-boot-starter</module>
+    <!-- Spring Boot Starter（支付）：带进 wechat-pay + wechat-spring 与支付自动配置 -->
+    <module>wechat-pay-spring-boot-starter</module>
     <!-- 必须放在最后：汇总前面所有模块的单元测试结果 -->
     <module>wechat-report</module>
   </modules>
@@ -174,23 +179,9 @@
 
   <build>
     <!--
-      测试日志配置统一放在仓库根目录 config/ 下，各模块不再自带 src/test/resources/logback.xml。
-      maven.multiModuleProjectDirectory 由 mvn 启动脚本设置为仓库根目录（找不到 .mvn 时取当前目录），
-      因此在仓库根执行 mvn 即可让所有模块把 config/logback-test.xml 复制到 target/test-classes。
-      只挑这一个文件：config 目录里将来放别的文件（含误跑 mvn 生成的 config/target）不会进测试类路径。
-      注意 testResources 只影响 target/test-classes，不会进入最终 jar。
+      测试日志配置 logback-test.xml 放在各模块自己的 src/test/resources 下（标准 Maven 布局），
+      只会复制到 target/test-classes，不会进入最终 jar。
     -->
-    <testResources>
-      <testResource>
-        <directory>${maven.multiModuleProjectDirectory}/config</directory>
-        <includes>
-          <include>logback-test.xml</include>
-        </includes>
-      </testResource>
-      <testResource>
-        <directory>${project.basedir}/src/test/resources</directory>
-      </testResource>
-    </testResources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -447,11 +438,11 @@
               <autoPublish>false</autoPublish>
               <!--
                 wechat-report 是纯报告聚合模块，只有 pom 没有产物，不参与发布。
-                注意它的 maven.deploy.skip 对这个插件的 bundle 不起作用（插件收的是整个反应堆），
-                必须在这里显式排除。
+                该插件的 excludeArtifacts 比的是 artifactId（不是 groupId:artifactId），
+                只写坐标全名是匹配不上的；同时它在 snapshot 与 release 两条路径都会过滤。
               -->
               <excludeArtifacts>
-                <excludeArtifact>io.github.timbersea:wechat-report</excludeArtifact>
+                <excludeArtifact>wechat-report</excludeArtifact>
               </excludeArtifacts>
             </configuration>
           </plugin>

@@ -10,9 +10,15 @@
   <artifactId>wechat-report</artifactId>
   <packaging>pom</packaging>
 
-  <!-- 纯聚合模块，没有源码也不产出 jar，不发布到公共仓库 -->
+  <!--
+    纯聚合模块，没有源码也不产出 jar，不发布到公共仓库。
+    - maven.deploy.skip：不让 maven-deploy-plugin 把它当普通模块部署；
+    - skipPublishing：central-publishing 插件（0.12.0）认这个属性，把本模块产物排除在 bundle 之外
+      （它在 bundle 里按 artifactId 过滤，根 pom 的 excludeArtifacts 也同步列了 wechat-report）。
+  -->
   <properties>
     <maven.deploy.skip>true</maven.deploy.skip>
+    <skipPublishing>true</skipPublishing>
   </properties>
 
   <name>wechat-report</name>

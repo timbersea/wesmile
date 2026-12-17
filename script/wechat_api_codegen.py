@@ -27,18 +27,18 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DOC_HOST = "https://developers.weixin.qq.com"
 
-# ---- 当前生效的配置（默认：订阅号文档，输出到 wechat-official-account 模块）----
+# ---- 当前生效的配置（默认：订阅号文档，输出到 wechat-sdk 模块的公众号包）----
 INDEX_URL = DOC_HOST + "/doc/subscription/api/index.md"
 # 生成代码的 Java 包名
 PKG = "io.github.timbersea.official.account"
 # 生成的 Java 接口输出目录（相对 script/ 的路径）
 OUT_DIR = os.path.normpath(os.path.join(
-    SCRIPT_DIR, "..", "wechat-official-account", "src", "main", "java", "com", "qian", "official", "account"))
+    SCRIPT_DIR, "..", "wechat-sdk", "src", "main", "java", "io", "github", "timbersea", "official", "account"))
 # 文档缓存目录（相对 script/ 的路径）
 CACHE_DIR = os.path.normpath(os.path.join(SCRIPT_DIR, ".cache"))
 # 单元测试输出目录（相对 script/ 的路径）
 TEST_OUT_DIR = os.path.normpath(os.path.join(
-    SCRIPT_DIR, "..", "wechat-official-account", "src", "test", "java", "com", "qian"))
+    SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea"))
 # 单元测试所在包
 TEST_PKG = "io.github.timbersea"
 
@@ -296,11 +296,11 @@ PROFILES = {
         "index_url": DOC_HOST + "/doc/subscription/api/index.md",
         "pkg": "io.github.timbersea.official.account",
         "out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-official-account",
-            "src", "main", "java", "com", "qian", "official", "account")),
+            SCRIPT_DIR, "..", "wechat-sdk",
+            "src", "main", "java", "io", "github", "timbersea", "official", "account")),
         "cache_dir": os.path.normpath(os.path.join(SCRIPT_DIR, ".cache")),
         "test_out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-official-account", "src", "test", "java", "com", "qian")),
+            SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea")),
         "test_pkg": "io.github.timbersea",
         "group_class": SUBSCRIPTION_GROUP_CLASS,
     },
@@ -308,11 +308,11 @@ PROFILES = {
         "index_url": DOC_HOST + "/doc/service/api/index.md",
         "pkg": "io.github.timbersea.service.accounts",
         "out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-service-accounts",
-            "src", "main", "java", "com", "qian", "service", "accounts")),
+            SCRIPT_DIR, "..", "wechat-sdk",
+            "src", "main", "java", "io", "github", "timbersea", "service", "accounts")),
         "cache_dir": os.path.normpath(os.path.join(SCRIPT_DIR, ".cache-service")),
         "test_out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-service-accounts", "src", "test", "java", "com", "qian", "accounts")),
+            SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea", "accounts")),
         "test_pkg": "io.github.timbersea.accounts",
         "group_class": SERVICE_GROUP_CLASS,
     },
@@ -320,11 +320,11 @@ PROFILES = {
         "index_url": DOC_HOST + "/doc/oplatform/openApi/index.md",
         "pkg": "io.github.timbersea.open.platform",
         "out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-open-platform",
-            "src", "main", "java", "com", "qian", "open", "platform")),
+            SCRIPT_DIR, "..", "wechat-sdk",
+            "src", "main", "java", "io", "github", "timbersea", "open", "platform")),
         "cache_dir": os.path.normpath(os.path.join(SCRIPT_DIR, ".cache-oplatform")),
         "test_out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-open-platform", "src", "test", "java", "com", "qian", "open", "platform")),
+            SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea", "open", "platform")),
         "test_pkg": "io.github.timbersea.open.platform",
         "group_class": OPLATFORM_GROUP_CLASS,
         "doc_label": "微信开放平台",
@@ -333,11 +333,11 @@ PROFILES = {
         "index_url": DOC_HOST + "/doc/store/shop/API/index.md",
         "pkg": "io.github.timbersea.channels.shop",
         "out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-channels-shop",
-            "src", "main", "java", "com", "qian", "channels", "shop")),
+            SCRIPT_DIR, "..", "wechat-sdk",
+            "src", "main", "java", "io", "github", "timbersea", "channels", "shop")),
         "cache_dir": os.path.normpath(os.path.join(SCRIPT_DIR, ".cache-shop")),
         "test_out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-channels-shop", "src", "test", "java", "com", "qian", "channels", "shop")),
+            SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea", "channels", "shop")),
         "test_pkg": "io.github.timbersea.channels.shop",
         "group_class": SHOP_GROUP_CLASS,
         "doc_label": "微信小店",
@@ -346,10 +346,11 @@ PROFILES = {
         "index_url": DOC_HOST + "/doc/channels/api/index.md",
         "pkg": "io.github.timbersea.channels",
         "out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-channels", "src", "main", "java", "com", "qian", "channels")),
+            SCRIPT_DIR, "..", "wechat-sdk",
+            "src", "main", "java", "io", "github", "timbersea", "channels")),
         "cache_dir": os.path.normpath(os.path.join(SCRIPT_DIR, ".cache-channels")),
         "test_out_dir": os.path.normpath(os.path.join(
-            SCRIPT_DIR, "..", "wechat-channels", "src", "test", "java", "com", "qian", "channels")),
+            SCRIPT_DIR, "..", "wechat-sdk", "src", "test", "java", "io", "github", "timbersea", "channels")),
         "test_pkg": "io.github.timbersea.channels",
         "group_class": CHANNELS_GROUP_CLASS,
         "doc_label": "视频号",

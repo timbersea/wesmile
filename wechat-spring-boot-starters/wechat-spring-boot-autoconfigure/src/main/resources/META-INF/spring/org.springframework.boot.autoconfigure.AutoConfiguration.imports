@@ -1,8 +1,0 @@
-io.github.timbersea.spring.boot.autoconfigure.officialaccount.WeChatOfficialAccountAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.serviceaccounts.WeChatServiceAccountsAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.miniapp.WeChatMiniProgramAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.openplatform.WeChatOpenPlatformAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.channels.WeChatChannelsAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.channelsshop.WeChatChannelsShopAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.conversationai.WeChatConversationAiAutoConfiguration
-io.github.timbersea.spring.boot.autoconfigure.pay.WeChatPayAutoConfiguration

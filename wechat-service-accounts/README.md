@@ -1,1 +1,0 @@
-微信服务号sdk,文档地址https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html

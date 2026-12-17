@@ -4,31 +4,37 @@
 URL、不拼 query、不手动换 access_token。
 
 项目起点是 2019 年基于 JDK 动态代理自研的一套「类 MyBatis Mapper」的 SDK；后来发现 Retrofit 已经把这件事做得更完整，于是整体换成
-**Retrofit + OkHttp + Jackson** 作为底层，`wechat-core` 负责 access_token 生命周期与请求治理，其余模块只放接口声明与
+**Retrofit + OkHttp + Jackson** 作为底层，`wechat-sdk` 里的公共核心 `io.github.timbersea.core` 负责 access_token 生命周期与请求治理，其余包只放接口声明与
 Req/Resp 实体。随着 AI 编码能力成熟，原本「照着官方文档手抄接口」的重复劳动改由脚本自动完成，五套文档共生成 913 个接口方法（另加
 21 个手写方法）。
+
+仓库只拆成 **6 个 Maven 模块**：请求方式相同的平台（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）合在同一个
+`wechat-sdk` jar 里、按包名区分，不再一个平台一个模块；只有认证与加密体系完全不同的微信支付留在独立的 `wechat-pay`。
+Spring 集成是 `wechat-spring`，再往上对应两个 Spring Boot Starter：`wechat-sdk-spring-boot-starter`（非支付能力）和
+`wechat-pay-spring-boot-starter`（微信支付），外加一个只做测试报告聚合的 `wechat-report`（不发布）。
 
 ---
 
 ## 一、模块功能
 
-| 模块                        | Java 包                      | 覆盖能力                                                                                                                 | 规模（接口文件 / 方法）       |
-|---------------------------|-----------------------------|----------------------------------------------------------------------------------------------------------------------|---------------------|
-| `wechat-core`             | `io.github.timbersea.core`             | 客户端、token 管理、错误转换、调试日志，所有模块的底座                                                                                       | 9 个核心类              |
-| `wechat-official-account` | `io.github.timbersea.official.account` | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等                                                                      | 26 / 134            |
-| `wechat-service-accounts` | `io.github.timbersea.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等                            | 39 / 196            |
-| `wechat-miniapp`          | `io.github.timbersea.miniapp`          | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2                                                                                        | 6 / 15（手写）          |
-| `wechat-open-platform`    | `io.github.timbersea.open.platform`    | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等                                | 50 / 243（220 个唯一路径） |
-| `wechat-channels`         | `io.github.timbersea.channels`         | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活                                                                                      | 14 / 49             |
-| `wechat-channels-shop`    | `io.github.timbersea.channels.shop`    | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等                                                                             | 46 / 291            |
-| `wechat-conversation-ai`  | `io.github.timbersea.conversation.ai`  | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务                                                                           | 3 / 6（手写）           |
-| `wechat-pay`              | `io.github.timbersea.pay`              | 微信支付 APIv3：JSAPI/APP/H5/Native/小程序、合单支付、AI 支付（x402）、医保、分账、商家转账、支付分与停车、代金券/委托营销/支付有礼/智慧商圈/支付即服务、投诉、平台证书，自带签名验签与回调解密内核 | 25 / 128（+10 个内核类）  |
-| `wechat-spring`           | `io.github.timbersea.spring.wechat`    | 把各模块接口托管成 Spring bean（对标 mybatis-spring），纯 spring-context 即可，不依赖 Spring Boot                                   | 约 20 个类（含 XML 命名空间） |
-| `wechat-spring-boot-starters` | `io.github.timbersea.spring.boot.autoconfigure` | Spring Boot Starter 聚合工程：一个功能模块一个 starter，引入即自动装配客户端与接口代理                                              | 1 个 autoconfigure + 8 个 starter |
-| `wechat-report`           | -                           | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告                                                                           | 无代码                 |
+| 模块 | 内容 | 覆盖能力 | 规模（接口文件 / 方法） |
+| --- | --- | --- | --- |
+| `wechat-sdk` | `io.github.timbersea.core` | 客户端、token 管理、错误转换、调试日志，所有平台的底座 | 9 个核心类 |
+|  | `io.github.timbersea.official.account` | 订阅号（公众号）服务端接口：基础、素材、草稿/发布、用户、标签、菜单、客服、数据统计、黑名单等 | 26 / 134 |
+|  | `io.github.timbersea.service.accounts` | 服务号接口：基础、素材/图片、草稿/发布、用户、标签、菜单、客服账号/消息/会话、模板消息与订阅消息、评论、二维码/短链、发票（抬头/平台/报销/非税）、OCR、AI、接口限额等 | 39 / 196 |
+|  | `io.github.timbersea.miniapp` | 小程序：登录态、码生成、内容安全、OCR、消息、支付 V2 | 6 / 15（手写） |
+|  | `io.github.timbersea.open.platform` | 开放平台（第三方平台）：component ticket、授权账号、代公众号（`Mp*`）与代小程序调用、云开发（`Cloud*`）、广告（`Ams*`）、注册、模板库等 | 50 / 243（220 个唯一路径） |
+|  | `io.github.timbersea.channels` | 视频号：基础、直播、橱窗、留资、直播大屏、罗盘达人版、本地生活 | 14 / 49 |
+|  | `io.github.timbersea.channels.shop` | 微信小店：店铺、商品、库存、订单、售后、资金、营销、物流、优选联盟、代发、国补等 | 46 / 291 |
+|  | `io.github.timbersea.conversation.ai` | 微信对话开放平台（智能对话）：换 token、机器人导入/发布/进度、对话、异步任务 | 3 / 6（手写） |
+| `wechat-pay` | `io.github.timbersea.pay` | 微信支付 APIv3：JSAPI/APP/H5/Native/小程序、合单支付、AI 支付（x402）、医保、分账、商家转账、支付分与停车、代金券/委托营销/支付有礼/智慧商圈/支付即服务、投诉、平台证书，自带签名验签与回调解密内核 | 25 / 128（+10 个内核类） |
+| `wechat-spring` | `io.github.timbersea.spring.wechat` | 把各模块接口托管成 Spring bean（对标 mybatis-spring），纯 spring-context 即可，不依赖 Spring Boot；`wechat-sdk` / `wechat-pay` 均为 optional 依赖 | 约 20 个类（含 XML 命名空间） |
+| `wechat-sdk-spring-boot-starter` | `io.github.timbersea.spring.boot.autoconfigure` | Spring Boot Starter（非支付能力）：引入即带进 `wechat-sdk` + `wechat-spring` 与 7 个功能模块（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）的自动配置，按配置前缀逐块开关 | 16 个类 |
+| `wechat-pay-spring-boot-starter` | `io.github.timbersea.spring.boot.autoconfigure.pay` | Spring Boot Starter（微信支付）：引入即带进 `wechat-pay` + `wechat-spring` 与支付自动配置（客户端 + 支付接口代理），配了 `wechat.pay.mch-id` 才生效 | 2 个类 |
+| `wechat-report` | - | 聚合报告模块（`pom`）：排在最后，汇总全部子模块的测试结果，产出根目录一张总报告 | 无代码 |
 
 测试覆盖：生成模块采用「一方法一测试」，全部直连微信线上接口；`wechat-pay` 额外生成一套真实请求测试（未配置商户证书时自动
-skip）；手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6 个）覆盖关键链路。
+skip）；手写的 `miniapp`（5 个）与 `conversation.ai`（6 个）覆盖关键链路。
 **缺凭证、或接口以业务错误拒绝（没权限 / 测试数据无效）时用例记为跳过而非失败**，所以默认 `mvn test` 永远是绿的，
 细节见「三.3 测试凭证」。
 
@@ -73,8 +79,8 @@ skip）；手写的 `wechat-miniapp`（5 个）与 `wechat-conversation-ai`（6 
 
 ### 4. 微信支付模块（`wechat-pay`）
 
-支付走的是另一套协议（APIv3），因此模块**不依赖 `wechat-core`**，只依赖 retrofit、converter-jackson、okhttp、jackson-databind，
-可单独打包给只用支付的项目。
+支付走的是另一套协议（APIv3），因此单独成一个 `wechat-pay` 模块，**不依赖 `wechat-sdk`**，只依赖 retrofit、converter-jackson、okhttp、jackson-databind，
+只用支付的项目单独引它即可。
 
 ```
 WeChatPayClient#create(WeChatPayConfig)
@@ -117,7 +123,9 @@ Spring 集成部分固定在 **Spring 5.3.29 / Spring Boot 2.7.14**：这是两�
 
 ```bash
 mvn -fae clean test compile          # 全量编译（含测试代码，不跑测试）
-mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会一起构建依赖的 wechat-core
+mvn -q -pl wechat-sdk test-compile   # 只编译一个大模块（7 个平台已合并进 wechat-sdk，无需再带 -am）
+mvn -q -pl wechat-sdk-spring-boot-starter -am test-compile   # 连同依赖的 wechat-sdk / wechat-spring 一起编译
+mvn -q -pl wechat-pay-spring-boot-starter -am test-compile   # 连同依赖的 wechat-pay / wechat-spring 一起编译
 ```
 
 ### 3. 测试凭证
@@ -150,13 +158,13 @@ mvn -q -pl wechat-channels-shop -am test-compile   # 单模块编译，-am 会�
 排查 SDK 自身问题时，加 `-Dwx.test.strict=true` 关掉转换，业务错误会恢复成 error：
 
 ```bash
-mvn -pl wechat-channels -am test -Dwx.test.strict=true -Dtest=WeChatChannelsLiveServiceTest
+mvn -pl wechat-sdk -am test -Dwx.test.strict=true -Dtest=WeChatChannelsLiveServiceTest
 ```
 
 编译测试安装,注意因为API众多，正确参数无法完全覆盖，可以添加-DskipTests=true 跳过全部测试,直接install
 
 ```bash
-mvn -fae -pl wechat-open-platform -am test install \
+mvn -fae -pl wechat-sdk -am test install \
   -Dwx.componentAppid=你的component_appid \
   -Dwx.componentAppsecret=你的component_appsecret \
   -Dwx.appid=你的appid \
@@ -170,13 +178,23 @@ mvn -fae -pl wechat-open-platform -am test install \
 ### 4. 只跑某个接口的测试
 
 ```bash
-mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getupstreammsgdist "-Dsurefire.failIfNoSpecifiedTests=false"
+mvn -pl wechat-sdk -am test -Dtest=WeChatDataCubeServiceTest#getupstreammsgdist "-Dsurefire.failIfNoSpecifiedTests=false"
 ```
 
 ### 5. 测试日志
 
-测试期日志配置统一放在仓库根目录 `config/logback-test.xml`，根 `pom.xml` 通过 `<testResources>` 复制到各模块
-`target/test-classes`，模块内不再各自维护 `src/test/resources/logback.xml`。改级别或格式只改这一处：
+测试期日志配置放在**各模块自己的 `src/test/resources/logback-test.xml`**（标准 Maven 布局）。仓库根目录不再有 `config/`
+目录，根 `pom.xml` 也不再做 `<testResources>` 转发。带测试的 5 个模块各放一份相同内容：
+
+```
+wechat-sdk/src/test/resources/logback-test.xml
+wechat-pay/src/test/resources/logback-test.xml
+wechat-spring/src/test/resources/logback-test.xml
+wechat-sdk-spring-boot-starter/src/test/resources/logback-test.xml
+wechat-pay-spring-boot-starter/src/test/resources/logback-test.xml
+```
+
+改级别或格式时把这 5 份一起改掉即可，例如：
 
 ```xml
 
@@ -185,10 +203,11 @@ mvn -pl wechat-official-account -am test -Dtest=WeChatDataCubeServiceTest#getups
 </root>
 ```
 
-根目录的 `.mvn/jvm.config`（空文件）用于让 `mvn` 在子目录执行时也能把 `maven.multiModuleProjectDirectory` 定位到仓库根。
+`src/test/resources` **只会被复制到 `target/test-classes`，不会进入最终 jar**——发布出去的 `wechat-sdk-2.0.0.jar`、
+`wechat-pay-2.0.0.jar` 等里面没有 logback 配置，使用方不受影响。
 
-这一项只复制 `logback-test.xml` 这一个文件（`<testResources>` 里配了 `<includes>`），且只落在 `target/test-classes`，
-**不会进入最终 jar**——发布出去的 `wechat-core-2.0.0.jar` 里没有 logback 配置，使用方不受影响。
+根目录的 `.mvn/jvm.config`（空文件）保留：让 `mvn` 在子目录执行时也能把 `maven.multiModuleProjectDirectory` 定位到仓库根，
+`wechat-report` 调 `script/aggregate_surefire.py` 依赖这个属性。
 
 ### 6. 测试报告
 
@@ -224,24 +243,30 @@ cd wesmile
 mvn clean install -DskipTests
 ```
 
-根工程 `wesmile` 是 `pom` 打包（只做聚合与依赖版本管理），**业务项目引用的是模块 jar**，按需引 `wechat-core` + 对应平台模块：
+根工程 `wesmile` 是 `pom` 打包（只做聚合与依赖版本管理），**业务项目引用的是模块 jar**。公众号 / 服务号 / 小程序 / 开放平台 /
+视频号 / 微信小店 / 对话开放平台全在同一个 `wechat-sdk` 里，引它就够；支付按需再加 `wechat-pay`：
 
 ```xml
-
 <dependency>
   <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-core</artifactId>
+  <artifactId>wechat-sdk</artifactId>
   <version>2.0.0</version>
 </dependency>
+<!-- 可选：用到微信支付 APIv3 才需要 -->
 <dependency>
-<groupId>io.github.timbersea</groupId>
-<artifactId>wechat-official-account</artifactId>
-<version>2.0.0</version>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-pay</artifactId>
+  <version>2.0.0</version>
 </dependency>
 ```
 
-模块间依赖很简单：公众号体系的平台模块都只依赖 `wechat-core`，彼此之间没有耦合，可以只引需要的那几个；`wechat-pay`
-自成一体，业务项目按需单独引它即可（不引 `wechat-core` 也能跑）。
+模块间依赖很简单：`wechat-sdk` 与 `wechat-pay` 彼此独立、互不依赖（各带 retrofit / converter-jackson / jackson-databind，支付多一个 okhttp）；
+`wechat-spring` 对 `wechat-sdk` 与 `wechat-pay` 都是 **optional** 依赖（它只是托管接口代理的胶水层，不替使用方决定引哪半），
+两个 starter 各自显式带进自己那一半、互不传递：
+`wechat-sdk-spring-boot-starter` = `wechat-sdk` + `wechat-spring` + 7 个非支付模块的自动配置（不带 `wechat-pay`），
+`wechat-pay-spring-boot-starter` = `wechat-pay` + `wechat-spring` + 支付自动配置（不带 `wechat-sdk`）。
+非 starter 的纯 Spring 工程引 `wechat-spring` 时，要自己再声明 `wechat-sdk`（及可选的 `wechat-pay`），也就是上面的依赖一起引。
+Spring Boot 业务工程按需引一个或两个 starter 即可（只用公众号/小程序就只引前一个，只用支付就只引后一个），见「五.10」。
 
 坐标 `groupId` 与 Java 包名都统一是 `io.github.timbersea`。
 
@@ -344,7 +369,7 @@ MultipartBody.Part part = MultipartBody.Part.createFormData(
 ### 5. 换域名 / 非 access_token 鉴权的接口
 
 `WeChat` 支持指定 host。像微信对话开放平台（`https://openaiapi.weixin.qq.com`）这种 **header 签名鉴权**的接口，为避免
-`access_token` 拦截器干扰，直接自建 Retrofit 即可（可参考 `wechat-conversation-ai` 的 `TestBase`）：
+`access_token` 拦截器干扰，直接自建 Retrofit 即可（可参考 `wechat-sdk` 测试源码里 `io.github.timbersea.conversation.ai` 的测试基类）：
 
 ```java
 Retrofit retrofit = new Retrofit.Builder()
@@ -461,17 +486,17 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 
 ### 9. 新增接口的两种方式
 
-1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`，档案与模块对应：
+1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`。生成源码全部落在 `wechat-sdk` 模块下，按包区分平台：
 
-   | 档案 | 模块 | 包 |
-      | --- | --- | --- |
-   | `subscription` | `wechat-official-account` | `io.github.timbersea.official.account` |
-   | `service` | `wechat-service-accounts` | `io.github.timbersea.service.accounts` |
-   | `oplatform` | `wechat-open-platform` | `io.github.timbersea.open.platform` |
-   | `shop` | `wechat-channels-shop` | `io.github.timbersea.channels.shop` |
-   | `channels` | `wechat-channels` | `io.github.timbersea.channels` |
+   | 档案 | 平台 | 包（都在 `wechat-sdk`） | 官方文档 |
+   | --- | --- | --- | --- |
+   | `subscription` | 公众号（订阅号） | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
+   | `service` | 服务号 | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
+   | `oplatform` | 开放平台 | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
+   | `shop` | 微信小店 | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
+   | `channels` | 视频号 | `io.github.timbersea.channels` | - |
 
-   微信支付单独一套：`python script/wechat_pay_codegen.py [--offline]`，改接口清单时同步维护 `script/pay_api_catalog.csv`。
+   微信支付单独一套：`python script/wechat_pay_codegen.py [--offline]`，输出在 `wechat-pay`，改接口清单时同步维护 `script/pay_api_catalog.csv`。
 
 2. **手写**（接口少时）：照现有 `*Service` 的写法，一个分组一个接口文件，方法上用 `@GET/@POST("相对路径")`，请求体用内部
    `XxxReq`，响应体继承内部 `WeChatBaseResp`（`errcode`/`errmsg`），字段加 `@JsonProperty` 即可。
@@ -483,6 +508,22 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 所以业务代码注入接口即可，既不用自己 `new WeChat`，也不用关心 Retrofit。
 
 **① 纯 Spring（不引 Boot）**
+
+依赖：`wechat-spring`（`wechat-sdk` / `wechat-pay` 在它里面都是 optional，需要自己显式声明）+ 对应的 SDK 模块，例如：
+
+```xml
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-spring</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-sdk</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<!-- 用到 @WeChatPayScan 时再加 wechat-pay -->
+```
 
 ```java
 @Configuration
@@ -518,8 +559,26 @@ XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
 
 **② Spring Boot Starter**
 
-`wechat-spring-boot-starters` 下每个功能模块一个 starter，只引 `<artifactId>wechat-official-account-spring-boot-starter</artifactId>`
-即可，配置写在 `application.yml`。下面是最小示例（公众号 + 支付两个 starter），8 个模块全引的完整配置见本节 ③：
+按 SDK 与支付拆成两个 starter，按需引入，互不牵连：
+
+- `wechat-sdk-spring-boot-starter`：带进 `wechat-sdk` + `wechat-spring` 与 7 个非支付模块（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）的自动配置，**不会带进 `wechat-pay`**；
+- `wechat-pay-spring-boot-starter`：带进 `wechat-pay` + `wechat-spring` 与微信支付自动配置，只用支付时只引它一个。
+
+配置写在 `application.yml`，**哪个模块配了 `app-id`（支付是 `mch-id`）就装配哪个模块**。最小示例（公众号 + 支付，两个 starter 都引）：
+
+```xml
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+<!-- 不用微信支付就不引这个 -->
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-pay-spring-boot-starter</artifactId>
+  <version>2.0.0</version>
+</dependency>
+```
 
 ```yaml
 wechat:
@@ -535,64 +594,35 @@ wechat:
     public-key-path: /etc/wechat/pub_key.pem
 ```
 
-| starter | 配置前缀 | 客户端 bean | 接口 bean 前缀 |
-| --- | --- | --- | --- |
-| `wechat-official-account-spring-boot-starter` | `wechat.official-account` | `weChatOfficialAccount` | `oa` |
-| `wechat-service-accounts-spring-boot-starter` | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` |
-| `wechat-miniapp-spring-boot-starter` | `wechat.miniapp` | `weChatMiniProgram` | `mp` |
-| `wechat-open-platform-spring-boot-starter` | `wechat.open-platform` | `weChatOpenPlatform` | `open` |
-| `wechat-channels-spring-boot-starter` | `wechat.channels` | `weChatChannels` | `ch`（排除 `io.github.timbersea.channels.shop`） |
-| `wechat-channels-shop-spring-boot-starter` | `wechat.channels-shop` | `weChatChannelsShop` | `shop` |
-| `wechat-conversation-ai-spring-boot-starter` | `wechat.conversation-ai` | `weChatConversationAi` | `ai` |
-| `wechat-pay-spring-boot-starter` | `wechat.pay` | `weChatPayClient` | `pay` |
+两个 starter 共 8 个功能模块的配置前缀、bean 名与默认扫描包：
 
-生效条件：类路径上有对应 SDK 并且配了 `<前缀>.app-id`（支付是 `wechat.pay.mch-id`），否则整块自动配置退让，
-不会因为少配一个模块就启动失败。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、`<前缀>.client-ref` 指定自己定义的客户端 bean、
-`<前缀>.api-host` 换接口域名。
+| 所属 starter | 功能模块 | 配置前缀 | 客户端 bean | 接口 bean 前缀 | 默认扫描包 | 官方文档 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `wechat-sdk-spring-boot-starter` | 公众号（订阅号） | `wechat.official-account` | `weChatOfficialAccount` | `oa` | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
+| `wechat-sdk-spring-boot-starter` | 服务号 | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
+| `wechat-sdk-spring-boot-starter` | 小程序 | `wechat.miniapp` | `weChatMiniProgram` | `mp` | `io.github.timbersea.miniapp` | - |
+| `wechat-sdk-spring-boot-starter` | 开放平台 | `wechat.open-platform` | `weChatOpenPlatform` | `open` | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
+| `wechat-sdk-spring-boot-starter` | 视频号 | `wechat.channels` | `weChatChannels` | `ch` | `io.github.timbersea.channels`（排除 `…channels.shop`） | - |
+| `wechat-sdk-spring-boot-starter` | 微信小店 | `wechat.channels-shop` | `weChatChannelsShop` | `shop` | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
+| `wechat-sdk-spring-boot-starter` | 对话开放平台 | `wechat.conversation-ai` | `weChatConversationAi` | `ai` | `io.github.timbersea.conversation.ai` | - |
+| `wechat-pay-spring-boot-starter` | 微信支付 | `wechat.pay` | `weChatPayClient` | `pay` | `io.github.timbersea.pay` | - |
 
-视频号与小店是父子包，所以 `channels` starter 扫描时显式排除了 `io.github.timbersea.channels.shop`，两个 starter 可以同时引入。
+生效条件：配了 `<前缀>.app-id`（支付是 `wechat.pay.mch-id`），否则整块自动配置退让，不会因为少配一个模块就启动失败
+（`@ConditionalOnClass` 检查的 SDK 类已随对应 starter 带进来）。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、
+`<前缀>.client-ref` 指定自己定义的客户端 bean、`<前缀>.api-host` 换接口域名。
+
+视频号与小店是父子包，所以 `wechat.channels` 自动配置扫描时显式排除了 `io.github.timbersea.channels.shop`，两段配置可以同时存在。
 
 非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "io.github.timbersea.channels.shop")`。
 
-**③ 全量配置示例（8 个 starter 全引）**
+**③ 全量配置示例（8 个模块全开，两个 starter 都引）**
 
-依赖：
+依赖：两个 starter 都要（只用非支付能力只引 `wechat-sdk-spring-boot-starter`，只用支付只引 `wechat-pay-spring-boot-starter`）：
 
 ```xml
-<!-- 需要哪个模块就引哪个 starter，starter 会带进对应的 SDK 模块 -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-official-account-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-service-accounts-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-miniapp-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-open-platform-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-channels-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-channels-shop-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-conversation-ai-spring-boot-starter</artifactId>
+  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
 <dependency>
@@ -602,7 +632,7 @@ wechat:
 </dependency>
 ```
 
-`application.yml`（8 个模块的全部可配项，注释里标了默认值，看着用不到的整段删掉即可）：
+下面是 `application.yml` 里 8 个模块的全部可配项（注释里标了默认值，用不到的整段删掉即可）：
 
 ```yaml
 wechat:
@@ -642,7 +672,7 @@ wechat:
     base-packages: io.github.timbersea.open.platform
     client-ref: weChatOpenPlatform
 
-  # 视频号（自动排除 io.github.timbersea.channels.shop，和小店 starter 可共存）
+  # 视频号（自动排除 io.github.timbersea.channels.shop，和小店可同时配置）
   channels:
     app-id: wx0000000000000005
     app-secret: 00000000000000000000000000000005
@@ -749,39 +779,40 @@ python script/gen_error_codes_md.py          # 抓线上文档并覆盖 docs/wec
 
 ```
 wesmile
-├── pom.xml                       # 聚合 POM + 统一依赖版本 + 共享测试资源
-├── .mvn/jvm.config               # 让子目录执行 mvn 时也能定位仓库根
-├── config
-│   └── logback-test.xml          # 全仓共用的测试日志配置
+├── pom.xml                       # 聚合 POM + 统一依赖版本 + 共享插件配置
+├── .mvn/jvm.config               # 让子目录执行 mvn 时也能定位仓库根（聚合报告脚本要用）
 ├── docs
 │   ├── wechat-error-codes.md     # 微信错误码速查表（脚本生成）
 │   └── wechat-pay-api-inventory.md  # 微信支付接口清单与生成结果
 ├── script
 │   ├── wechat_api_codegen.py     # 文档 → 接口 + 单测 生成器（--profile 切换五套文档）
 │   ├── wechat_pay_codegen.py     # 微信支付文档 → 接口 + 契约测试 + 真实请求测试
+│   ├── aggregate_surefire.py     # 汇总各模块 TEST-*.xml 生成总报告
 │   ├── audit_generated.py        # 生成结果只读审计（覆盖率 / 命名 / 缺失路径）
 │   └── gen_error_codes_md.py     # 官方错误码文档 → Markdown 速查表
-├── wechat-core                   # 客户端、token、异常、日志（公众号体系模块的底座）
-├── wechat-official-account       # 订阅号
-├── wechat-service-accounts       # 服务号
-├── wechat-miniapp                # 小程序
-├── wechat-open-platform          # 开放平台（第三方平台）
-├── wechat-channels               # 视频号
-├── wechat-channels-shop          # 微信小店
-├── wechat-conversation-ai        # 对话开放平台（智能对话）
-├── wechat-pay                    # 微信支付 APIv3（独立依赖，不依赖 wechat-core）
+├── wechat-sdk                    # 公共核心 + 7 个平台（按包名区分，一个 jar）
+│   ├── README.md                 # 各平台包名与官方文档地址
+│   └── src/{main,test}/java/io/github/timbersea/
+│       ├── core/                 # 客户端、token、异常、日志（底座）
+│       ├── official/account/     # 公众号（订阅号）
+│       ├── service/accounts/     # 服务号
+│       ├── miniapp/              # 小程序
+│       ├── open/platform/        # 开放平台（第三方平台）
+│       ├── channels/             # 视频号（channels/shop 为微信小店）
+│       └── conversation/ai/      # 对话开放平台（智能对话）
+├── wechat-pay                    # 微信支付 APIv3（独立依赖，不依赖 wechat-sdk）
 ├── wechat-spring                 # Spring 集成：@WeChatScan / FactoryBean / XML 命名空间
-├── wechat-spring-boot-starters   # Starter 聚合
-│   ├── wechat-spring-boot-autoconfigure            # 8 个功能模块的自动配置
-│   └── wechat-*-spring-boot-starter                # 一个模块一个 starter
-└── wechat-report                 # 测试结果聚合模块（pom）
+├── wechat-sdk-spring-boot-starter    # Spring Boot Starter（非支付）：7 个模块的自动配置 + META-INF 注册
+├── wechat-pay-spring-boot-starter    # Spring Boot Starter（支付）：微信支付自动配置 + META-INF 注册
+└── wechat-report                 # 测试结果聚合模块（pom，不发布）
 ```
 
-每个模块结构一致：
+`wechat-sdk` 内部按平台分包，每个包结构一致：
 
 ```
-wechat-xxx/src/main/java/...   # XxxService 接口 + 内部 Req/Resp/List 等实体
-wechat-xxx/src/test/java/...   # TestBase（读环境变量）+ 一方法一测试
+io/github/timbersea/<平台>/...   # XxxService 接口 + 内部 Req/Resp/List 等实体
+src/test/java/...                # TestBase（读环境变量）+ 一方法一测试
+src/test/resources/logback-test.xml  # 测试期日志输出
 ```
 
 ---
@@ -792,16 +823,16 @@ wechat-xxx/src/test/java/...   # TestBase（读环境变量）+ 一方法一测�
 
 三种常见原因：①在 IDE 里直接 Run 测试，不走 Surefire，`-D` 根本没传进 JVM（用 IDE 时请配 Environment variables）；②`-D`
 参数没加引号，PowerShell 把 `-Dwx.appid=xxx` 拆成了两段；③单独 `mvn -pl <module> test` 没带 `-am`，解析到本地仓库里过期的
-`wechat-core`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
+`wechat-sdk`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
 
 **Q：`Could not find artifact io.github.timbersea:wesmile:pom:2.0.0`？**
 
-在 IDE 里单独跑某个模块（`mvn -f wechat-xxx/pom.xml test`）时，`wechat-core` 要从本地仓库解析，而它的父 POM 是根工程的
+在 IDE 里单独跑某个模块（`mvn -f wechat-sdk/pom.xml test`）时，模块要从本地仓库解析，而它的父 POM 是根工程的
 `io.github.timbersea:wesmile:pom`。根工程从没执行过 `install`，或者改过根 pom 之后没重装，就会出现这个报错。修复：
 
 ```bash
 mvn -B -N install -DskipTests          # 先把根 POM 装进本地仓库
-mvn -B -pl wechat-core -am install -DskipTests   # 再装一次最新的 wechat-core
+mvn -B install -DskipTests             # 再把全部模块（wechat-sdk / wechat-pay / wechat-spring / 两个 starter）重装一次
 ```
 
 之后 IDE 的单模块运行就正常了。改过根 pom（依赖版本、插件配置）后都建议重跑一遍。

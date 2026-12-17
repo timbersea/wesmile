@@ -1,1 +1,0 @@
-微信公众号sdk,文档地址https://developers.weixin.qq.com/doc/subscription/api/
