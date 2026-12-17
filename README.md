@@ -615,16 +615,18 @@ wechat:
 
 非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "io.github.timbersea.channels.shop")`。
 
-**③ 全量配置示例（8 个模块全开，两个 starter 都引）**
+**③ 全量配置示例（8 个功能模块全开）**
 
-依赖：两个 starter 都要（只用非支付能力只引 `wechat-sdk-spring-boot-starter`，只用支付只引 `wechat-pay-spring-boot-starter`）：
+依赖按需引入：`wechat-sdk-spring-boot-starter` 负责 7 个 SDK 平台的自动配置，**不用微信支付就只引它一个**；用到支付时再加 `wechat-pay-spring-boot-starter`，两个 starter 可以同时使用：
 
 ```xml
+<!-- 7 个 SDK 平台（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台） -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-sdk-spring-boot-starter</artifactId>
   <version>2.0.0</version>
 </dependency>
+<!-- 仅在用到微信支付时引入 -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-pay-spring-boot-starter</artifactId>
@@ -632,7 +634,9 @@ wechat:
 </dependency>
 ```
 
-下面是 `application.yml` 里 8 个模块的全部可配项（注释里标了默认值，用不到的整段删掉即可）：
+下面按所属 starter 分成两段，列出 `application.yml` 里 8 个功能模块的全部可配项（注释里标了默认值，用不到的整段或整行删掉即可）。两段同时使用时，合并到同一个 `wechat:` 根节点下即可。
+
+**`wechat-sdk-spring-boot-starter`（7 个 SDK 平台）**
 
 ```yaml
 wechat:
@@ -698,7 +702,12 @@ wechat:
     enable-log: true
     base-packages: io.github.timbersea.conversation.ai
     client-ref: weChatConversationAi
+```
 
+**`wechat-pay-spring-boot-starter`（微信支付 APIv3）**
+
+```yaml
+wechat:
   # 微信支付 APIv3：没有 app-id，靠 mch-id 触发
   pay:
     mch-id: "1900000001"
@@ -719,8 +728,8 @@ wechat:
 几点注意：
 
 * **条件装配看的是 `app-id` / `mch-id`**：某一段只写了 `api-host` 之类而没有 id，该模块整块自动配置直接退让，不会报错，也不会生成接口 bean。
-* `app-id` / `app-secret` / 各种密钥都可以写成 PEM 内容（`private-key: |` 多行）代替文件路径，容器化时更推荐挂载文件 + `*-path`。
-* 8 个模块的接口 bean 名一律带前缀（`oa` / `sa` / `mp` / `open` / `ch` / `shop` / `ai` / `pay`），所以 `WeChatUserService` 这种重名接口可以同时注入 `oaWeChatUserService` 和 `saWeChatUserService`；客户端 bean 分别是 `weChatOfficialAccount`、`weChatServiceAccounts`……按需 `@Qualifier` 取。
+* 微信支付的私钥/公钥既可以写 PEM 内容（`private-key: |` / `public-key: |` 多行）代替文件路径（`private-key-path` / `public-key-path`），容器化时更推荐挂载文件 + `*-path`；`platform-certificates` 只接受文件路径列表。
+* 8 个功能模块的接口 bean 名一律带前缀（`oa` / `sa` / `mp` / `open` / `ch` / `shop` / `ai` / `pay`），所以 `WeChatUserService` 这种重名接口可以同时注入 `oaWeChatUserService` 和 `saWeChatUserService`；客户端 bean 分别是 `weChatOfficialAccount`、`weChatServiceAccounts`……按需 `@Qualifier` 取。
 * 对话开放平台是 header 签名鉴权（`X-APPID` / `X-OPENAI-TOKEN` / `sign`），接口方法上要显式传 `HeaderMap`；如果不想让它走 `access_token` 拦截器，参考「五.5 换域名 / 非 access_token 鉴权的接口」自行组装 Retrofit。
 
 ---
