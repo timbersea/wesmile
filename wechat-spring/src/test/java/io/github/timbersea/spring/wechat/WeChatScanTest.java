@@ -7,6 +7,8 @@ import io.github.timbersea.spring.wechat.service.WeChatScannerConfigurer;
 import io.github.timbersea.spring.wechat.service.WeChatServiceFactoryBean;
 import io.github.timbersea.spring.wechat.service.annotation.WeChatScan;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.FactoryBean;
+import org.springframework.core.ResolvableType;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -127,6 +129,19 @@ class WeChatScanTest {
         try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(ConfigurerConfig.class)) {
             assertTrue(context.containsBean("cfgWeChatUserService"));
             assertNotNull(context.getBean("cfgWeChatUserService", WeChatUserService.class));
+        }
+    }
+
+    @Test
+    void exposesObjectTypeAttributeAsClassForTypeMatching() {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(PrefixedScanConfig.class)) {
+            Object attribute = context.getBeanFactory()
+                    .getBeanDefinition("oaWeChatUserService")
+                    .getAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE);
+            assertNotNull(attribute, "缺少 factoryBeanObjectType 属性，按类型注入时会退化为实例化 FactoryBean");
+            assertTrue(attribute instanceof Class || attribute instanceof ResolvableType,
+                    "Spring 6.1+ 只接受 Class / ResolvableType，实际类型：" + attribute.getClass().getName());
+            assertEquals(WeChatUserService.class, attribute);
         }
     }
 

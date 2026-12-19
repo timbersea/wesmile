@@ -106,8 +106,15 @@ WeChatPayClient#create(WeChatPayConfig)
 Java 8 目标字节码（本机用 JDK 17 编译验证）、Retrofit 2.9.0、OkHttp 4.9.0、Jackson 2.19.2（版本由 `jackson-bom` 统一）、
 SLF4J 2.0.17 + Logback 1.3.12、JUnit Jupiter 5.12.2、Surefire 3.2.5、JaCoCo 0.8.11。
 
-Spring 集成部分固定在 **Spring 5.3.29 / Spring Boot 2.7.14**：这是两条还支持 Java 8 的版本线，Spring 6 与 Boot 3 要求 JDK 17，
-引入它们的 BOM 会把上面的 Jackson / SLF4J / JUnit 版本冲掉，所以根 POM 是逐条声明版本而不是 import BOM。
+Spring 集成部分的**编译基线**是 **Spring 5.3.29 / Spring Boot 2.7.14**（两条仍支持 Java 8 的版本线），
+但**运行时不锁定版本**，实测覆盖 Spring Boot **2.3.1 / 2.5.15 / 2.7.14（Spring 5.x）、3.3.5 / 3.5.7（Spring 6.x）、4.0.1（Spring 7.0.0）**：
+
+- 只用到 `spring-context` / `spring-beans` 的稳定 API，SDK 字节码为 Java 8，Boot 3 / 4 工程本身要求 JDK 17+，直接可用；
+- 两个 starter 同时注册 `META-INF/spring.factories`（Boot 2.x）与 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`（2.7+ / 3.x / 4.x，Boot 4 已移除 `spring.factories` 的自动配置键），不需要为不同大版本换 starter；
+- Boot 4 默认换到 Jackson 3（`tools.jackson`），但其 BOM 仍管理 Jackson 2 线（2.20.1），SDK 内部自用 `com.fasterxml.jackson` 解析，与容器的 Jackson 3 互不干扰。
+
+根 POM 之所以逐条声明版本而不 `import` Boot BOM：Boot 3 / 4 的 BOM 会把 Jackson / SLF4J / JUnit 拉到要求 JDK 17 的版本线，
+与「Java 8 目标字节码」冲突，所以基线版本由根 POM 固定，运行时由使用方自己的 Boot 版本决定。
 
 ---
 
@@ -563,6 +570,9 @@ XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
 
 - `wechat-sdk-spring-boot-starter`：带进 `wechat-sdk` + `wechat-spring` 与 7 个非支付模块（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）的自动配置，**不会带进 `wechat-pay`**；
 - `wechat-pay-spring-boot-starter`：带进 `wechat-pay` + `wechat-spring` 与微信支付自动配置，只用支付时只引它一个。
+
+两个 starter 均支持 **Spring Boot 2.7.x – 4.0.x**（实测 2.3.1 / 2.5.15 / 2.7.14 / 3.3.5 / 3.5.7 / 4.0.1），
+同一个 jar 同时带 `spring.factories` 与 `AutoConfiguration.imports`，Boot 3 / 4 工程不需要换依赖、也不需要额外适配。
 
 配置写在 `application.yml`，**哪个模块配了 `app-id`（支付是 `mch-id`）就装配哪个模块**。最小示例（公众号 + 支付，两个 starter 都引）：
 

@@ -119,8 +119,10 @@ public abstract class AbstractWeChatScanner extends ClassPathBeanDefinitionScann
         definition.getPropertyValues().add(clientPropertyName(), clientRef);
         definition.setAutowireMode(AbstractBeanDefinition.AUTOWIRE_NO);
         definition.setLazyInit(lazyInitialization);
-        // 让容器在按类型查找（例如注入 WeChatUserService）时不必实例化 FactoryBean 就能判断类型
-        definition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, interfaceName);
+        // 让容器在按类型查找（例如注入 WeChatUserService）时不必实例化 FactoryBean 就能判断类型。
+        // 必须传 Class / ResolvableType：Spring 6.1（Boot 3）起 FactoryBeanRegistrySupport 只接受这两种，
+        // 传 String 会抛 Invalid value type for attribute 'factoryBeanObjectType'。
+        definition.setAttribute(FactoryBean.OBJECT_TYPE_ATTRIBUTE, interfaceClass);
     }
 
     private ClassLoader classLoader() {
