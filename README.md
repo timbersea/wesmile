@@ -210,8 +210,8 @@ wechat-pay-spring-boot-starter/src/test/resources/logback-test.xml
 </root>
 ```
 
-`src/test/resources` **只会被复制到 `target/test-classes`，不会进入最终 jar**——发布出去的 `wechat-sdk-2.0.0.jar`、
-`wechat-pay-2.0.0.jar` 等里面没有 logback 配置，使用方不受影响。
+`src/test/resources` **只会被复制到 `target/test-classes`，不会进入最终 jar**——发布出去的 `wechat-sdk-2.0.1.jar`、
+`wechat-pay-2.0.1.jar` 等里面没有 logback 配置，使用方不受影响。
 
 根目录的 `.mvn/jvm.config`（空文件）保留：让 `mvn` 在子目录执行时也能把 `maven.multiModuleProjectDirectory` 定位到仓库根，
 `wechat-report` 调 `script/aggregate_surefire.py` 依赖这个属性。
@@ -257,13 +257,13 @@ mvn clean install -DskipTests
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-sdk</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 <!-- 可选：用到微信支付 APIv3 才需要 -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-pay</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 ```
 
@@ -522,12 +522,12 @@ WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-spring</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-sdk</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 <!-- 用到 @WeChatPayScan 时再加 wechat-pay -->
 ```
@@ -580,13 +580,13 @@ XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-sdk-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 <!-- 不用微信支付就不引这个 -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-pay-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 ```
 
@@ -634,13 +634,13 @@ wechat:
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-sdk-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 <!-- 仅在用到微信支付时引入 -->
 <dependency>
   <groupId>io.github.timbersea</groupId>
   <artifactId>wechat-pay-spring-boot-starter</artifactId>
-  <version>2.0.0</version>
+  <version>2.0.1</version>
 </dependency>
 ```
 
@@ -844,7 +844,7 @@ src/test/resources/logback-test.xml  # 测试期日志输出
 参数没加引号，PowerShell 把 `-Dwx.appid=xxx` 拆成了两段；③单独 `mvn -pl <module> test` 没带 `-am`，解析到本地仓库里过期的
 `wechat-sdk`。排查顺序：先确认 `System.getenv("WX_APPID")` / `System.getProperty("wx.appid")` 有值，再用环境变量方式跑。
 
-**Q：`Could not find artifact io.github.timbersea:wesmile:pom:2.0.0`？**
+**Q：`Could not find artifact io.github.timbersea:wesmile:pom:2.0.1`？**
 
 在 IDE 里单独跑某个模块（`mvn -f wechat-sdk/pom.xml test`）时，模块要从本地仓库解析，而它的父 POM 是根工程的
 `io.github.timbersea:wesmile:pom`。根工程从没执行过 `install`，或者改过根 pom 之后没重装，就会出现这个报错。修复：
