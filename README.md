@@ -15,7 +15,566 @@ Spring 集成是 `wechat-spring`，再往上对应两个 Spring Boot Starter：`
 
 ---
 
-## 一、模块功能
+## 一、使用说明
+
+### 1. Spring / Spring Boot 集成
+
+`wechat-spring` 是照 mybatis-spring 的思路写的：**接口声明不动，容器里多出一批代理 bean**。
+扫描到的每个接口都会被注册成 `WeChatServiceFactoryBean`，`getObject()` 返回 `weChat.createService(接口)` 的 Retrofit 代理，
+所以业务代码注入接口即可，既不用自己 `new WeChat`，也不用关心 Retrofit。
+
+按引入成本从低到高分三段：**① 引 starter**（Boot 工程，配置即可，推荐）、**② 纯 Spring**（不引 Boot，自己注册扫描）、
+**③ 全量配置示例**（8 个功能模块的全部可配项，当字典查）。
+
+**① Spring Boot Starter**
+
+按 SDK 与支付拆成两个 starter，按需引入，互不牵连：
+
+- `wechat-sdk-spring-boot-starter`：带进 `wechat-sdk` + `wechat-spring` 与 7 个非支付模块（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）的自动配置，**不会带进 `wechat-pay`**；
+- `wechat-pay-spring-boot-starter`：带进 `wechat-pay` + `wechat-spring` 与微信支付自动配置，只用支付时只引它一个。
+
+两个 starter 均支持 **Spring Boot 2.7.x – 4.0.x**（实测 2.3.1 / 2.5.15 / 2.7.14 / 3.3.5 / 3.5.7 / 4.0.1），
+同一个 jar 同时带 `spring.factories` 与 `AutoConfiguration.imports`，Boot 3 / 4 工程不需要换依赖、也不需要额外适配。
+
+配置写在 `application.yml`，**哪个模块配了 `app-id`（支付是 `mch-id`）就装配哪个模块**。最小示例（公众号 + 支付，两个 starter 都引）：
+
+```xml
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<!-- 不用微信支付就不引这个 -->
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-pay-spring-boot-starter</artifactId>
+  <version>2.0.1</version>
+</dependency>
+```
+
+```yaml
+wechat:
+  official-account:
+    app-id: your-appid
+    app-secret: your-secret
+  pay:
+    mch-id: "1900000001"
+    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
+    api-v3-key: "0123456789abcdef0123456789abcdef"
+    private-key-path: /etc/wechat/apiclient_key.pem
+    public-key-id: PUB_KEY_ID_0123456789
+    public-key-path: /etc/wechat/pub_key.pem
+```
+
+两个 starter 共 8 个功能模块的配置前缀、bean 名与默认扫描包：
+
+| 所属 starter | 功能模块 | 配置前缀 | 客户端 bean | 接口 bean 前缀 | 默认扫描包 | 官方文档 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `wechat-sdk-spring-boot-starter` | 公众号（订阅号） | `wechat.official-account` | `weChatOfficialAccount` | `oa` | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
+| `wechat-sdk-spring-boot-starter` | 服务号 | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
+| `wechat-sdk-spring-boot-starter` | 小程序 | `wechat.miniapp` | `weChatMiniProgram` | `mp` | `io.github.timbersea.miniapp` | - |
+| `wechat-sdk-spring-boot-starter` | 开放平台 | `wechat.open-platform` | `weChatOpenPlatform` | `open` | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
+| `wechat-sdk-spring-boot-starter` | 视频号 | `wechat.channels` | `weChatChannels` | `ch` | `io.github.timbersea.channels`（排除 `…channels.shop`） | - |
+| `wechat-sdk-spring-boot-starter` | 微信小店 | `wechat.channels-shop` | `weChatChannelsShop` | `shop` | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
+| `wechat-sdk-spring-boot-starter` | 对话开放平台 | `wechat.conversation-ai` | `weChatConversationAi` | `ai` | `io.github.timbersea.conversation.ai` | - |
+| `wechat-pay-spring-boot-starter` | 微信支付 | `wechat.pay` | `weChatPayClient` | `pay` | `io.github.timbersea.pay` | - |
+
+生效条件：配了 `<前缀>.app-id`（支付是 `wechat.pay.mch-id`），否则整块自动配置退让，不会因为少配一个模块就启动失败
+（`@ConditionalOnClass` 检查的 SDK 类已随对应 starter 带进来）。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、
+`<前缀>.client-ref` 指定自己定义的客户端 bean、`<前缀>.api-host` 换接口域名。
+
+视频号与小店是父子包，所以 `wechat.channels` 自动配置扫描时显式排除了 `io.github.timbersea.channels.shop`，两段配置可以同时存在。
+
+非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "io.github.timbersea.channels.shop")`。
+
+**业务代码里怎么用**
+
+starter 装配完之后，容器里既有接口代理 bean（`oaWeChatUserService` 这类），也有客户端 bean（`weChatOfficialAccount` 这类）。
+各模块的接口是**不同包里的独立类型**（`official.account.WeChatUserService` 与 `service.accounts.WeChatUserService` 是两个类），
+按类型注入即可；但 7 个模块的客户端都是 `WeChat` 这同一个类型，**同时开了多个模块时必须用 `@Qualifier` 指定 bean 名**：
+
+```java
+import io.github.timbersea.core.WeChat;
+import io.github.timbersea.core.WechatApiException;
+import io.github.timbersea.official.account.WeChatBaseService;
+import io.github.timbersea.official.account.WeChatUserService;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
+
+@Service
+public class FanService {
+
+    /** 公众号接口代理（bean 名 oaWeChatUserService），调用方式和本地方法一样 */
+    private final WeChatUserService userService;
+
+    /** 客户端本身：要调扫描包之外的接口，或运行时 createService 时用 */
+    private final WeChat weChatOfficialAccount;
+
+    public FanService(WeChatUserService userService,
+                      @Qualifier("weChatOfficialAccount") WeChat weChatOfficialAccount) {
+        this.userService = userService;
+        this.weChatOfficialAccount = weChatOfficialAccount;
+    }
+
+    /** 单个用户的关注状态：不写 URL、不拼 query、不换 token */
+    public boolean isSubscribed(String openid) {
+        WeChatUserService.WeChatUserInfoResp info = userService.userInfo(openid, "zh_CN");
+        return info.getSubscribe() != null && info.getSubscribe() == 1;
+    }
+
+    /** 拉一页关注者 openid */
+    public List<String> firstPageOpenids() {
+        WeChatUserService.WeChatGetFansResp resp = userService.getFans(null);
+        if (resp.getData() == null || resp.getData().getOpenid() == null) {
+            return Collections.emptyList();
+        }
+        return resp.getData().getOpenid();
+    }
+
+    /** 需要换包或临时取接口时，也能直接拿客户端创建 */
+    public WeChatBaseService baseService() {
+        return weChatOfficialAccount.createService(WeChatBaseService.class);
+    }
+}
+```
+
+`errcode != 0` 的响应不会当成正常对象返回，而是抛 `WechatApiException`（`40001` 已被拦截器自动换 token 重试过），
+按业务需要 catch 一次：
+
+```java
+try {
+    userService.userInfo(openid, "zh_CN");
+} catch (WechatApiException e) {
+    log.warn("微信接口失败 errcode={} errmsg={} url={}", e.getErrcode(), e.getErrmsg(), e.getUrl());
+}
+```
+
+**② 纯 Spring（不引 Boot）**
+
+依赖：`wechat-spring`（`wechat-sdk` / `wechat-pay` 在它里面都是 optional，需要自己显式声明）+ 对应的 SDK 模块，例如：
+
+```xml
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-spring</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-sdk</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<!-- 用到 @WeChatPayScan 时再加 wechat-pay -->
+```
+
+```java
+@Configuration
+@WeChatScan(basePackages = "io.github.timbersea.official.account", beanNamePrefix = "oa")
+public class WeChatConfig {
+    @Bean
+    public WeChatFactoryBean weChat() {
+        WeChatFactoryBean factoryBean = new WeChatFactoryBean();
+        factoryBean.setAppId("your-appid");
+        factoryBean.setAppSecret("your-secret");
+        return factoryBean;
+    }
+}
+```
+
+XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
+
+```xml
+<bean id="weChat" class="io.github.timbersea.spring.wechat.WeChatFactoryBean">
+  <property name="appId" value="${wechat.app-id}"/>
+  <property name="appSecret" value="${wechat.app-secret}"/>
+</bean>
+<wechat:scan base-package="io.github.timbersea.official.account" we-chat-ref="weChat" bean-name-prefix="oa"/>
+```
+
+也可以完全不用注解，注册一个 `WeChatScannerConfigurer`（`basePackage` / `weChatRef` / `beanNamePrefix` / `excludePackages` /
+`lazyInitialization` / `nameGenerator` 都是普通 property）。
+
+命名要点：默认 bean 名是「首字母小写简单类名」，而 `WeChatAiService`、`WeChatUserService` 这类名字在多个模块里重复，
+同时扫描两个模块必须加 `beanNamePrefix`（得到 `oaWeChatUserService`、`saWeChatUserService`），
+或用 `nameGenerator = FullyQualifiedWeChatBeanNameGenerator.class` 直接以全限定名作 bean 名。
+不加前缀又撞名时，容器启动阶段就会报 `conflicts with existing, non-compatible bean definition`，不会拖到运行时。
+
+**③ 全量配置示例（8 个功能模块全开）**
+
+依赖按需引入：`wechat-sdk-spring-boot-starter` 负责 7 个 SDK 平台的自动配置，**不用微信支付就只引它一个**；用到支付时再加 `wechat-pay-spring-boot-starter`，两个 starter 可以同时使用：
+
+```xml
+<!-- 7 个 SDK 平台（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台） -->
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<!-- 仅在用到微信支付时引入 -->
+<dependency>
+  <groupId>io.github.timbersea</groupId>
+  <artifactId>wechat-pay-spring-boot-starter</artifactId>
+  <version>2.0.1</version>
+</dependency>
+```
+
+下面按所属 starter 分成两段，列出 `application.yml` 里 8 个功能模块的全部可配项（注释里标了默认值，用不到的整段或整行删掉即可）。两段同时使用时，合并到同一个 `wechat:` 根节点下即可。
+
+**`wechat-sdk-spring-boot-starter`（7 个 SDK 平台）**
+
+```yaml
+wechat:
+  # 公众号
+  official-account:
+    app-id: wx0000000000000001
+    app-secret: 00000000000000000000000000000001
+    api-host: https://api.weixin.qq.com          # 可选，默认就是这个
+    enable-log: true                             # 可选，默认 true，逐条打印请求/响应
+    base-packages: io.github.timbersea.official.account     # 可选，默认就是这个包
+    client-ref: weChatOfficialAccount            # 可选，改用自定义的 WeChat bean 时填 bean 名
+
+  # 服务号（和公众号不是同一套凭证，别混用）
+  service-accounts:
+    app-id: wx0000000000000002
+    app-secret: 00000000000000000000000000000002
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: io.github.timbersea.service.accounts
+    client-ref: weChatServiceAccounts
+
+  # 小程序
+  miniapp:
+    app-id: wx0000000000000003
+    app-secret: 00000000000000000000000000000003
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: io.github.timbersea.miniapp
+    client-ref: weChatMiniProgram
+
+  # 开放平台（第三方平台）：app-id/app-secret 填的是 component_appid / component_appsecret
+  open-platform:
+    app-id: wx0000000000000004
+    app-secret: 00000000000000000000000000000004
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: io.github.timbersea.open.platform
+    client-ref: weChatOpenPlatform
+
+  # 视频号（自动排除 io.github.timbersea.channels.shop，和小店可同时配置）
+  channels:
+    app-id: wx0000000000000005
+    app-secret: 00000000000000000000000000000005
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: io.github.timbersea.channels
+    client-ref: weChatChannels
+
+  # 微信小店
+  channels-shop:
+    app-id: wx0000000000000006
+    app-secret: 00000000000000000000000000000006
+    api-host: https://api.weixin.qq.com
+    enable-log: true
+    base-packages: io.github.timbersea.channels.shop
+    client-ref: weChatChannelsShop
+
+  # 对话开放平台：域名与其他模块不同，鉴权走 header 签名（接口方法上显式传 HeaderMap）
+  conversation-ai:
+    app-id: your-bot-appid
+    app-secret: your-bot-token
+    api-host: https://openaiapi.weixin.qq.com/
+    enable-log: true
+    base-packages: io.github.timbersea.conversation.ai
+    client-ref: weChatConversationAi
+```
+
+**`wechat-pay-spring-boot-starter`（微信支付 APIv3）**
+
+```yaml
+wechat:
+  # 微信支付 APIv3：没有 app-id，靠 mch-id 触发
+  pay:
+    mch-id: "1900000001"
+    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
+    api-v3-key: "0123456789abcdef0123456789abcdef"   # 必须 32 位
+    private-key-path: /etc/wechat/apiclient_key.pem  # 与 private-key（PEM 内容）二选一
+    public-key-id: PUB_KEY_ID_0123456789             # 微信支付公钥模式
+    public-key-path: /etc/wechat/pub_key.pem         # 与 public-key（PEM 内容）二选一
+    platform-certificates:                           # 平台证书，本地有多个就都列上
+      - /etc/wechat/wechatpay_1700000000.pem
+    base-url: https://api.mch.weixin.qq.com          # 可选，默认就是这个
+    verify-signature: true                           # 可选，是否校验应答签名
+    strict-verify: true                              # 可选，校验失败是抛异常还是只告警
+    base-packages: io.github.timbersea.pay                      # 可选，默认就是这个包
+    client-ref: weChatPayClient                      # 可选，改用自定义的支付客户端 bean
+```
+
+几点注意：
+
+* **条件装配看的是 `app-id` / `mch-id`**：某一段只写了 `api-host` 之类而没有 id，该模块整块自动配置直接退让，不会报错，也不会生成接口 bean。
+* 微信支付的私钥/公钥既可以写 PEM 内容（`private-key: |` / `public-key: |` 多行）代替文件路径（`private-key-path` / `public-key-path`），容器化时更推荐挂载文件 + `*-path`；`platform-certificates` 只接受文件路径列表。
+* 8 个功能模块的接口 bean 名一律带前缀（`oa` / `sa` / `mp` / `open` / `ch` / `shop` / `ai` / `pay`），所以 `WeChatUserService` 这种重名接口可以同时注入 `oaWeChatUserService` 和 `saWeChatUserService`；客户端 bean 分别是 `weChatOfficialAccount`、`weChatServiceAccounts`……按需 `@Qualifier` 取。
+* 对话开放平台是 header 签名鉴权（`X-APPID` / `X-OPENAI-TOKEN` / `sign`），接口方法上要显式传 `HeaderMap`；如果不想让它走 `access_token` 拦截器，参考「一.6 换域名 / 非 access_token 鉴权的接口」自行组装 Retrofit。
+
+---
+
+### 2. 初始化
+
+```java
+import io.github.timbersea.core.WeChat;
+import io.github.timbersea.core.InMemoryWxTokenStorage;
+
+// 最简：默认域名 https://api.weixin.qq.com + 内存 token 存储
+WeChat weChat = new WeChat(appid, appSecret);
+
+// 等价写法：先构造，再 init
+WeChat weChat2 = new WeChat();
+weChat2.init(appid, appSecret);
+
+// 自定义域名 / token 存储（多实例共享 token 时换成 Redis 实现，见下）
+WeChat custom = new WeChat(appid, appSecret, "https://api.weixin.qq.com",
+        new InMemoryWxTokenStorage());
+```
+
+`apiHost` 同时作用于**业务接口请求**和**换发 access_token 的请求**：拦截器用同一个 host 拼 `cgi-bin/token`，
+走代理或自建网关时不会出现“接口走了自定义域名、换 token 又回落到 api.weixin.qq.com”的错配。
+
+`access_token` 不用自己管：拦截器首次调用时自动换取并缓存，过期或返回 `40001` 时自动重取重试。多实例部署时实现
+`WeChatTokenStorage` 接口把 token 放 Redis，可避免各实例频繁换发触发频控。
+
+#### 自定义 access_token 存储
+
+`WeChatTokenStorage` 只有三个方法，语义很窄：
+
+| 方法 | 何时被调用 | 约定 |
+| --- | --- | --- |
+| `String getToken()` | 每次请求前 | 没有有效 token 就返回 `null`，SDK 会去换发 |
+| `void saveToken(String token, long expireSeconds)` | 换到新 token 后 | `expireSeconds` 是微信返回的原始 `expires_in`（7200），**安全余量由实现自己扣**，`InMemoryWxTokenStorage` 扣 60s |
+| `void clearToken()` | 收到 `40001` 时 | 清缓存，拦截器随即重换并重放当次请求（最多 3 次） |
+
+Redis 实现（`spring-data-redis` 只是示例依赖，SDK 本身不依赖它）：
+
+```java
+public class RedisTokenStorage implements WeChatTokenStorage {
+
+    /** 比微信的 expires_in 提前 60s 过期，避免在临界点上拿到刚失效的 token */
+    private static final long SAFE_SECONDS = 60L;
+
+    private final StringRedisTemplate redis;
+    private final String key;
+
+    public RedisTokenStorage(StringRedisTemplate redis, String appId) {
+        this.redis = redis;
+        this.key = "wechat:token:" + appId;
+    }
+
+    @Override
+    public String getToken() {
+        return redis.opsForValue().get(key);
+    }
+
+    @Override
+    public void saveToken(String token, long expireSeconds) {
+        long ttl = Math.max(expireSeconds - SAFE_SECONDS, 60L);
+        redis.opsForValue().set(key, token, ttl, TimeUnit.SECONDS);
+    }
+
+    @Override
+    public void clearToken() {
+        redis.delete(key);
+    }
+}
+```
+
+纯 SDK 用法（构造器第 4 个参数就是存储实现）：
+
+```java
+WeChat weChat = new WeChat(appId, appSecret, null, new RedisTokenStorage(redis, appId), true);
+// 或：new WeChat().init(appId, appSecret, null, new RedisTokenStorage(redis, appId));
+```
+
+Spring Boot 工程不用改任何 `wechat.*` 配置，容器里存在 `WeChatTokenStorage` 类型的 bean 就会注入给已启用的模块（见「一.1」）：
+
+```java
+@Bean
+public WeChatTokenStorage weChatTokenStorage(StringRedisTemplate redis) {
+    return new RedisTokenStorage(redis, "wx0000000000000001");
+}
+```
+
+⚠️ 注意这个接口**不带 appid**，starter 又是把**同一个 storage bean 注入给所有启用的模块**。只开一个功能模块时随便用；
+同时开公众号 + 服务号 + 小程序这类多套凭证时，一个固定 key 会互相覆盖 token——这种场景请改用「一.1 ② 纯 Spring」的方式，
+每个 appid 各建一个 `WeChat`（各自带 `RedisTokenStorage(redis, 该 appId)`），而不是全局替换这一个 bean。
+
+### 3. 调用查询类接口（POST + 条件体）
+
+微信的「查询」接口大多不是 GET，而是 POST + JSON body（datacube 系列就是典型），请求体用内部 `XxxReq`：
+
+```java
+WeChatDataCubeService api = weChat.createService(WeChatDataCubeService.class);
+
+WeChatDataCubeService.WeChatGetusersummaryReq req = new WeChatDataCubeService.WeChatGetusersummaryReq();
+req.setBeginDate("2024-01-01");
+req.setEndDate("2024-01-07");          // Java 侧 camelCase，序列化自动转 begin_date
+
+WeChatDataCubeService.WeChatGetusersummaryResp resp = api.getusersummary(req);
+if (resp.getList() != null) {
+    resp.getList().forEach(item ->
+            System.out.println(item.getRefDate() + " -> " + item.getNewUser()));
+}
+```
+
+少数接口是 GET + query 参数（或干脆无参），例如查 API 域名 IP：
+
+```java
+WeChatBaseService base = weChat.createService(WeChatBaseService.class);
+WeChatBaseService.WeChatGetApiDomainIpResp ipResp = base.getApiDomainIp();
+```
+
+### 4. 调用写入类接口（POST + JSON body）
+
+```java
+WeChatShopOrderService api = weChat.createService(WeChatShopOrderService.class);
+
+WeChatShopOrderService.WeChatGetorderReq req = new WeChatShopOrderService.WeChatGetorderReq();
+req.setOrderId("3705xxxxxx");
+
+WeChatShopOrderService.WeChatGetorderResp resp = api.getorder(req);
+```
+
+方法签名里看不到 `access_token`，它由拦截器统一注入；只有换 token 的接口（`WeChatBaseService#getAccessToken`）会显式收
+`appid/secret/grant_type`。
+
+### 5. 上传与下载
+
+- 上传类接口标注 `@Multipart`，文件参数是 `MultipartBody.Part`：
+
+```java
+MultipartBody.Part part = MultipartBody.Part.createFormData(
+  "media", "demo.png",
+  RequestBody.create(new File("demo.png"), MediaType.parse("image/png")));
+```
+
+- 下载类接口直接返回 `okhttp3.ResponseBody`，自己 `bytes()` 或 `byteStream()` 落盘。
+
+### 6. 换域名 / 非 access_token 鉴权的接口
+
+`WeChat` 支持指定 host。像微信对话开放平台（`https://openaiapi.weixin.qq.com`）这种 **header 签名鉴权**的接口，为避免
+`access_token` 拦截器干扰，直接自建 Retrofit 即可（可参考 `wechat-sdk` 测试源码里 `io.github.timbersea.conversation.ai` 的测试基类）：
+
+```java
+Retrofit retrofit = new Retrofit.Builder()
+  .baseUrl("https://openaiapi.weixin.qq.com/")
+  .client(new OkHttpClient())
+  .addConverterFactory(WeChatResponseConverterFactory.wrap(JacksonConverterFactory.create()))
+  .addCallAdapterFactory(DirectCallAdapterFactory.create())
+  .build();
+
+WeChatConversationTokenService api = retrofit.create(WeChatConversationTokenService.class);
+Map<String, String> headers = new LinkedHashMap<>();
+headers.put("X-APPID", appid);
+headers.put("timestamp", String.valueOf(System.currentTimeMillis() / 1000));
+headers.put("nonce", "abcdefghijklmn");
+headers.put("sign", sign);                  // md5(Token + timestamp + nonce + md5(body))
+api.getAccessToken(headers, req);
+```
+
+### 7. 打开调试日志
+
+SDK 用 SLF4J 输出，日志器名 `io.github.timbersea.core.WechatCallLogger`，默认只在 DEBUG 生效。加一段 logback 配置即可看到完整请求/响应：
+
+```xml
+
+<logger name="io.github.timbersea.core.WechatCallLogger" level="DEBUG"/>
+```
+
+输出内容（节选，实际格式以 `WechatCallLogger` 为准）：
+
+```
+微信接口调用完成 GET -> httpCode=200
+  interfaceMethod: WeChatDataCubeService#getupstreammsgdist
+  url: https://api.weixin.qq.com/datacube/getupstreammsgdist?access_token=xxx
+  requestBody: {"begin_date":"2024-01-01","end_date":"2024-01-02"}
+  responseBody: {"list":[{"ref_date":"2024-01-01","count_interval":1,"msg_user":246}]}
+```
+
+- `url` 是**拦截器执行后真正发出去的地址**，query string（含 `access_token`）都在里面
+- `interfaceMethod` 取自调用对象的 `requestFactory.method`，形如 `接口类#方法名`
+- 文件类请求体只描述 `name / fileName / type / size (文件，内容不打印)`，不打印字节流
+- 单个 body 超过 4000 字符会截断，避免刷屏
+
+### 8. 异常处理
+
+所有失败都收敛成 `WechatApiException`，异常本身不设 message，`errcode / errmsg / url / requestBody / responseBody`
+全部由 `toString()` 带出，直接打日志即可定位：
+
+```java
+try {
+    api.getorder(req);
+} catch (WechatApiException e) {
+    // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
+    log.warn("微信接口调用失败: {}", e.toString());
+}
+```
+
+`errcode` 的含义与处理建议见 [六、错误码](#六错误码)，全量对照表见 [
+`docs/wechat-error-codes.md`](docs/wechat-error-codes.md)。
+
+### 9. 微信支付（APIv3）
+
+`wechat-pay` 用独立入口初始化，接口代理拿到后直接调用，签名、应答验签、错误码转换都在拦截器里完成：
+
+```java
+WeChatPayConfig config = WeChatPayConfig.create()
+  .mchId("1900000001")
+  .serialNo("5157F09EFDC096DE15EBE81A47057A7232F1B8E1")
+  .privateKeyPem(PemUtils.readFile("apiclient_key.pem"))
+  .apiV3Key("01234567890123456789012345678901")
+  .publicKeyId("PUB_KEY_ID_0000000000000000000000000000000000")
+  .publicKeyPem(PemUtils.readFile("pub_key.pem"));
+
+WeChatPayClient client = WeChatPayClient.create(config);
+WeChatPayJsapiService jsapi = client.create(WeChatPayJsapiService.class);
+
+WeChatPayJsapiService.JsapiPrepayReq req = new WeChatPayJsapiService.JsapiPrepayReq();
+req.setAppid("wx8888888888888888");
+req.setMchid("1900000001");
+req.setDescription("测试商品");
+req.setOutTradeNo("TEST2026113000000001");
+req.setNotifyUrl("https://example.com/pay/notify");
+
+WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
+```
+
+- 关单等无响应体的接口返回 `Void`，不会因 204 空 body 报解析错误；
+- 回调验签用 `new WeChatPaySigner(config).verify(timestamp, nonce, body, signature, serial)`；
+- 回调解密用 `WeChatPayAesGcm.decryptToString(config, associatedData, nonce, ciphertext)`；
+- 业务失败抛 `WeChatPayApiException`，`getCode()` 是字符串业务码（如 `PARAM_ERROR`），不是公众号体系的整型 `errcode`；
+- AI 支付（x402）用 `WeChatPayX402Client.create(WeChatPayX402Config...)`，域名与签名头都与普通支付不同。
+
+### 10. 新增接口的两种方式
+
+1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`。生成源码全部落在 `wechat-sdk` 模块下，按包区分平台：
+
+   | 档案 | 平台 | 包（都在 `wechat-sdk`） | 官方文档 |
+   | --- | --- | --- | --- |
+   | `subscription` | 公众号（订阅号） | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
+   | `service` | 服务号 | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
+   | `oplatform` | 开放平台 | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
+   | `shop` | 微信小店 | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
+   | `channels` | 视频号 | `io.github.timbersea.channels` | - |
+
+   微信支付单独一套：`python script/wechat_pay_codegen.py [--offline]`，输出在 `wechat-pay`，改接口清单时同步维护 `script/pay_api_catalog.csv`。
+
+2. **手写**（接口少时）：照现有 `*Service` 的写法，一个分组一个接口文件，方法上用 `@GET/@POST("相对路径")`，请求体用内部
+   `XxxReq`，响应体继承内部 `WeChatBaseResp`（`errcode`/`errmsg`），字段加 `@JsonProperty` 即可。
+
+---
+
+## 二、模块功能
 
 | 模块 | 内容 | 覆盖能力 | 规模（接口文件 / 方法） |
 | --- | --- | --- | --- |
@@ -36,11 +595,11 @@ Spring 集成是 `wechat-spring`，再往上对应两个 Spring Boot Starter：`
 测试覆盖：生成模块采用「一方法一测试」，全部直连微信线上接口；`wechat-pay` 额外生成一套真实请求测试（未配置商户证书时自动
 skip）；手写的 `miniapp`（5 个）与 `conversation.ai`（6 个）覆盖关键链路。
 **缺凭证、或接口以业务错误拒绝（没权限 / 测试数据无效）时用例记为跳过而非失败**，所以默认 `mvn test` 永远是绿的，
-细节见「三.3 测试凭证」。
+细节见「四.3 测试凭证」。
 
 ---
 
-## 二、技术实现
+## 三、技术实现
 
 ### 1. 请求链路
 
@@ -118,7 +677,7 @@ Spring 集成部分的**编译基线**是 **Spring 5.3.29 / Spring Boot 2.7.14**
 
 ---
 
-## 三、编译与测试
+## 四、编译与测试
 
 ### 1. 环境要求
 
@@ -242,7 +801,7 @@ target/site/surefire-report.html
 
 ---
 
-## 四、安装
+## 五、安装
 
 ```bash
 git clone https://github.com/timbersea/wesmile.git
@@ -273,474 +832,9 @@ mvn clean install -DskipTests
 `wechat-sdk-spring-boot-starter` = `wechat-sdk` + `wechat-spring` + 7 个非支付模块的自动配置（不带 `wechat-pay`），
 `wechat-pay-spring-boot-starter` = `wechat-pay` + `wechat-spring` + 支付自动配置（不带 `wechat-sdk`）。
 非 starter 的纯 Spring 工程引 `wechat-spring` 时，要自己再声明 `wechat-sdk`（及可选的 `wechat-pay`），也就是上面的依赖一起引。
-Spring Boot 业务工程按需引一个或两个 starter 即可（只用公众号/小程序就只引前一个，只用支付就只引后一个），见「五.10」。
+Spring Boot 业务工程按需引一个或两个 starter 即可（只用公众号/小程序就只引前一个，只用支付就只引后一个），见「一.1」。
 
 坐标 `groupId` 与 Java 包名都统一是 `io.github.timbersea`。
-
----
-
-## 五、使用说明
-
-### 1. 初始化
-
-```java
-import io.github.timbersea.core.WeChat;
-import io.github.timbersea.core.InMemoryWxTokenStorage;
-
-// 最简：默认域名 https://api.weixin.qq.com + 内存 token 存储
-WeChat weChat = new WeChat();
-weChat.
-
-  init(appid, appSecret);
-
-  // 自定义域名 / token 存储（多实例共享 token 时换成 Redis 实现）
-  WeChat custom = new WeChat();
-custom.
-
-  init(appid, appSecret, "https://api.weixin.qq.com",new InMemoryWxTokenStorage());
-```
-
-`apiHost` 同时作用于**业务接口请求**和**换发 access_token 的请求**：拦截器用同一个 host 拼 `cgi-bin/token`，
-走代理或自建网关时不会出现“接口走了自定义域名、换 token 又回落到 api.weixin.qq.com”的错配。
-
-`access_token` 不用自己管：拦截器首次调用时自动换取并缓存，过期或返回 `40001` 时自动重取重试。多实例部署时实现
-`WeChatTokenStorage` 接口把 token 放 Redis，可避免各实例频繁换发触发频控。
-
-### 2. 调用查询类接口（POST + 条件体）
-
-微信的「查询」接口大多不是 GET，而是 POST + JSON body（datacube 系列就是典型），请求体用内部 `XxxReq`：
-
-```java
-WeChatDataCubeService api = weChat.createService(WeChatDataCubeService.class);
-
-WeChatDataCubeService.WeChatGetusersummaryReq req = new WeChatDataCubeService.WeChatGetusersummaryReq();
-req.
-
-setBeginDate("2024-01-01");
-req.
-
-setEndDate("2024-01-07");          // Java 侧 camelCase，序列化自动转 begin_date
-
-WeChatDataCubeService.WeChatGetusersummaryResp resp = api.getusersummary(req);
-if(resp.
-
-getList() !=null){
-  resp.
-
-getList().
-
-forEach(item ->
-  System.out.
-
-println(item.getRefDate() +" -> "+item.
-
-getNewUser()));
-  }
-```
-
-少数接口是 GET + query 参数（或干脆无参），例如查 API 域名 IP：
-
-```java
-WeChatBaseService base = weChat.createService(WeChatBaseService.class);
-WeChatBaseService.WeChatGetApiDomainIpResp ipResp = base.getApiDomainIp();
-```
-
-### 3. 调用写入类接口（POST + JSON body）
-
-```java
-WeChatShopOrderService api = weChat.createService(WeChatShopOrderService.class);
-
-WeChatShopOrderService.WeChatGetorderReq req = new WeChatShopOrderService.WeChatGetorderReq();
-req.
-
-setOrderId("3705xxxxxx");
-
-WeChatShopOrderService.WeChatGetorderResp resp = api.getorder(req);
-```
-
-方法签名里看不到 `access_token`，它由拦截器统一注入；只有换 token 的接口（`WeChatBaseService#getAccessToken`）会显式收
-`appid/secret/grant_type`。
-
-### 4. 上传与下载
-
-- 上传类接口标注 `@Multipart`，文件参数是 `MultipartBody.Part`：
-
-```java
-MultipartBody.Part part = MultipartBody.Part.createFormData(
-  "media", "demo.png",
-  RequestBody.create(new File("demo.png"), MediaType.parse("image/png")));
-```
-
-- 下载类接口直接返回 `okhttp3.ResponseBody`，自己 `bytes()` 或 `byteStream()` 落盘。
-
-### 5. 换域名 / 非 access_token 鉴权的接口
-
-`WeChat` 支持指定 host。像微信对话开放平台（`https://openaiapi.weixin.qq.com`）这种 **header 签名鉴权**的接口，为避免
-`access_token` 拦截器干扰，直接自建 Retrofit 即可（可参考 `wechat-sdk` 测试源码里 `io.github.timbersea.conversation.ai` 的测试基类）：
-
-```java
-Retrofit retrofit = new Retrofit.Builder()
-  .baseUrl("https://openaiapi.weixin.qq.com/")
-  .client(new OkHttpClient())
-  .addConverterFactory(WeChatResponseConverterFactory.wrap(JacksonConverterFactory.create()))
-  .addCallAdapterFactory(DirectCallAdapterFactory.create())
-  .build();
-
-WeChatConversationTokenService api = retrofit.create(WeChatConversationTokenService.class);
-Map<String, String> headers = new LinkedHashMap<>();
-headers.
-
-put("X-APPID",appid);
-headers.
-
-put("timestamp",String.valueOf(System.currentTimeMillis() /1000));
-  headers.
-
-put("nonce","abcdefghijklmn");
-headers.
-
-put("sign",sign);                  // md5(Token + timestamp + nonce + md5(body))
-api.
-
-getAccessToken(headers, req);
-```
-
-### 6. 打开调试日志
-
-SDK 用 SLF4J 输出，日志器名 `io.github.timbersea.core.WechatCallLogger`，默认只在 DEBUG 生效。加一段 logback 配置即可看到完整请求/响应：
-
-```xml
-
-<logger name="io.github.timbersea.core.WechatCallLogger" level="DEBUG"/>
-```
-
-输出内容（节选，实际格式以 `WechatCallLogger` 为准）：
-
-```
-微信接口调用完成 GET -> httpCode=200
-  interfaceMethod: WeChatDataCubeService#getupstreammsgdist
-  url: https://api.weixin.qq.com/datacube/getupstreammsgdist?access_token=xxx
-  requestBody: {"begin_date":"2024-01-01","end_date":"2024-01-02"}
-  responseBody: {"list":[{"ref_date":"2024-01-01","count_interval":1,"msg_user":246}]}
-```
-
-- `url` 是**拦截器执行后真正发出去的地址**，query string（含 `access_token`）都在里面
-- `interfaceMethod` 取自调用对象的 `requestFactory.method`，形如 `接口类#方法名`
-- 文件类请求体只描述 `name / fileName / type / size (文件，内容不打印)`，不打印字节流
-- 单个 body 超过 4000 字符会截断，避免刷屏
-
-### 7. 异常处理
-
-所有失败都收敛成 `WechatApiException`，异常本身不设 message，`errcode / errmsg / url / requestBody / responseBody`
-全部由 `toString()` 带出，直接打日志即可定位：
-
-```java
-try{
-  api.getorder(req);
-}catch(
-WechatApiException e){
-  // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
-  log.
-
-warn("微信接口调用失败: {}",e.toString());
-  }
-```
-
-`errcode` 的含义与处理建议见 [六、错误码](#六错误码)，全量对照表见 [
-`docs/wechat-error-codes.md`](docs/wechat-error-codes.md)。
-
-### 8. 微信支付（APIv3）
-
-`wechat-pay` 用独立入口初始化，接口代理拿到后直接调用，签名、应答验签、错误码转换都在拦截器里完成：
-
-```java
-WeChatPayConfig config = WeChatPayConfig.create()
-  .mchId("1900000001")
-  .serialNo("5157F09EFDC096DE15EBE81A47057A7232F1B8E1")
-  .privateKeyPem(PemUtils.readFile("apiclient_key.pem"))
-  .apiV3Key("01234567890123456789012345678901")
-  .publicKeyId("PUB_KEY_ID_0000000000000000000000000000000000")
-  .publicKeyPem(PemUtils.readFile("pub_key.pem"));
-
-WeChatPayClient client = WeChatPayClient.create(config);
-WeChatPayJsapiService jsapi = client.create(WeChatPayJsapiService.class);
-
-WeChatPayJsapiService.JsapiPrepayReq req = new WeChatPayJsapiService.JsapiPrepayReq();
-req.
-
-setAppid("wx8888888888888888");
-req.
-
-setMchid("1900000001");
-req.
-
-setDescription("测试商品");
-req.
-
-setOutTradeNo("TEST2026113000000001");
-req.
-
-setNotifyUrl("https://example.com/pay/notify");
-
-WeChatPayJsapiService.JsapiPrepayResp resp = jsapi.jsapiPrepay(req);
-```
-
-- 关单等无响应体的接口返回 `Void`，不会因 204 空 body 报解析错误；
-- 回调验签用 `new WeChatPaySigner(config).verify(timestamp, nonce, body, signature, serial)`；
-- 回调解密用 `WeChatPayAesGcm.decryptToString(config, associatedData, nonce, ciphertext)`；
-- 业务失败抛 `WeChatPayApiException`，`getCode()` 是字符串业务码（如 `PARAM_ERROR`），不是公众号体系的整型 `errcode`；
-- AI 支付（x402）用 `WeChatPayX402Client.create(WeChatPayX402Config...)`，域名与签名头都与普通支付不同。
-
-### 9. 新增接口的两种方式
-
-1. **跑生成器**（推荐，接口多时）：`python script/wechat_api_codegen.py --profile <档案>`。生成源码全部落在 `wechat-sdk` 模块下，按包区分平台：
-
-   | 档案 | 平台 | 包（都在 `wechat-sdk`） | 官方文档 |
-   | --- | --- | --- | --- |
-   | `subscription` | 公众号（订阅号） | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
-   | `service` | 服务号 | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
-   | `oplatform` | 开放平台 | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
-   | `shop` | 微信小店 | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
-   | `channels` | 视频号 | `io.github.timbersea.channels` | - |
-
-   微信支付单独一套：`python script/wechat_pay_codegen.py [--offline]`，输出在 `wechat-pay`，改接口清单时同步维护 `script/pay_api_catalog.csv`。
-
-2. **手写**（接口少时）：照现有 `*Service` 的写法，一个分组一个接口文件，方法上用 `@GET/@POST("相对路径")`，请求体用内部
-   `XxxReq`，响应体继承内部 `WeChatBaseResp`（`errcode`/`errmsg`），字段加 `@JsonProperty` 即可。
-
-### 10. Spring / Spring Boot 集成
-
-`wechat-spring` 是照 mybatis-spring 的思路写的：**接口声明不动，容器里多出一批代理 bean**。
-扫描到的每个接口都会被注册成 `WeChatServiceFactoryBean`，`getObject()` 返回 `weChat.createService(接口)` 的 Retrofit 代理，
-所以业务代码注入接口即可，既不用自己 `new WeChat`，也不用关心 Retrofit。
-
-**① 纯 Spring（不引 Boot）**
-
-依赖：`wechat-spring`（`wechat-sdk` / `wechat-pay` 在它里面都是 optional，需要自己显式声明）+ 对应的 SDK 模块，例如：
-
-```xml
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-spring</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-sdk</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<!-- 用到 @WeChatPayScan 时再加 wechat-pay -->
-```
-
-```java
-@Configuration
-@WeChatScan(basePackages = "io.github.timbersea.official.account", beanNamePrefix = "oa")
-public class WeChatConfig {
-    @Bean
-    public WeChatFactoryBean weChat() {
-        WeChatFactoryBean factoryBean = new WeChatFactoryBean();
-        factoryBean.setAppId("your-appid");
-        factoryBean.setAppSecret("your-secret");
-        return factoryBean;
-    }
-}
-```
-
-XML 工程等价写法（自定义命名空间，schema 在 jar 里自带）：
-
-```xml
-<bean id="weChat" class="io.github.timbersea.spring.wechat.WeChatFactoryBean">
-  <property name="appId" value="${wechat.app-id}"/>
-  <property name="appSecret" value="${wechat.app-secret}"/>
-</bean>
-<wechat:scan base-package="io.github.timbersea.official.account" we-chat-ref="weChat" bean-name-prefix="oa"/>
-```
-
-也可以完全不用注解，注册一个 `WeChatScannerConfigurer`（`basePackage` / `weChatRef` / `beanNamePrefix` / `excludePackages` /
-`lazyInitialization` / `nameGenerator` 都是普通 property）。
-
-命名要点：默认 bean 名是「首字母小写简单类名」，而 `WeChatAiService`、`WeChatUserService` 这类名字在多个模块里重复，
-同时扫描两个模块必须加 `beanNamePrefix`（得到 `oaWeChatUserService`、`saWeChatUserService`），
-或用 `nameGenerator = FullyQualifiedWeChatBeanNameGenerator.class` 直接以全限定名作 bean 名。
-不加前缀又撞名时，容器启动阶段就会报 `conflicts with existing, non-compatible bean definition`，不会拖到运行时。
-
-**② Spring Boot Starter**
-
-按 SDK 与支付拆成两个 starter，按需引入，互不牵连：
-
-- `wechat-sdk-spring-boot-starter`：带进 `wechat-sdk` + `wechat-spring` 与 7 个非支付模块（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台）的自动配置，**不会带进 `wechat-pay`**；
-- `wechat-pay-spring-boot-starter`：带进 `wechat-pay` + `wechat-spring` 与微信支付自动配置，只用支付时只引它一个。
-
-两个 starter 均支持 **Spring Boot 2.7.x – 4.0.x**（实测 2.3.1 / 2.5.15 / 2.7.14 / 3.3.5 / 3.5.7 / 4.0.1），
-同一个 jar 同时带 `spring.factories` 与 `AutoConfiguration.imports`，Boot 3 / 4 工程不需要换依赖、也不需要额外适配。
-
-配置写在 `application.yml`，**哪个模块配了 `app-id`（支付是 `mch-id`）就装配哪个模块**。最小示例（公众号 + 支付，两个 starter 都引）：
-
-```xml
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<!-- 不用微信支付就不引这个 -->
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-pay-spring-boot-starter</artifactId>
-  <version>2.0.1</version>
-</dependency>
-```
-
-```yaml
-wechat:
-  official-account:
-    app-id: your-appid
-    app-secret: your-secret
-  pay:
-    mch-id: "1900000001"
-    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
-    api-v3-key: "0123456789abcdef0123456789abcdef"
-    private-key-path: /etc/wechat/apiclient_key.pem
-    public-key-id: PUB_KEY_ID_0123456789
-    public-key-path: /etc/wechat/pub_key.pem
-```
-
-两个 starter 共 8 个功能模块的配置前缀、bean 名与默认扫描包：
-
-| 所属 starter | 功能模块 | 配置前缀 | 客户端 bean | 接口 bean 前缀 | 默认扫描包 | 官方文档 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `wechat-sdk-spring-boot-starter` | 公众号（订阅号） | `wechat.official-account` | `weChatOfficialAccount` | `oa` | `io.github.timbersea.official.account` | https://developers.weixin.qq.com/doc/subscription/api/ |
-| `wechat-sdk-spring-boot-starter` | 服务号 | `wechat.service-accounts` | `weChatServiceAccounts` | `sa` | `io.github.timbersea.service.accounts` | https://developers.weixin.qq.com/doc/service/api/qrcode/qrcodejump/api_qrcodejumpget.html |
-| `wechat-sdk-spring-boot-starter` | 小程序 | `wechat.miniapp` | `weChatMiniProgram` | `mp` | `io.github.timbersea.miniapp` | - |
-| `wechat-sdk-spring-boot-starter` | 开放平台 | `wechat.open-platform` | `weChatOpenPlatform` | `open` | `io.github.timbersea.open.platform` | https://developers.weixin.qq.com/doc/oplatform/openApi/ |
-| `wechat-sdk-spring-boot-starter` | 视频号 | `wechat.channels` | `weChatChannels` | `ch` | `io.github.timbersea.channels`（排除 `…channels.shop`） | - |
-| `wechat-sdk-spring-boot-starter` | 微信小店 | `wechat.channels-shop` | `weChatChannelsShop` | `shop` | `io.github.timbersea.channels.shop` | https://developers.weixin.qq.com/doc/store/shop/ |
-| `wechat-sdk-spring-boot-starter` | 对话开放平台 | `wechat.conversation-ai` | `weChatConversationAi` | `ai` | `io.github.timbersea.conversation.ai` | - |
-| `wechat-pay-spring-boot-starter` | 微信支付 | `wechat.pay` | `weChatPayClient` | `pay` | `io.github.timbersea.pay` | - |
-
-生效条件：配了 `<前缀>.app-id`（支付是 `wechat.pay.mch-id`），否则整块自动配置退让，不会因为少配一个模块就启动失败
-（`@ConditionalOnClass` 检查的 SDK 类已随对应 starter 带进来）。另外三个可选属性：`<前缀>.base-packages` 覆盖扫描包、
-`<前缀>.client-ref` 指定自己定义的客户端 bean、`<前缀>.api-host` 换接口域名。
-
-视频号与小店是父子包，所以 `wechat.channels` 自动配置扫描时显式排除了 `io.github.timbersea.channels.shop`，两段配置可以同时存在。
-
-非 starter 的 Spring 工程要自己控制某个模块不参与扫描，用 `@WeChatScan(excludePackages = "io.github.timbersea.channels.shop")`。
-
-**③ 全量配置示例（8 个功能模块全开）**
-
-依赖按需引入：`wechat-sdk-spring-boot-starter` 负责 7 个 SDK 平台的自动配置，**不用微信支付就只引它一个**；用到支付时再加 `wechat-pay-spring-boot-starter`，两个 starter 可以同时使用：
-
-```xml
-<!-- 7 个 SDK 平台（公众号 / 服务号 / 小程序 / 开放平台 / 视频号 / 微信小店 / 对话开放平台） -->
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-sdk-spring-boot-starter</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<!-- 仅在用到微信支付时引入 -->
-<dependency>
-  <groupId>io.github.timbersea</groupId>
-  <artifactId>wechat-pay-spring-boot-starter</artifactId>
-  <version>2.0.1</version>
-</dependency>
-```
-
-下面按所属 starter 分成两段，列出 `application.yml` 里 8 个功能模块的全部可配项（注释里标了默认值，用不到的整段或整行删掉即可）。两段同时使用时，合并到同一个 `wechat:` 根节点下即可。
-
-**`wechat-sdk-spring-boot-starter`（7 个 SDK 平台）**
-
-```yaml
-wechat:
-  # 公众号
-  official-account:
-    app-id: wx0000000000000001
-    app-secret: 00000000000000000000000000000001
-    api-host: https://api.weixin.qq.com          # 可选，默认就是这个
-    enable-log: true                             # 可选，默认 true，逐条打印请求/响应
-    base-packages: io.github.timbersea.official.account     # 可选，默认就是这个包
-    client-ref: weChatOfficialAccount            # 可选，改用自定义的 WeChat bean 时填 bean 名
-
-  # 服务号（和公众号不是同一套凭证，别混用）
-  service-accounts:
-    app-id: wx0000000000000002
-    app-secret: 00000000000000000000000000000002
-    api-host: https://api.weixin.qq.com
-    enable-log: true
-    base-packages: io.github.timbersea.service.accounts
-    client-ref: weChatServiceAccounts
-
-  # 小程序
-  miniapp:
-    app-id: wx0000000000000003
-    app-secret: 00000000000000000000000000000003
-    api-host: https://api.weixin.qq.com
-    enable-log: true
-    base-packages: io.github.timbersea.miniapp
-    client-ref: weChatMiniProgram
-
-  # 开放平台（第三方平台）：app-id/app-secret 填的是 component_appid / component_appsecret
-  open-platform:
-    app-id: wx0000000000000004
-    app-secret: 00000000000000000000000000000004
-    api-host: https://api.weixin.qq.com
-    enable-log: true
-    base-packages: io.github.timbersea.open.platform
-    client-ref: weChatOpenPlatform
-
-  # 视频号（自动排除 io.github.timbersea.channels.shop，和小店可同时配置）
-  channels:
-    app-id: wx0000000000000005
-    app-secret: 00000000000000000000000000000005
-    api-host: https://api.weixin.qq.com
-    enable-log: true
-    base-packages: io.github.timbersea.channels
-    client-ref: weChatChannels
-
-  # 微信小店
-  channels-shop:
-    app-id: wx0000000000000006
-    app-secret: 00000000000000000000000000000006
-    api-host: https://api.weixin.qq.com
-    enable-log: true
-    base-packages: io.github.timbersea.channels.shop
-    client-ref: weChatChannelsShop
-
-  # 对话开放平台：域名与其他模块不同，鉴权走 header 签名（接口方法上显式传 HeaderMap）
-  conversation-ai:
-    app-id: your-bot-appid
-    app-secret: your-bot-token
-    api-host: https://openaiapi.weixin.qq.com/
-    enable-log: true
-    base-packages: io.github.timbersea.conversation.ai
-    client-ref: weChatConversationAi
-```
-
-**`wechat-pay-spring-boot-starter`（微信支付 APIv3）**
-
-```yaml
-wechat:
-  # 微信支付 APIv3：没有 app-id，靠 mch-id 触发
-  pay:
-    mch-id: "1900000001"
-    serial-no: "5157F09EFDC096DE15EBE81A47057A7232F1B8E1"
-    api-v3-key: "0123456789abcdef0123456789abcdef"   # 必须 32 位
-    private-key-path: /etc/wechat/apiclient_key.pem  # 与 private-key（PEM 内容）二选一
-    public-key-id: PUB_KEY_ID_0123456789             # 微信支付公钥模式
-    public-key-path: /etc/wechat/pub_key.pem         # 与 public-key（PEM 内容）二选一
-    platform-certificates:                           # 平台证书，本地有多个就都列上
-      - /etc/wechat/wechatpay_1700000000.pem
-    base-url: https://api.mch.weixin.qq.com          # 可选，默认就是这个
-    verify-signature: true                           # 可选，是否校验应答签名
-    strict-verify: true                              # 可选，校验失败是抛异常还是只告警
-    base-packages: io.github.timbersea.pay                      # 可选，默认就是这个包
-    client-ref: weChatPayClient                      # 可选，改用自定义的支付客户端 bean
-```
-
-几点注意：
-
-* **条件装配看的是 `app-id` / `mch-id`**：某一段只写了 `api-host` 之类而没有 id，该模块整块自动配置直接退让，不会报错，也不会生成接口 bean。
-* 微信支付的私钥/公钥既可以写 PEM 内容（`private-key: |` / `public-key: |` 多行）代替文件路径（`private-key-path` / `public-key-path`），容器化时更推荐挂载文件 + `*-path`；`platform-certificates` 只接受文件路径列表。
-* 8 个功能模块的接口 bean 名一律带前缀（`oa` / `sa` / `mp` / `open` / `ch` / `shop` / `ai` / `pay`），所以 `WeChatUserService` 这种重名接口可以同时注入 `oaWeChatUserService` 和 `saWeChatUserService`；客户端 bean 分别是 `weChatOfficialAccount`、`weChatServiceAccounts`……按需 `@Qualifier` 取。
-* 对话开放平台是 header 签名鉴权（`X-APPID` / `X-OPENAI-TOKEN` / `sign`），接口方法上要显式传 `HeaderMap`；如果不想让它走 `access_token` 拦截器，参考「五.5 换域名 / 非 access_token 鉴权的接口」自行组装 Retrofit。
 
 ---
 
@@ -749,15 +843,12 @@ wechat:
 微信接口失败统一返回 `errcode` + `errmsg`，SDK 把它们收敛成一个异常，业务代码只需要 catch 一次：
 
 ```java
-try{
-  api.getorder(req);
-}catch(
-WechatApiException e){
-  // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
-  log.
-
-warn("微信接口调用失败: {}",e.toString());
-  }
+try {
+    api.getorder(req);
+} catch (WechatApiException e) {
+    // WechatApiException{errcode=40013, errmsg='invalid appid', url='...', requestBody='...', responseBody='...'}
+    log.warn("微信接口调用失败: {}", e.toString());
+}
 ```
 
 其中 `errcode` 是微信侧的整数错误码（成功为 `0`），`errmsg` 是官方英文描述。SDK 在两处做了自动处理：
